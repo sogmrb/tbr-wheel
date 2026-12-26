@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import { escapeHtml } from "../lib/dom.js";
 import { longestWord } from "../lib/text.js";
 
@@ -41,11 +42,11 @@ const look = (book) => {
 export function smallCover(book) {
   const { style, art, height } = look(book);
   const size = Math.min(book.title.length > 26 ? 11.5 : 13, 64 / (longestWord(book.title) * 0.6));
-  const place = { on: ", on the wheel", off: ", off the wheel" }[book.status] ?? "";
+  const label = book.status === "read" ? book.title : t(`cover.${book.status}`, { title: book.title });
   const number = book.series && book.number != null ? `<small>#${escapeHtml(book.number)}</small>` : "";
   return `
     <button class="cover${book.status === "off" ? " off" : ""}" style="${style};height:${height}px"
-      aria-label="${escapeHtml(book.title)}${place}">
+      aria-label="${escapeHtml(label)}">
       <span class="front">
         <span class="plate" style="font-size:${size.toFixed(1)}px"><b>${escapeHtml(book.title)}</b></span>
         <span class="art"><svg viewBox="0 0 50 50" ${INK}>${art}</svg>${number}</span>

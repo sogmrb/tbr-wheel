@@ -1,4 +1,5 @@
-import { $, escapeHtml, plural } from "../lib/dom.js";
+import { t } from "../i18n/index.js";
+import { $, escapeHtml } from "../lib/dom.js";
 import { findNewBooks } from "../lib/goodreads.js";
 import { allBooks, saveBooks, seriesLabel } from "../data/books.js";
 import { showToast } from "./toast.js";
@@ -26,9 +27,9 @@ export function openImport() {
 
 async function readFile(file) {
   const books = findNewBooks(await file.text(), allBooks());
-  if (!books) return showToast("That isn’t a Goodreads library export");
+  if (!books) return showToast(t("import.wrongFile"));
   showResults(books);
-  if (!books.length) showToast("Nothing new in that export");
+  if (!books.length) showToast(t("import.nothingNew"));
 }
 
 function showResults(books) {
@@ -49,8 +50,10 @@ function showResults(books) {
 function updateButtons() {
   const count = ticks().filter((tick) => tick.checked).length;
   $("import-add").disabled = !count;
-  $("import-add").textContent = count ? `Add ${plural(count, "book")}` : "Add";
-  $("import-tick-all").textContent = count && count === ticks().length ? "Tick none" : "Tick all";
+  $("import-add").textContent = t("import.add", { count });
+  $("import-tick-all").textContent = t(
+    count && count === ticks().length ? "import.tickNone" : "import.tickAll",
+  );
 }
 
 function addTicked() {
@@ -61,5 +64,5 @@ function addTicked() {
   if (!books.length) return;
   saveBooks(books);
   $("import").close();
-  showToast(`Added ${plural(books.length, "book")}`);
+  showToast(t("import.added", { count: books.length }));
 }

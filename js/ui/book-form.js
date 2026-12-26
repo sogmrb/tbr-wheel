@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import { $ } from "../lib/dom.js";
 import { findBook, newBookId, saveBooks, seriesLabel, shelfBooks } from "../data/books.js";
 import { showToast } from "./toast.js";
@@ -36,15 +37,14 @@ export function openBookForm({ book = null, values = book ?? {}, after = null, o
   editingId = book?.id ?? null;
   onSkip = skip;
 
-  $("book-form-title").textContent = book ? "Edit book" : after ? "Add the next one?" : "New book";
+  $("book-form-title").textContent = t(book ? "form.edit" : after ? "form.next" : "form.new");
   $("book-form-hint").hidden = !after;
   if (after) {
-    $("book-form-hint").textContent =
-      `“${after.title}” is off your list. If there is a ${seriesLabel(values)}, type its title.`;
+    $("book-form-hint").textContent = t("form.nextHint", { title: after.title, next: seriesLabel(values) });
   }
   for (const name of FIELDS) field(name).value = values[name] ?? "";
-  $("book-form-save").textContent = book ? "Save" : "Add book";
-  $("book-form-cancel").textContent = after ? "Skip" : "Cancel";
+  $("book-form-save").textContent = t(book ? "form.save" : "form.add");
+  $("book-form-cancel").textContent = t(after ? "form.skip" : "form.cancel");
   $("book-form-error").textContent = "";
   $("open-import").hidden = Boolean(book || after);
   $("book-form").showModal();
@@ -72,16 +72,16 @@ function submit(e) {
 
   if (!values.title) return field("title").focus();
   if (values.number != null && !values.series) {
-    return showError("series", "Add the series name, or clear the number.");
+    return showError("series", t("form.needsSeries"));
   }
   const editing = editingId && findBook(editingId);
   const sameTitle = (book) => book.title.toLowerCase() === values.title.toLowerCase();
   const duplicate = shelfBooks().find((book) => book.id !== editing?.id && sameTitle(book));
-  if (duplicate) return showError("title", `“${duplicate.title}” is already on your shelf.`);
+  if (duplicate) return showError("title", t("form.duplicate", { title: duplicate.title }));
 
   onSkip = null;
   $("book-form").close();
   if (!editing) handleAdded();
   saveBooks([{ ...(editing || { id: newBookId(), status: "on", order: Date.now() }), ...values }]);
-  showToast(editing ? "Saved" : `Added “${values.title}”`);
+  showToast(editing ? t("form.saved") : t("form.added", { title: values.title }));
 }

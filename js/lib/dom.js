@@ -3,8 +3,6 @@ export const $ = (id) => document.getElementById(id);
 export const escapeHtml = (text) =>
   String(text ?? "").replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
-export const plural = (count, word) => `${count} ${count === 1 ? word : word + "s"}`;
-
 /** Replaces every element that has data-include with the HTML file it names. */
 export async function loadIncludes() {
   const placeholders = [...document.querySelectorAll("[data-include]")];

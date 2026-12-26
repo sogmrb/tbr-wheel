@@ -398,3 +398,12 @@ input::-webkit-inner-spin-button {
   background: var(--panel);
   box-shadow: 0 -8px 10px var(--panel); /* fields fade out as they scroll under the buttons */
 }
+
+/* Language */
+.language-choice {
+  margin-top: 12px;
+}
+.language-choice [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--text-on-color);
+}

@@ -1,24 +1,24 @@
-<section id="shelf-view" class="view" aria-label="Bookshelf">
+<section id="shelf-view" class="view" data-t-aria-label="shelf.title">
   <div class="page-head">
     <div class="row">
-      <h2 id="shelf-title" aria-live="polite">Bookshelf</h2>
-      <button id="select-all" hidden>Select all</button>
-      <button id="select-toggle">Select</button>
-      <button id="add-book" class="primary">Add a book</button>
+      <h2 id="shelf-title" aria-live="polite"></h2>
+      <button id="select-all" hidden></button>
+      <button id="select-toggle"></button>
+      <button id="add-book" class="primary" data-t="shelf.add"></button>
     </div>
     <div class="row" style="margin-top: 12px">
       <input
         id="search"
         type="search"
         enterkeyhint="search"
-        placeholder="Search title or author"
-        aria-label="Search your books"
+        data-t-placeholder="shelf.search"
+        data-t-aria-label="shelf.searchLabel"
       />
     </div>
   </div>
   <div class="page-body">
     <div class="page-inner">
-      <div class="filters" id="filters" role="group" aria-label="Show">
+      <div class="filters" id="filters" role="group" data-t-aria-label="shelf.show">
         <button data-filter="all"></button>
         <button data-filter="on"></button>
         <button data-filter="off"></button>
@@ -46,8 +46,8 @@
     </div>
   </div>
   <div id="select-bar" hidden>
-    <button data-action="on">Put on wheel</button>
-    <button data-action="off">Take off</button>
-    <button data-action="delete" class="danger">Delete</button>
+    <button data-action="on" data-t="shelf.putOn"></button>
+    <button data-action="off" data-t="shelf.takeOff"></button>
+    <button data-action="delete" class="danger" data-t="card.delete"></button>
   </div>
 </section>

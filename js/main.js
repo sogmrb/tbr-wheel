@@ -1,4 +1,5 @@
 // Starts the app: load the HTML pieces, connect them, then sign in and fetch the books.
+import { t, translatePage } from "./i18n/index.js";
 import { loadIncludes, trackKeyboardUse } from "./lib/dom.js";
 import { forgetLocalCopy, onSaveError, openCloud } from "./data/cloud.js";
 import { shelfBooks } from "./data/books.js";
@@ -9,9 +10,10 @@ import { openBookForm, startBookForm } from "./ui/book-form.js";
 import { startDialogs } from "./ui/dialogs.js";
 import { openImport, startImport } from "./ui/import.js";
 import { startKeyboard } from "./ui/keyboard.js";
+import { startLanguage } from "./ui/language.js";
 import { showView, startNav } from "./ui/nav.js";
 import { setFilter, showEverything, startShelf } from "./ui/shelf.js";
-import { askToSignIn, MESSAGES, openTheDoor, startSignIn } from "./ui/sign-in.js";
+import { askToSignIn, openTheDoor, startSignIn } from "./ui/sign-in.js";
 import { showAccount, startThemes } from "./ui/themes.js";
 import { showToast } from "./ui/toast.js";
 import { startUpdates } from "./ui/updates.js";
@@ -37,8 +39,10 @@ function startUi() {
   startBookForm({ onAdded: showEverything, onImport: openImport });
   startImport();
   startThemes({ onSignOut: leave });
-  onSaveError(() => showToast("A change didn’t save. Check your list and try again."));
+  onSaveError(() => showToast(t("save.failed")));
   startUpdates();
+  startLanguage();
+  translatePage();
   showView("wheel");
 }
 
@@ -47,12 +51,12 @@ async function enter() {
   if (!user) {
     if (error) console.warn("Sign-in:", error);
     const message = !error ? "welcome" : error === "access_denied" ? "canceled" : "failed";
-    return askToSignIn(MESSAGES[message]);
+    return askToSignIn(message);
   }
   try {
     await openCloud(user);
   } catch {
-    return askToSignIn(MESSAGES.offline);
+    return askToSignIn("offline");
   }
   showAccount(user);
   onSignedOut(() => location.replace(location.pathname));
@@ -74,5 +78,5 @@ try {
   await enter();
 } catch (error) {
   console.error(error);
-  document.body.textContent = "The wheel couldn’t load. Check your connection and refresh the page.";
+  document.body.textContent = t("app.failed");
 }

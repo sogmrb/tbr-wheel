@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import { $ } from "../lib/dom.js";
 
 let timer;
@@ -10,7 +11,7 @@ export function showToast(message, { undo, duration = 5000 } = {}) {
 
   text.textContent = message;
   button.hidden = !undo;
-  button.textContent = undo ? "Undo" : "";
+  button.textContent = undo ? t("undo") : "";
   toast.onclick = (e) => {
     hide();
     if (e.target === button) undo?.();

@@ -1,4 +1,5 @@
-import { $, escapeHtml, plural } from "../lib/dom.js";
+import { onLanguageChange, t } from "../i18n/index.js";
+import { $, escapeHtml } from "../lib/dom.js";
 import { simplify } from "../lib/text.js";
 import { findBook, isLoaded, onBooksChange, saveBooks, seriesLabel, shelfBooks } from "../data/books.js";
 import { deleteWithUndo } from "./book-actions.js";
@@ -9,7 +10,6 @@ import { DECORATIONS } from "./covers.js";
 import { onViewChange } from "./nav.js";
 import { showToast } from "./toast.js";
 
-const FILTERS = { all: "All", on: "On wheel", off: "Off wheel" };
 const LONG_PRESS_MS = 480;
 
 let filter = "all";
@@ -23,7 +23,7 @@ export function startShelf() {
     // Braces matter: returning false from here would block the key.
     if (e.key === "Enter") e.target.blur();
   };
-  $("add-book").onclick = () => (isLoaded() ? openBookForm() : showToast("Your list is still loading"));
+  $("add-book").onclick = () => (isLoaded() ? openBookForm() : showToast(t("shelf.loading")));
   $("shelf-empty").onclick = (e) => {
     if ("new" in e.target.dataset) openBookForm({ values: { title: $("search").value.trim() } });
   };
@@ -51,6 +51,7 @@ export function startShelf() {
 
   onViewChange(() => selecting && setSelecting(false));
   onBooksChange(render);
+  onLanguageChange(render);
   render();
 }
 
@@ -94,7 +95,7 @@ function render() {
     .forEach((button) => {
       const name = button.dataset.filter;
       const count = all.filter((book) => matchesFilter(book, name)).length;
-      button.textContent = `${FILTERS[name]} ${count}`;
+      button.textContent = `${t(`shelf.filter.${name}`)} ${count}`;
       button.setAttribute("aria-pressed", name === filter);
     });
   $("select-toggle").hidden = all.length === 0 && !selecting;
@@ -102,19 +103,19 @@ function render() {
 }
 
 function emptyMessage(shelfIsEmpty, query) {
-  let text = "Every book is on the wheel.";
+  let text = "shelf.noneOff";
   let button = "";
   if (shelfIsEmpty) {
-    text = "Your shelf is empty.";
-    button = "Add a book";
+    text = "shelf.empty";
+    button = "shelf.add";
   } else if (query) {
-    text = "No books match that search.";
-    button = "Add it as a new book";
-  } else if (filter === "on") text = "No books on the wheel yet.";
+    text = "shelf.noMatch";
+    button = "shelf.addSearched";
+  } else if (filter === "on") text = "shelf.noneOn";
   return `
     <svg viewBox="0 0 68 58" aria-hidden="true"><use href="#mochi"/></svg>
-    <p>${escapeHtml(text)}</p>
-    ${button ? `<button class="primary" data-new>${button}</button>` : ""}`;
+    <p>${t(text)}</p>
+    ${button ? `<button class="primary" data-new>${t(button)}</button>` : ""}`;
 }
 
 /* ---------- Selecting several books ---------- */
@@ -128,7 +129,6 @@ function setSelecting(value) {
   $("select-bar").hidden = !value;
   $("select-all").hidden = !value;
   $("add-book").hidden = value;
-  $("select-toggle").textContent = value ? "Done" : "Select";
   $("select-toggle").classList.toggle("primary", value);
   render();
 }
@@ -144,8 +144,9 @@ function renderSelection() {
   }
   const ids = visibleIds();
   const all = ids.length > 0 && ids.every((id) => selected.has(id));
-  $("shelf-title").textContent = selecting ? `${selected.size} selected` : "Bookshelf";
-  $("select-all").textContent = all ? "Select none" : "Select all";
+  $("shelf-title").textContent = selecting ? t("shelf.selected", { count: selected.size }) : t("shelf.title");
+  $("select-toggle").textContent = t(selecting ? "shelf.done" : "shelf.select");
+  $("select-all").textContent = t(all ? "shelf.selectNone" : "shelf.selectAll");
   $("select-bar")
     .querySelectorAll("button")
     .forEach((button) => (button.disabled = !selected.size));
@@ -159,9 +160,9 @@ function applyToSelected(action) {
   if (action === "delete") return deleteWithUndo(books);
 
   const before = books.filter((book) => book.status !== action);
-  if (!before.length) return showToast(`Already ${action} the wheel`);
+  if (!before.length) return showToast(t(action === "on" ? "shelf.alreadyOn" : "shelf.alreadyOff"));
   saveBooks(before.map((book) => ({ ...book, status: action })));
-  showToast(`${plural(before.length, "book")} ${action} the wheel`, {
+  showToast(t(action === "on" ? "shelf.movedOn" : "shelf.movedOff", { count: before.length }), {
     undo: () => saveBooks(before.filter((book) => findBook(book.id))),
     duration: before.length > 5 ? 20000 : 5000,
   });

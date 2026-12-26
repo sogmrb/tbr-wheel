@@ -24,6 +24,7 @@ Google sign-in returns to the live site unless your local address is added to th
 | `js/ui/` | One module per view or dialog |
 | `js/data/` | Sign-in, syncing and the reading list |
 | `js/ui/updates.js` | The "New version ready" message for people who leave the app open |
+| `js/i18n/` | English and Turkish texts. To add a language, copy `en.js` and list it in `index.js`. |
 | `js/lib/` | Small helpers with no knowledge of the app |
 | `service-worker.js` | Fetches the newest files on every visit and keeps copies for offline use |
 | `supabase/schema.sql` | The database table and its access rules |

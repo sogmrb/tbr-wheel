@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import { $, escapeHtml } from "../lib/dom.js";
 import { findBook, seriesLabel, setStatus } from "../data/books.js";
 import { acceptBook, deleteWithUndo } from "./book-actions.js";
@@ -7,18 +8,17 @@ import { closeOnOutsideTap } from "./dialogs.js";
 import { showToast } from "./toast.js";
 import { spin } from "./wheel.js";
 
-const TITLES = { picked: "How about this?", shelf: "Book card", accepted: "You accepted this" };
 const BUTTONS = {
   picked: () => `
-    <button data-action="retry">Retry</button>
-    <button class="primary" data-action="accept">Accept</button>`,
+    <button data-action="retry">${t("card.retry")}</button>
+    <button class="primary" data-action="accept">${t("card.accept")}</button>`,
   shelf: (book) => `
-    <button class="switch" role="switch" aria-checked="${book.status === "on"}" data-action="toggle">On the wheel<i></i></button>
-    <button data-action="edit">Edit</button>
-    <button class="danger" data-action="delete">Delete</button>`,
+    <button class="switch" role="switch" aria-checked="${book.status === "on"}" data-action="toggle">${t("card.onWheel")}<i></i></button>
+    <button data-action="edit">${t("card.edit")}</button>
+    <button class="danger" data-action="delete">${t("card.delete")}</button>`,
   accepted: () => `
-    <button class="danger" data-action="delete">Delete</button>
-    <button class="primary" data-action="put-back">Put back</button>`,
+    <button class="danger" data-action="delete">${t("card.delete")}</button>
+    <button class="primary" data-action="put-back">${t("card.putBack")}</button>`,
 };
 const PETALS = 10;
 
@@ -37,8 +37,8 @@ export function startBookCard() {
 /** Mode is "picked" (after a spin), "shelf" or "accepted". */
 export function showBook(book, mode) {
   current = { id: book.id, mode };
-  const chips = [seriesLabel(book), book.pages && `${book.pages} pages`].filter(Boolean);
-  $("book-card-title").textContent = TITLES[mode];
+  const chips = [seriesLabel(book), book.pages && t("card.pages", { count: book.pages })].filter(Boolean);
+  $("book-card-title").textContent = t(`card.${mode}`);
   $("book-card-details").innerHTML = `
     ${largeCover(book)}
     <h3>${escapeHtml(book.title)}</h3>
@@ -79,6 +79,6 @@ function runAction(button) {
   else if (action === "delete") deleteWithUndo([book]);
   else if (action === "put-back") {
     setStatus(book.id, "on");
-    showToast("Back on your shelf and the wheel");
+    showToast(t("card.isBack"));
   }
 }

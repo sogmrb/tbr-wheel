@@ -1,4 +1,5 @@
 // Things you can do to a book that are used in more than one place.
+import { t } from "../i18n/index.js";
 import { deleteBooks, findBook, nextInSeries, saveBooks, setStatus } from "../data/books.js";
 import { openBookForm } from "./book-form.js";
 import { showToast } from "./toast.js";
@@ -7,7 +8,11 @@ const shorten = (text) => (text.length > 24 ? text.slice(0, 23) + "…" : text);
 
 export function deleteWithUndo(books) {
   deleteBooks(books);
-  showToast(books.length > 1 ? `Deleted ${books.length} books` : `Deleted “${shorten(books[0].title)}”`, {
+  const message =
+    books.length > 1
+      ? t("card.deletedMany", { count: books.length })
+      : t("card.deletedOne", { title: shorten(books[0].title) });
+  showToast(message, {
     undo: () => saveBooks(books),
     duration: books.length > 5 ? 20000 : 5000,
   });
@@ -17,7 +22,7 @@ export function deleteWithUndo(books) {
 export function acceptBook(book) {
   setStatus(book.id, "read");
   const putBack = () => setStatus(book.id, "on");
-  const celebrate = () => showToast("Happy reading! It’s off your list.", { undo: putBack });
+  const celebrate = () => showToast(t("card.happyReading"), { undo: putBack });
 
   const next = nextInSeries(book);
   if (next && !next.book) {
@@ -30,7 +35,7 @@ export function acceptBook(book) {
   }
   if (next?.book.status === "off") {
     setStatus(next.book.id, "on");
-    return showToast(`Next up: “${next.book.title}”`, {
+    return showToast(t("card.nextUp", { title: next.book.title }), {
       undo: () => {
         putBack();
         if (findBook(next.book.id)) setStatus(next.book.id, "off");

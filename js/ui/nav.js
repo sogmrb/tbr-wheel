@@ -1,3 +1,4 @@
+import { onLanguageChange, t } from "../i18n/index.js";
 import { $ } from "../lib/dom.js";
 import { onBooksChange, shelfBooks } from "../data/books.js";
 
@@ -24,8 +25,11 @@ export function startNav() {
     if (button) showView(button.dataset.view);
   };
   wideScreen.onchange = () => showView(document.body.dataset.view);
-  onBooksChange(() => {
-    const count = shelfBooks().length;
-    $("shelf-count").textContent = count ? `Shelf (${count})` : "Shelf";
-  });
+  onBooksChange(showCount);
+  onLanguageChange(showCount);
+  showCount();
+}
+
+function showCount() {
+  $("shelf-count").textContent = t("nav.shelf", { count: shelfBooks().length });
 }

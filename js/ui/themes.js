@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import { $ } from "../lib/dom.js";
 import { getRows, onChange, saveRows } from "../data/cloud.js";
 import { closeOnOutsideTap } from "./dialogs.js";
@@ -5,24 +6,15 @@ import { closeOnOutsideTap } from "./dialogs.js";
 // js/theme.js sets window.theme before the page is drawn.
 const { theme } = window;
 
-const THEMES = {
-  strawberry: "Strawberry milk",
-  matcha: "Matcha latte",
-  blueberry: "Blueberry sky",
-  lavender: "Lavender dream",
-  cocoa: "Cocoa evening",
-  starry: "Starry night",
-};
+const THEMES = ["strawberry", "matcha", "blueberry", "lavender", "cocoa", "starry"];
 
 export function startThemes({ onSignOut }) {
-  $("theme-list").innerHTML = Object.entries(THEMES)
-    .map(
-      ([id, name]) => `
+  $("theme-list").innerHTML = THEMES.map(
+    (id) => `
         <button data-skin="${id}" data-theme-id="${id}">
-          <span class="scene"><b></b></span><span>${name}</span>
+          <span class="scene"><b></b></span><span data-t="themes.${id}">${t(`themes.${id}`)}</span>
         </button>`,
-    )
-    .join("");
+  ).join("");
 
   $("open-themes").onclick = () => {
     markCurrent();
@@ -41,7 +33,7 @@ export function startThemes({ onSignOut }) {
   // Follow a theme picked on another device.
   onChange(() => {
     const saved = getRows("prefs").look?.skin;
-    if (!saved || saved === theme.get() || !(saved === "auto" || THEMES[saved])) return;
+    if (!saved || saved === theme.get() || !(saved === "auto" || THEMES.includes(saved))) return;
     theme.set(saved);
     markCurrent();
   });

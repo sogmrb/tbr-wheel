@@ -1,14 +1,13 @@
 import { SIGN_IN_PROVIDERS } from "../config.js";
+import { onLanguageChange, t } from "../i18n/index.js";
 import { $ } from "../lib/dom.js";
 import { signInWith } from "../data/session.js";
 
-const LABELS = { google: "Continue with Google", apple: "Continue with Apple" };
-export const MESSAGES = {
-  welcome: "Sign in to open your bookshelf. New here? This makes your account too.",
-  canceled: "Sign-in was canceled. Try again when you’re ready.",
-  failed: "Something went wrong while signing you in. Please try again.",
-  offline: "Couldn’t reach your books. Check your connection and try again.",
-};
+let message = "checking";
+function showMessage(name) {
+  message = name;
+  $("sign-in-message").textContent = t(`signIn.${name}`);
+}
 
 const buttons = () => $("sign-in-buttons").querySelectorAll("button");
 const setDisabled = (value) => buttons().forEach((button) => (button.disabled = value));
@@ -22,26 +21,29 @@ function setLocked(locked) {
 
 export function startSignIn() {
   setLocked(true);
+  showMessage("checking");
+  onLanguageChange(() => showMessage(message));
   $("sign-in-buttons").innerHTML = SIGN_IN_PROVIDERS.map(
-    (id, i) => `<button class="${i ? "" : "primary"}" data-provider="${id}">${LABELS[id]}</button>`,
+    (id, i) => `<button class="${i ? "" : "primary"}" data-provider="${id}" data-t="signIn.${id}"></button>`,
   ).join("");
   $("sign-in-buttons").onclick = async (e) => {
     const { provider } = e.target.dataset;
     if (!provider) return;
     setDisabled(true);
-    $("sign-in-message").textContent = "Opening the door…";
+    showMessage("opening");
     try {
       await signInWith(provider);
     } catch {
-      askToSignIn(MESSAGES.failed);
+      askToSignIn("failed");
     }
   };
   // The Back button can restore the page with its buttons still switched off.
-  addEventListener("pageshow", (e) => e.persisted && !$("sign-in").hidden && askToSignIn(MESSAGES.welcome));
+  addEventListener("pageshow", (e) => e.persisted && !$("sign-in").hidden && askToSignIn("welcome"));
 }
 
-export function askToSignIn(message) {
-  $("sign-in-message").textContent = message;
+/** Message is "welcome", "canceled", "failed" or "offline". */
+export function askToSignIn(name) {
+  showMessage(name);
   $("sign-in-buttons").hidden = false;
   setDisabled(false);
 }

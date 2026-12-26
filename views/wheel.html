@@ -1,4 +1,4 @@
-<section id="wheel-view" class="view" aria-label="Wheel">
+<section id="wheel-view" class="view" data-t-aria-label="nav.wheel">
   <svg
     id="window"
     class="deco"
@@ -34,7 +34,7 @@
     <path d="M22 88c0-24 12-37 28-37s28 13 28 37z" style="fill: var(--lamp)" />
     <path d="M22 88q9 8 18.700 0 9 8 18.600 0 9 8 18.700 0" style="fill: var(--lamp)" />
   </svg>
-  <button id="open-themes" aria-label="Choose a theme">
+  <button id="open-themes" data-t-aria-label="themes.open">
     <svg viewBox="0 0 30 30" stroke="#6b4a42" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
       <path
         d="M15 3C8 3 3 8 3 15s5 12 12 12c3 0 3-2 2-4s0-4 3-4h3c3 0 4-2 4-4C27 8 22 3 15 3z"
@@ -45,7 +45,7 @@
       <circle cx="20" cy="9.500" r="2.300" style="fill: var(--slice-3)" />
     </svg>
   </button>
-  <h1 id="sign">TBR wheel</h1>
+  <h1 id="sign" data-t="app.name"></h1>
   <div id="wheel-stage">
     <div id="wheel"></div>
     <svg id="wheel-cat" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty" /></svg>
@@ -81,7 +81,7 @@
         <rect x="12" y="89" width="80" height="14" rx="4" fill="#ffe19c" />
       </g>
     </svg>
-    <button id="spin" disabled>Spin</button>
-    <p id="wheel-status" role="status">Fetching your books…</p>
+    <button id="spin" disabled></button>
+    <p id="wheel-status" role="status"></p>
   </div>
 </section>

@@ -1,3 +1,4 @@
+import { onLanguageChange, t } from "../i18n/index.js";
 import { $, escapeHtml } from "../lib/dom.js";
 import { randomInt, shuffle } from "../lib/random.js";
 import { longestWord } from "../lib/text.js";
@@ -37,10 +38,11 @@ export function startWheel({ onResult, onEmpty }) {
   document.fonts?.ready.then(() => draw({ force: true }));
   onViewChange(() => draw());
   onBooksChange(update);
+  onLanguageChange(update);
   setTimeout(() => {
-    if (!isLoaded()) $("wheel-status").textContent = "Still trying to reach your books…";
+    if (!isLoaded()) $("wheel-status").textContent = t("wheel.slow");
   }, 10000);
-  draw();
+  update();
 }
 
 /* ---------- Choosing the slices ---------- */
@@ -163,16 +165,18 @@ function update() {
   const onWheel = wheelBooks().length;
   const onShelf = shelfBooks().length;
   const button = $("spin");
+  const label = onWheel || !isLoaded() ? "wheel.spin" : onShelf ? "wheel.pickBooks" : "wheel.addBook";
   button.disabled = !isLoaded();
-  button.textContent = onWheel ? "Spin" : onShelf ? "Pick books" : "Add a book";
-  button.style.fontSize = onWheel ? "" : "21px";
+  button.textContent = t(label);
+  button.style.fontSize = label === "wheel.spin" ? "" : "21px";
   $("wheel-status").textContent = statusText(onWheel, onShelf);
 }
 
 function statusText(onWheel, onShelf) {
-  if (!onWheel) return onShelf ? "None of your books are on the wheel" : "Your shelf is empty";
-  if (onWheel > MAX_SLICES) return `Each spin draws ${MAX_SLICES} of your ${onWheel} books`;
-  return onWheel === 1 ? "One book on the wheel" : `${onWheel} books on the wheel`;
+  if (!isLoaded()) return t("wheel.loading");
+  if (!onWheel) return t(onShelf ? "wheel.noneOnWheel" : "wheel.shelfEmpty");
+  if (onWheel > MAX_SLICES) return t("wheel.draws", { count: onWheel, slices: MAX_SLICES });
+  return t("wheel.count", { count: onWheel });
 }
 
 /* ---------- Spinning ---------- */
@@ -192,8 +196,8 @@ export function spin(direction = 1) {
   setSpinning(true);
   skipRequested = false;
   startedAt = performance.now();
-  $("spin").textContent = "Skip";
-  $("wheel-status").textContent = "Round and round…";
+  $("spin").textContent = t("wheel.skip");
+  $("wheel-status").textContent = t("wheel.spinning");
   dealSlices();
   draw({ force: true });
 

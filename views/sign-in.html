@@ -1,11 +1,12 @@
 <div id="sign-in">
-  <h1>TBR wheel</h1>
+  <h1 data-t="app.name"></h1>
   <div id="sign-in-card">
     <svg class="cat" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty" /></svg>
-    <h2>Come on in</h2>
-    <p id="sign-in-message" role="status">Checking who’s there…</p>
+    <h2 data-t="signIn.title"></h2>
+    <p id="sign-in-message" role="status"></p>
     <div id="sign-in-buttons" hidden></div>
-    <p id="sign-in-privacy"><a href="privacy.html">Privacy</a></p>
+    <div class="language-links" data-languages role="group" data-t-aria-label="themes.language"></div>
+    <p id="sign-in-privacy"><a data-t="signIn.privacy" data-t-href="signIn.privacyPage"></a></p>
   </div>
   <div id="sign-in-floor">
     <svg style="left: max(28px, calc(50% - 210px)); width: 78px" viewBox="0 0 68 58" aria-hidden="true">
