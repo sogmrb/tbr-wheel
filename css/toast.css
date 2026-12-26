@@ -66,7 +66,13 @@
 #update-later {
   width: 44px;
   padding: 0;
+  display: grid;
+  place-items: center;
   background: none;
+}
+#update-later svg {
+  width: 17px;
+  height: 17px;
 }
 .selecting #update-notice,
 .spinning #update-notice {
