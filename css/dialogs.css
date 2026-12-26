@@ -259,25 +259,37 @@ input::-webkit-inner-spin-button {
   flex: none;
   accent-color: #e57f96;
 }
-/* Themes and account */
-.skins {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+/* Settings */
+#settings section + section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed color-mix(in srgb, var(--text-soft) 45%, transparent);
 }
-.skins button {
+#settings h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+#theme-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+#theme-list button {
   padding: 0;
   overflow: hidden;
   background: var(--card);
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
   line-height: 1.2;
   border-radius: 18px;
   position: relative;
 }
-.skins button > span {
-  display: block;
-  padding: 8px 4px 9px;
+#theme-list button > span {
+  width: 100%;
+  padding: 6px 3px 7px;
 }
 .scene {
   height: 84px;
@@ -333,25 +345,29 @@ input::-webkit-inner-spin-button {
   border: 2px solid var(--outline);
   z-index: 1;
 }
-.skins [aria-pressed="true"] {
-  outline: 4px solid var(--spin-dark);
+#theme-list [aria-pressed="true"] {
+  outline: 3px solid var(--spin-dark);
   outline-offset: 2px;
 }
 #theme-auto {
   width: 100%;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 #theme-auto[aria-pressed="true"] {
   background: var(--accent);
   color: var(--text-on-color);
 }
-#account {
+.account-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 2px dashed var(--text-soft);
+}
+.account-privacy {
+  display: inline-block;
+  margin: 4px 0 -10px;
+  padding: 10px 0;
+  color: var(--text-soft);
+  font-size: 14px;
 }
 #account-email {
   flex: 1;
@@ -392,10 +408,6 @@ input::-webkit-inner-spin-button {
   box-shadow: 0 -8px 10px var(--panel); /* fields fade out as they scroll under the buttons */
 }
 
-/* Language */
-.language-choice {
-  margin-top: 12px;
-}
 .language-choice [aria-pressed="true"] {
   background: var(--accent);
   color: var(--text-on-color);

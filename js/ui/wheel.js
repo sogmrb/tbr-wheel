@@ -184,7 +184,7 @@ function statusText(onWheel, onShelf) {
 function setSpinning(value) {
   spinning = value;
   document.body.classList.toggle("spinning", value);
-  const others = [$("shelf-view"), $("accepted-view"), $("open-themes"), document.querySelector("nav")];
+  const others = [$("shelf-view"), $("accepted-view"), $("open-settings"), document.querySelector("nav")];
   others.forEach((element) => (element.inert = value));
 }
 

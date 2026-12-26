@@ -103,8 +103,12 @@ export default {
   "import.wrongFile": "That doesn’t look like a Goodreads export",
   "import.nothingNew": "Nothing new in that export",
 
-  "themes.open": "Theme and language",
-  "themes.title": "Pick a theme",
+  "settings.title": "Settings",
+  "settings.theme": "Theme",
+  "settings.language": "Language",
+  "settings.account": "Account",
+  "settings.signOut": "Sign out",
+
   "themes.strawberry": "Strawberry milk",
   "themes.matcha": "Matcha latte",
   "themes.blueberry": "Blueberry sky",
@@ -112,8 +116,6 @@ export default {
   "themes.cocoa": "Cocoa evening",
   "themes.starry": "Starry night",
   "themes.auto": "Match my device",
-  "themes.language": "Language",
-  "themes.signOut": "Sign out",
 
   "signIn.title": "Come on in",
   "signIn.checking": "Who’s there? Let me check…",

@@ -34,7 +34,7 @@ dialog::backdrop {
 #sign::after {
   height: calc(40px + var(--top-space));
 }
-#open-themes {
+#open-settings {
   top: calc(14px + var(--top-space));
   left: max(12px, env(safe-area-inset-left, 0px));
 }

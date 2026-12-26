@@ -18,7 +18,7 @@ Google sign-in returns to the live site unless your local address is added to th
 | --- | --- |
 | `index.html` | The page shell. `data-include` marks where each HTML file goes. |
 | `views/` | Wheel, shelf, accepted books, sign-in and the bottom tabs |
-| `dialogs/` | Book card, add/edit form, Goodreads import, themes |
+| `dialogs/` | Book card, add/edit form, Goodreads import, settings |
 | `css/` | One file per part of the page. Colors live in `themes.css`. |
 | `js/main.js` | Starts everything and connects the parts |
 | `js/ui/` | One module per view or dialog |

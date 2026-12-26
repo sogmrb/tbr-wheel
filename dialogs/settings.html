@@ -1,0 +1,31 @@
+<dialog id="settings" aria-labelledby="settings-title">
+  <svg class="peek" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty" /></svg>
+  <div class="dialog-head"><h2 tabindex="-1" autofocus id="settings-title" data-t="settings.title"></h2></div>
+  <button class="close" data-close data-t-aria-label="app.close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cross" /></svg>
+  </button>
+  <div class="dialog-body">
+    <section aria-labelledby="settings-theme">
+      <h3 id="settings-theme" data-t="settings.theme"></h3>
+      <div id="theme-list"></div>
+      <button id="theme-auto" data-theme-id="auto" data-t="themes.auto"></button>
+    </section>
+    <section aria-labelledby="settings-language">
+      <h3 id="settings-language" data-t="settings.language"></h3>
+      <div
+        class="language-choice halves"
+        data-languages
+        role="group"
+        aria-labelledby="settings-language"
+      ></div>
+    </section>
+    <section id="account" aria-labelledby="settings-account" hidden>
+      <h3 id="settings-account" data-t="settings.account"></h3>
+      <div class="account-row">
+        <span id="account-email"></span>
+        <button id="sign-out" data-t="settings.signOut"></button>
+      </div>
+      <a class="account-privacy" data-t="signIn.privacy" data-t-href="signIn.privacyPage"></a>
+    </section>
+  </div>
+</dialog>

@@ -102,8 +102,12 @@ export default {
   "import.wrongFile": "Bu, Goodreads dosyasına benzemiyor",
   "import.nothingNew": "Bu dosyada yeni kitap yok",
 
-  "themes.open": "Tema ve dil",
-  "themes.title": "Tema seç",
+  "settings.title": "Ayarlar",
+  "settings.theme": "Tema",
+  "settings.language": "Dil",
+  "settings.account": "Hesap",
+  "settings.signOut": "Çıkış yap",
+
   "themes.strawberry": "Çilekli süt",
   "themes.matcha": "Matcha latte",
   "themes.blueberry": "Yaban mersini",
@@ -111,8 +115,6 @@ export default {
   "themes.cocoa": "Kakao keyfi",
   "themes.starry": "Yıldızlı gece",
   "themes.auto": "Cihazıma uysun",
-  "themes.language": "Dil",
-  "themes.signOut": "Çıkış yap",
 
   "signIn.title": "Buyur, içeri gel",
   "signIn.checking": "Kim o? Bir bakayım…",

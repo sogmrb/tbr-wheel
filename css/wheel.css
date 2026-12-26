@@ -44,7 +44,7 @@
   top: 0;
   width: 96px;
 }
-#open-themes {
+#open-settings {
   position: absolute;
   left: 12px;
   top: 14px;
@@ -55,8 +55,8 @@
   display: grid;
   place-items: center;
 }
-#open-themes svg {
-  width: 28px;
+#open-settings svg {
+  width: 34px;
 }
 #wheel-stage {
   flex: 1;

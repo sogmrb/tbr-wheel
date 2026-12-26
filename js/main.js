@@ -14,7 +14,7 @@ import { startLanguage } from "./ui/language.js";
 import { showView, startNav } from "./ui/nav.js";
 import { setFilter, showEverything, startShelf } from "./ui/shelf.js";
 import { askToSignIn, openTheDoor, startSignIn } from "./ui/sign-in.js";
-import { showAccount, startThemes } from "./ui/themes.js";
+import { showAccount, startSettings } from "./ui/settings.js";
 import { showToast } from "./ui/toast.js";
 import { startUpdates } from "./ui/updates.js";
 import { startWheel } from "./ui/wheel.js";
@@ -38,7 +38,7 @@ function startUi() {
   startBookCard();
   startBookForm({ onAdded: showEverything, onImport: openImport });
   startImport();
-  startThemes({ onSignOut: leave });
+  startSettings({ onSignOut: leave });
   onSaveError(() => showToast(t("save.failed")));
   startUpdates();
   startLanguage();

@@ -8,7 +8,7 @@ const { theme } = window;
 
 const THEMES = ["strawberry", "matcha", "blueberry", "lavender", "cocoa", "starry"];
 
-export function startThemes({ onSignOut }) {
+export function startSettings({ onSignOut }) {
   $("theme-list").innerHTML = THEMES.map(
     (id) => `
         <button data-skin="${id}" data-theme-id="${id}">
@@ -16,18 +16,18 @@ export function startThemes({ onSignOut }) {
         </button>`,
   ).join("");
 
-  $("open-themes").onclick = () => {
+  $("open-settings").onclick = () => {
     markCurrent();
-    $("themes").showModal();
+    $("settings").showModal();
   };
-  $("themes").onclick = (e) => {
+  $("settings").onclick = (e) => {
     const id = e.target.closest("[data-theme-id]")?.dataset.themeId;
     if (!id || id === theme.get()) return;
     theme.set(id);
     markCurrent();
     saveRows("prefs", [["look", { skin: id }]]);
   };
-  closeOnOutsideTap("themes");
+  closeOnOutsideTap("settings");
   $("sign-out").onclick = onSignOut;
 
   // Follow a theme picked on another device.
@@ -45,7 +45,7 @@ export function showAccount(user) {
 }
 
 function markCurrent() {
-  $("themes")
+  $("settings")
     .querySelectorAll("[data-theme-id]")
     .forEach((button) => button.setAttribute("aria-pressed", button.dataset.themeId === theme.get()));
 }
