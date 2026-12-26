@@ -172,11 +172,12 @@ body #toast{bottom:calc(76px + max(24px,env(safe-area-inset-bottom,0px)))}
 #gcard .cat{position:absolute;width:128px;left:50%;margin-left:-64px;bottom:calc(100% - 25px);z-index:-1}
 #gcard h2{font-size:28px}#gmsg{margin:10px 0 18px;min-height:2.800em}
 #gbtns{display:grid;gap:12px}#gbtns button{min-height:54px;font-size:17px}
+#gpriv{margin:14px 0 -8px;font-size:14px}#gpriv a{color:var(--soft);display:inline-block;padding:8px}
 #gfloor{align-self:stretch;height:calc(76px + env(safe-area-inset-bottom,0px));background:repeating-linear-gradient(90deg,#0000 0 118px,var(--wood2) 118px 121px),var(--wood);border-top:3px solid var(--o);box-shadow:inset 0 12px 0 var(--wood2);position:relative;flex:none}
 #gfloor svg{position:absolute;bottom:calc(100% - 3px)}
 </style>
 <div id="gate"><h1>TBR wheel</h1>
-  <div id="gcard"><svg class="cat" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty"/></svg><h2>Come on in</h2><p id="gmsg" role="status">Checking who’s there…</p><div id="gbtns" hidden></div></div>
+  <div id="gcard"><svg class="cat" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty"/></svg><h2>Come on in</h2><p id="gmsg" role="status">Checking who’s there…</p><div id="gbtns" hidden></div><p id="gpriv"><a href="privacy.html">Privacy</a></p></div>
   <div id="gfloor"><svg style="left:max(28px,calc(50% - 210px));width:78px" viewBox="0 0 68 58" aria-hidden="true"><use href="#mochi"/></svg><svg style="right:max(24px,calc(50% - 210px));width:92px" viewBox="0 0 100 104" aria-hidden="true"><g stroke="#6b4a42" stroke-width="3" stroke-linejoin="round"><use href="#bunny"/><rect x="6" y="76" width="88" height="15" rx="4" fill="#d5c8f0"/><rect x="12" y="89" width="80" height="14" rx="4" fill="#ffe19c"/></g></svg></div>
 </div>
 <nav aria-label="Pages">
