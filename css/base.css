@@ -12,9 +12,8 @@ body {
   background: var(--wall);
   color: var(--text);
   font:
-    500 16px/1.4 "Zen Maru Gothic",
+    500 16px/1.4 "Baloo 2",
     "Hiragino Maru Gothic ProN",
-    Nunito,
     system-ui,
     sans-serif;
   overflow: hidden;

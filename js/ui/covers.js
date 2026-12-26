@@ -1,4 +1,5 @@
 import { escapeHtml } from "../lib/dom.js";
+import { longestWord } from "../lib/text.js";
 
 const COLORS = [0, 1, 2, 3, 4, 5, 6].map((i) => `var(--slice-${i})`);
 const PATTERNS = [
@@ -35,9 +36,6 @@ const look = (book) => {
     height: 128 + (h % 4) * 4,
   };
 };
-
-// The longest word decides how large the title can be without breaking.
-const longestWord = (title) => Math.max(...title.split(/\s+/).map((word) => word.length));
 
 /** The small cover on the shelf. */
 export function smallCover(book) {

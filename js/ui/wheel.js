@@ -1,5 +1,6 @@
 import { $, escapeHtml } from "../lib/dom.js";
 import { randomInt, shuffle } from "../lib/random.js";
+import { longestWord } from "../lib/text.js";
 import { findBook, isLoaded, onBooksChange, shelfBooks, wheelBooks } from "../data/books.js";
 import { onViewChange } from "./nav.js";
 
@@ -144,10 +145,12 @@ function sliceSvg(book, index, count, size) {
 function sliceLabel(book, angle, size) {
   const unit = 200 / size;
   const height = Math.min(2 * 46 * Math.tan((angle * Math.PI) / 360), 34) / unit;
-  const fontSize = Math.max(11, Math.min(15, size * 0.036));
+  const width = 53 / unit;
+  const largest = Math.max(11, Math.min(15, size * 0.036));
+  const fontSize = Math.min(largest, width / (longestWord(book.title) * 0.58));
   return `
     <g transform="translate(0 -84) rotate(90) scale(${unit})">
-      <foreignObject x="0" y="${-height / 2}" width="${53 / unit}" height="${height}">
+      <foreignObject x="0" y="${-height / 2}" width="${width}" height="${height}">
         <div style="font-size:${fontSize}px"><span>${escapeHtml(book.title)}</span></div>
       </foreignObject>
     </g>`;

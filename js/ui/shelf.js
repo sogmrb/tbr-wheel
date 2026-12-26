@@ -1,4 +1,5 @@
 import { $, escapeHtml, plural } from "../lib/dom.js";
+import { simplify } from "../lib/text.js";
 import { findBook, isLoaded, onBooksChange, saveBooks, seriesLabel, shelfBooks } from "../data/books.js";
 import { deleteWithUndo } from "./book-actions.js";
 import { showBook } from "./book-card.js";
@@ -18,7 +19,10 @@ const selected = new Set();
 export function startShelf() {
   $("filters").onclick = (e) => e.target.dataset.filter && setFilter(e.target.dataset.filter);
   $("search").oninput = render;
-  $("search").onkeydown = (e) => e.key === "Enter" && e.target.blur();
+  $("search").onkeydown = (e) => {
+    // Braces matter: returning false from here would block the key.
+    if (e.key === "Enter") e.target.blur();
+  };
   $("add-book").onclick = () => (isLoaded() ? openBookForm() : showToast("Your list is still loading"));
   $("shelf-empty").onclick = (e) => {
     if ("new" in e.target.dataset) openBookForm({ values: { title: $("search").value.trim() } });
@@ -74,10 +78,10 @@ function withDecorations(books) {
 }
 
 function render() {
-  const query = $("search").value.trim().toLowerCase();
+  const query = simplify($("search").value.trim());
   const all = shelfBooks();
   const books = all.filter((book) => {
-    const text = `${book.title} ${book.author} ${seriesLabel(book)}`.toLowerCase();
+    const text = simplify(`${book.title} ${book.author} ${seriesLabel(book)}`);
     return matchesFilter(book, filter) && text.includes(query);
   });
   const plain = query || filter !== "all";
