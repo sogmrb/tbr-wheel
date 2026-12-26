@@ -1,7 +1,8 @@
 /* Sign-in page. */
 #sign-in {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: var(--app-height);
   z-index: 20;
   display: flex;
   flex-direction: column;

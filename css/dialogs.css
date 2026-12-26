@@ -3,7 +3,7 @@ dialog {
   padding: 0;
   margin: auto;
   width: min(410px, 100% - 24px);
-  max-height: 94%;
+  max-height: calc(94% - var(--top-space));
   border: 3px solid var(--outline);
   border-radius: 26px;
   background: var(--panel);
@@ -11,21 +11,29 @@ dialog {
   box-shadow: 0 7px 0 var(--outline);
   overflow: visible;
 }
+/* Where a centered card would lift the peeking character into the status bar, js/ui/dialogs.js moves
+   it down to --clear-top instead. */
+dialog.clear-peek {
+  margin-block: var(--clear-top) auto;
+  max-height: calc(100% - var(--clear-top) - 12px - env(safe-area-inset-bottom, 0px));
+}
 /* On short screens the middle of a dialog scrolls, so its buttons can always be reached. */
 dialog[open] {
   display: flex;
   flex-direction: column;
+  animation: up 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 .dialog-body {
+  padding: 18px 18px 22px;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 0 0 23px 23px;
 }
+/* Tall enough to still cover the page when the keyboard slides it up. */
 dialog::backdrop {
   background: #4a332ea8;
-}
-dialog[open] {
-  animation: up 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
+  bottom: auto;
+  height: 200lvh;
 }
 @keyframes up {
   from {
@@ -40,6 +48,7 @@ dialog[open] {
   width: 112px;
   margin-left: -56px;
   z-index: -1;
+  transition: opacity 0.2s;
 }
 .dialog-head {
   background:
@@ -84,14 +93,12 @@ dialog[open] {
 .close:active {
   transform: scale(0.92);
 }
-.dialog-body {
-  padding: 18px 18px 22px;
-}
-.actions {
+.actions,
+.halves {
   display: grid;
   gap: 12px;
 }
-.actions.halves {
+.halves {
   grid-template-columns: 1fr 1fr;
 }
 /* Book card */
@@ -217,11 +224,6 @@ input[type="number"] {
 input::-webkit-inner-spin-button {
   display: none;
 }
-.halves {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
 #book-form-hint {
   margin: 0 0 12px;
 }
@@ -291,13 +293,13 @@ input::-webkit-inner-spin-button {
   width: 100%;
   padding: 6px 3px 7px;
 }
-.scene {
+#theme-list .scene {
   height: 84px;
   position: relative;
   background: var(--wall-pattern), var(--wall);
   border-bottom: 2.5px solid var(--outline);
   display: block;
-  padding: 0 !important;
+  padding: 0;
   overflow: hidden;
 }
 .scene::before {
@@ -353,7 +355,8 @@ input::-webkit-inner-spin-button {
   width: 100%;
   margin-top: 12px;
 }
-#theme-auto[aria-pressed="true"] {
+#theme-auto[aria-pressed="true"],
+.language-choice [aria-pressed="true"] {
   background: var(--accent);
   color: var(--text-on-color);
 }
@@ -362,12 +365,33 @@ input::-webkit-inner-spin-button {
   align-items: center;
   gap: 10px;
 }
-.account-privacy {
-  display: inline-block;
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin: 4px 0 -10px;
+}
+.account-privacy {
   padding: 10px 0;
   color: var(--text-soft);
   font-size: 14px;
+}
+#delete-account {
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+#delete-confirm p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+#delete-confirm button {
+  min-height: 40px;
+  padding: 4px 10px;
+  font-size: 15px;
 }
 #account-email {
   flex: 1;
@@ -386,9 +410,6 @@ input::-webkit-inner-spin-button {
   margin-block: 0;
   max-height: calc(var(--visible-height) - var(--gap-above) - 16px);
 }
-.peek {
-  transition: opacity 0.2s;
-}
 .typing .peek {
   opacity: 0;
 }
@@ -406,9 +427,4 @@ input::-webkit-inner-spin-button {
   padding: 8px 18px 14px;
   background: var(--panel);
   box-shadow: 0 -8px 10px var(--panel); /* fields fade out as they scroll under the buttons */
-}
-
-.language-choice [aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--text-on-color);
 }

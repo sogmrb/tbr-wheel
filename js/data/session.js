@@ -4,9 +4,8 @@ export const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
   auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true },
 });
 
-const homeUrl = () => location.origin + location.pathname;
-
 const LAST_USER_KEY = "tbr-user";
+const homeUrl = () => location.origin + location.pathname;
 
 /** Who used this browser last, so the app can open before the server has answered. */
 export function lastUser() {
@@ -47,6 +46,13 @@ export async function signInWith(provider) {
     options: { redirectTo: homeUrl(), queryParams },
   });
   if (error) throw error;
+}
+
+/** Deletes the account and everything saved in it, then forgets the session here. */
+export async function deleteAccount() {
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) throw error;
+  await signOut();
 }
 
 export async function signOut() {
