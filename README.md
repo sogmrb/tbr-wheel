@@ -24,5 +24,6 @@ Google sign-in returns to the live site unless your local address is added to th
 | `js/ui/` | One module per view or dialog |
 | `js/data/` | Sign-in, syncing and the reading list |
 | `js/lib/` | Small helpers with no knowledge of the app |
+| `service-worker.js` | Fetches the newest files on every visit and keeps copies for offline use |
 | `supabase/schema.sql` | The database table and its access rules |
 | `vendor/` | Supabase's JavaScript library |
