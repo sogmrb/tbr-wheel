@@ -32,7 +32,7 @@ const hash = (book) => [...book.id].reduce((h, char) => (h * 31 + char.charCodeA
 const look = (book) => {
   const h = hash(book);
   return {
-    style: `--cover:${COLORS[h % 7]};--cover-pattern:${PATTERNS[(h >>> 4) % 4]}`,
+    style: `--cover:${COLORS[h % COLORS.length]};--cover-pattern:${PATTERNS[(h >>> 4) % PATTERNS.length]}`,
     art: COVER_ART[(h >>> 7) % COVER_ART.length],
     height: 128 + (h % 4) * 4,
   };

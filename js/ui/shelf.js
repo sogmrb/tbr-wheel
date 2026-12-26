@@ -2,7 +2,7 @@ import { onLanguageChange, t } from "../i18n/index.js";
 import { $, escapeHtml } from "../lib/dom.js";
 import { simplify } from "../lib/text.js";
 import { findBook, isLoaded, onBooksChange, saveBooks, seriesLabel, shelfBooks } from "../data/books.js";
-import { deleteWithUndo } from "./book-actions.js";
+import { deleteWithUndo, undoTime } from "./book-actions.js";
 import { showBook } from "./book-card.js";
 import { openBookForm } from "./book-form.js";
 import { renderBookList } from "./book-list.js";
@@ -177,7 +177,7 @@ function applyToSelected(action) {
   saveBooks(before.map((book) => ({ ...book, status: action })));
   showToast(t(action === "on" ? "shelf.movedOn" : "shelf.movedOff", { count: before.length }), {
     undo: () => saveBooks(before.filter((book) => findBook(book.id))),
-    duration: before.length > 5 ? 20000 : 5000,
+    duration: undoTime(before.length),
   });
 }
 

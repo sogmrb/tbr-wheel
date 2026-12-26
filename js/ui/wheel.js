@@ -83,8 +83,9 @@ const turnTo = (degrees) => {
 
 function draw({ force = false } = {}) {
   if (spinning && !force) return;
-  if (slicesAreStale()) dealSlices();
-  slices = slices.map((book) => findBook(book.id));
+  // While spinning, the slices stay as dealt, so the wheel still stops on the winner.
+  if (!spinning && slicesAreStale()) dealSlices();
+  slices = slices.map((book) => findBook(book.id) ?? book);
 
   const { clientWidth: width, clientHeight: height } = $("wheel-stage");
   if (!width || !height) return;
@@ -165,7 +166,7 @@ function update() {
   const label = onWheel || !isLoaded() ? "wheel.spin" : onShelf ? "wheel.pickBooks" : "wheel.addBook";
   button.disabled = !isLoaded();
   button.textContent = t(label);
-  button.style.fontSize = label === "wheel.spin" ? "" : "21px";
+  button.classList.toggle("long-label", label !== "wheel.spin");
   $("wheel-status").textContent = statusText(onWheel, onShelf);
 }
 

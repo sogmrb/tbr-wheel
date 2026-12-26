@@ -6,6 +6,9 @@ import { showToast } from "./toast.js";
 
 const shorten = (text) => (text.length > 24 ? text.slice(0, 23) + "…" : text);
 
+/** A change to many books leaves more time to undo it. */
+export const undoTime = (count) => (count > 5 ? 20000 : 5000);
+
 export function deleteWithUndo(books) {
   deleteBooks(books);
   const message =
@@ -14,7 +17,7 @@ export function deleteWithUndo(books) {
       : t("card.deletedOne", { title: shorten(books[0].title) });
   showToast(message, {
     undo: () => saveBooks(books),
-    duration: books.length > 5 ? 20000 : 5000,
+    duration: undoTime(books.length),
   });
 }
 
