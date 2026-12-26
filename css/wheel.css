@@ -7,7 +7,7 @@
   align-self: center;
   position: relative;
   z-index: 2;
-  margin-top: 24px;
+  margin-top: calc(24px + var(--top-space));
   padding: 9px 24px 11px;
   background: var(--wood);
   color: light-dark(#5b3f39, #fff3ea);
@@ -22,7 +22,7 @@
   position: absolute;
   bottom: 100%;
   width: 3px;
-  height: 40px;
+  height: calc(40px + var(--top-space));
   background: var(--outline);
   left: 26px;
 }
@@ -36,18 +36,18 @@
 }
 #window {
   left: max(-34px, calc(50% - 430px));
-  top: 70px;
+  top: calc(70px + var(--top-space));
   width: 132px;
 }
 #lamp {
   right: max(-4px, calc(50% - 400px));
-  top: 0;
+  top: var(--top-space);
   width: 96px;
 }
 #open-settings {
   position: absolute;
-  left: 12px;
-  top: 14px;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  top: calc(14px + var(--top-space));
   z-index: 3;
   width: 48px;
   min-height: 48px;
@@ -135,6 +135,9 @@
     inset 0 7px 0 var(--spin-light),
     0 8px 0 -1px var(--spin-dark),
     0 11px 0 1px var(--outline);
+}
+#spin.long-label {
+  font-size: 21px;
 }
 #spin:active {
   transform: translateY(6px);

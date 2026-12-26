@@ -4,9 +4,8 @@ export const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
   auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true },
 });
 
-const homeUrl = () => location.origin + location.pathname;
-
 const LAST_USER_KEY = "tbr-user";
+const homeUrl = () => location.origin + location.pathname;
 
 /** Who used this browser last, so the app can open before the server has answered. */
 export function lastUser() {

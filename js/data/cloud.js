@@ -4,6 +4,7 @@ import { supabase } from "./session.js";
 
 const MAX_WRITES_AT_ONCE = 4;
 const MAX_RETRIES = 5;
+const PAGE_SIZE = 1000; // the most rows Supabase sends in one answer
 
 let user = null;
 let rows = {}; // rows[collection][id] = data
@@ -20,10 +21,13 @@ export const onChange = (listener) => changeListeners.add(listener);
 export const onSaveError = (listener) => errorListeners.add(listener);
 export const getRows = (collection) => rows[collection] ?? {};
 
-function setRow(target, key, data) {
+const splitKey = (key) => {
   const slash = key.indexOf("/");
-  const collection = key.slice(0, slash);
-  const id = key.slice(slash + 1);
+  return { collection: key.slice(0, slash), id: key.slice(slash + 1) };
+};
+
+function setRow(target, key, data) {
+  const { collection, id } = splitKey(key);
   target[collection] ??= {};
   if (data) target[collection][id] = data;
   else delete target[collection][id];
@@ -36,11 +40,25 @@ function changed() {
   changeListeners.forEach((listener) => listener());
 }
 
+/** Fetches every row, a page at a time. */
+async function fetchAll() {
+  const all = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("docs")
+      .select("collection,id,data")
+      .order("collection")
+      .order("id")
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    all.push(...data);
+    if (data.length < PAGE_SIZE) return all;
+  }
+}
+
 async function download() {
-  const { data, error } = await supabase.from("docs").select("collection,id,data").limit(5000);
-  if (error) throw error;
   const fresh = {};
-  for (const row of data) setRow(fresh, `${row.collection}/${row.id}`, row.data);
+  for (const row of await fetchAll()) setRow(fresh, `${row.collection}/${row.id}`, row.data);
   // Anything still being sent is newer than what was just downloaded.
   for (const [key, value] of unsaved) setRow(fresh, key, value);
   rows = fresh;
@@ -110,21 +128,27 @@ async function send(key) {
     if (!error) break;
     const worthRetrying = !status || status === 401 || status === 429 || status >= 500;
     if (!worthRetrying || attempt === MAX_RETRIES) {
-      unsaved.delete(key);
       errorListeners.forEach((listener) => listener(error));
-      download().catch(() => {}); // show what is really saved
+      if (finished(key, data)) download().catch(() => {}); // show what is really saved
       return;
     }
     await wait(500 * 2 ** attempt + Math.random() * 300);
   }
-  // It may have changed again while it was being sent.
-  if (unsaved.get(key) === data) unsaved.delete(key);
-  else queue.push(key);
+  finished(key, data);
+}
+
+/** Returns true if nothing newer is waiting. A newer change, made while this one was sent, goes next. */
+function finished(key, data) {
+  if (unsaved.get(key) !== data) {
+    queue.push(key);
+    return false;
+  }
+  unsaved.delete(key);
+  return true;
 }
 
 async function upload(key, data) {
-  const slash = key.indexOf("/");
-  const row = { user_id: user.id, collection: key.slice(0, slash), id: key.slice(slash + 1) };
+  const row = { user_id: user.id, ...splitKey(key) };
   const table = supabase.from("docs");
   try {
     return await (data

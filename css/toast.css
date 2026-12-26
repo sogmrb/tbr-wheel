@@ -41,7 +41,7 @@
   inset: -9px -6px;
 }
 @media (pointer: coarse) and (max-width: 979px) {
-  body #toast {
+  #toast {
     bottom: calc(76px + max(24px, env(safe-area-inset-bottom, 0px)));
   }
 }
@@ -110,7 +110,7 @@
 }
 @media (max-height: 480px) and (orientation: landscape) {
   #update-notice,
-  body #toast {
+  #toast {
     bottom: calc(60px + max(8px, env(safe-area-inset-bottom, 0px)));
   }
 }

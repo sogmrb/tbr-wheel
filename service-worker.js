@@ -3,14 +3,20 @@
 // Right after a release the servers can hand out a mix of old and new files. So a new version is
 // downloaded next to the current one, and used only when every file matches its fingerprint in
 // version.json. The page is then told that a new version is ready.
+//
+// An open page keeps the version it was opened with. Which one that is is saved, not just kept in
+// memory, because the browser stops this worker when it's idle and starts it again for the next request.
 
 const STATE = "tbr-state";
 const READY = "/ready-version";
+const PAGE_PREFIX = "/page-version/"; // + the page's client id
 const RETRY_AFTER_MS = 15000;
 const MAX_TRIES = 8;
+// A page that has just been requested may not be listed as open yet, so its entry isn't removed.
+const NEW_PAGE_GRACE_MS = 60000;
 
 const cacheName = (version) => `tbr-files-${version}`;
-const versionOfClient = new Map(); // a page keeps the version it was opened with
+const versionOfPage = new Map(); // what has been read or saved since this worker started
 let updating = null;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -22,16 +28,15 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  const url = new URL(request.url);
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
-  event.respondWith(answer(event, url));
+  event.respondWith(answer(event, new URL(request.url)));
 });
 
 async function answer(event, url) {
   const isPage = event.request.mode === "navigate";
-  const version = (!isPage && versionOfClient.get(event.clientId)) || (await readyVersion());
+  const version = (!isPage && (await pageVersion(event.clientId))) || (await readyVersion());
   if (!version) return fetch(event.request);
-  if (isPage) versionOfClient.set(event.resultingClientId, version);
+  if (isPage) event.waitUntil(rememberPage(event.resultingClientId, version));
 
   // The address may carry a one-time sign-in code. Only the page needs it.
   const path = url.origin + url.pathname.replace(/\/$/, "/index.html");
@@ -44,6 +49,43 @@ async function readyVersion() {
   return saved ? saved.text() : null;
 }
 
+/** The version a page was opened with, or null if it isn't known. */
+async function pageVersion(clientId) {
+  if (!clientId) return null;
+  if (!versionOfPage.has(clientId)) {
+    const saved = await (await caches.open(STATE)).match(PAGE_PREFIX + clientId);
+    versionOfPage.set(clientId, saved ? await saved.text() : null);
+  }
+  return versionOfPage.get(clientId);
+}
+
+async function rememberPage(clientId, version) {
+  if (!clientId) return;
+  versionOfPage.set(clientId, version);
+  const saved = new Response(version, { headers: { "x-saved-at": String(Date.now()) } });
+  await (await caches.open(STATE)).put(PAGE_PREFIX + clientId, saved);
+}
+
+/** Forgets pages that have been closed. Returns the versions the open pages use. */
+async function versionsInUse() {
+  const state = await caches.open(STATE);
+  const open = new Set((await self.clients.matchAll({ includeUncontrolled: true })).map((page) => page.id));
+  const inUse = new Set();
+  for (const request of await state.keys()) {
+    const { pathname } = new URL(request.url);
+    if (!pathname.startsWith(PAGE_PREFIX)) continue;
+    const clientId = pathname.slice(PAGE_PREFIX.length);
+    const saved = await state.match(request);
+    const isNew = Date.now() - Number(saved.headers.get("x-saved-at")) < NEW_PAGE_GRACE_MS;
+    if (open.has(clientId) || isNew) inUse.add(await saved.text());
+    else {
+      versionOfPage.delete(clientId);
+      await state.delete(request);
+    }
+  }
+  return inUse;
+}
+
 /** Downloads the newest version if there is one, then tells every open page which version is ready. */
 function update() {
   updating ??= downloadNewest()
@@ -54,6 +96,7 @@ function update() {
 }
 
 async function announce() {
+  await versionsInUse(); // a good moment to forget closed pages
   const ready = await readyVersion();
   const pages = await self.clients.matchAll({ includeUncontrolled: true });
   if (ready) pages.forEach((page) => page.postMessage({ ready }));
@@ -92,10 +135,12 @@ async function sha256(response) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** Pages that are still open keep using the previous version, so that one stays too. */
+/** Open pages keep the version they were opened with, so every version still in use stays. */
 async function makeReady(version) {
   const previous = await readyVersion();
   await (await caches.open(STATE)).put(READY, new Response(version));
-  const keep = [STATE, cacheName(version), cacheName(previous)];
-  for (const name of await caches.keys()) if (!keep.includes(name)) await caches.delete(name);
+  // The previous version also stays for pages opened before their versions were saved.
+  const versions = [version, previous, ...(await versionsInUse())];
+  const keep = new Set([STATE, ...versions.map(cacheName)]);
+  for (const name of await caches.keys()) if (!keep.has(name)) await caches.delete(name);
 }
