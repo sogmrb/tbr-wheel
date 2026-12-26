@@ -36,11 +36,11 @@ $('out').onclick=async()=>{const k=KEY;await sb.auth.signOut({scope:'local'}).ca
 lock(true);
 (async()=>{
   if(!sb){say('Sign-in isn’t set up yet.');$('gbtns').querySelectorAll('button').forEach(b=>b.disabled=true);$('gbtns').hidden=false;return}
-  const err=new URLSearchParams(location.search).get('error_description');
+  const err=new URLSearchParams(location.search).get('error');
   const {data}=await sb.auth.getSession().catch(()=>({data:{}}));
   if(location.search)history.replaceState(null,'',location.pathname);
   if(data.session)return enter(data.session.user);
-  $('gbtns').hidden=false;say(err?'Sign-in was canceled. Try again when you’re ready.':'Sign in to open your bookshelf. New here? This makes your account too.');
+  if(err)console.warn('sign-in:',err);$('gbtns').hidden=false;say(err==='access_denied'?'Sign-in was canceled. Try again when you’re ready.':err?'Something went wrong while signing you in. Please try again.':'Sign in to open your bookshelf. New here? This makes your account too.');
 })();
 sb?.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'&&me)location.replace(location.pathname)});
 }
