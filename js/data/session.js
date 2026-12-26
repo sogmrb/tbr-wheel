@@ -48,6 +48,13 @@ export async function signInWith(provider) {
   if (error) throw error;
 }
 
+/** Deletes the account and everything saved in it, then forgets the session here. */
+export async function deleteAccount() {
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) throw error;
+  await signOut();
+}
+
 export async function signOut() {
   rememberUser(null);
   await supabase.auth.signOut({ scope: "local" }).catch(() => {});

@@ -21,11 +21,24 @@
     </section>
     <section id="account" aria-labelledby="settings-account" hidden>
       <h3 id="settings-account" data-t="settings.account"></h3>
-      <div class="account-row">
-        <span id="account-email"></span>
-        <button id="sign-out" data-t="settings.signOut"></button>
+      <div id="account-details">
+        <div class="account-row">
+          <span id="account-email"></span>
+          <button id="sign-out" data-t="settings.signOut"></button>
+        </div>
+        <div class="account-links">
+          <a class="account-privacy" data-t="signIn.privacy" data-t-href="signIn.privacyPage"></a>
+          <button id="delete-account" class="link-button danger" data-t="settings.deleteAccount"></button>
+        </div>
       </div>
-      <a class="account-privacy" data-t="signIn.privacy" data-t-href="signIn.privacyPage"></a>
+      <!-- Takes the place of the account details, so the card keeps its height -->
+      <div id="delete-confirm" role="group" aria-labelledby="delete-question" hidden>
+        <p id="delete-question" data-t="settings.deleteConfirm"></p>
+        <div class="halves">
+          <button id="delete-no" data-t="settings.deleteNo"></button>
+          <button id="delete-yes" class="danger" data-t="settings.deleteYes"></button>
+        </div>
+      </div>
     </section>
   </div>
 </dialog>
