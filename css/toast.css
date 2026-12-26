@@ -15,7 +15,7 @@
   color: var(--text);
   border: 2.5px solid var(--outline);
   border-radius: 18px;
-  padding: 5px 6px 5px 16px;
+  padding: 5px 9px 5px 16px;
   min-height: 52px;
   font-weight: 700;
   box-shadow: 0 3px 0 var(--outline);
@@ -24,11 +24,21 @@
   padding-right: 4px;
 }
 #toast button {
+  position: relative;
+  min-height: 30px;
+  padding: 0 12px;
   border: 0;
+  border-radius: 10px;
   box-shadow: none;
   background: var(--accent);
   color: var(--text-on-color);
-  min-height: 44px;
+  font-size: 14px;
+  line-height: 1;
+}
+#toast button::after {
+  content: "";
+  position: absolute;
+  inset: -9px -6px;
 }
 @media (pointer: coarse) and (max-width: 979px) {
   body #toast {
@@ -48,7 +58,7 @@
   gap: 6px;
   width: max-content;
   max-width: calc(100% - 28px);
-  padding: 5px 6px 5px 16px;
+  padding: 6px 6px 6px 15px;
   background: var(--card);
   border: 2.5px solid var(--outline);
   border-radius: 18px;
@@ -59,20 +69,31 @@
   padding-right: 6px;
 }
 #update-notice button {
-  min-height: 44px;
+  position: relative;
+  min-height: 28px;
+  padding: 0 11px;
   border: 0;
+  border-radius: 10px;
   box-shadow: none;
+  font-size: 14px;
+  line-height: 1;
 }
-#update-later {
-  width: 44px;
+/* The part that can be tapped is taller than the button. */
+#update-notice button::after {
+  content: "";
+  position: absolute;
+  inset: -9px -3px;
+}
+#update-notice #update-later {
+  width: 30px;
   padding: 0;
   display: grid;
   place-items: center;
   background: none;
 }
 #update-later svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
 }
 .selecting #update-notice,
 .spinning #update-notice {
@@ -82,14 +103,9 @@
 @media (pointer: coarse) and (max-width: 979px) {
   #update-notice {
     bottom: calc(70px + max(24px, env(safe-area-inset-bottom, 0px)));
-    padding: 1px 2px 1px 14px;
+    padding: 6px 5px 6px 14px;
     font-size: 15px;
     white-space: nowrap;
-  }
-  #update-notice button {
-    min-height: 38px;
-    padding-block: 2px;
-    border-radius: 13px;
   }
 }
 @media (max-height: 480px) and (orientation: landscape) {
