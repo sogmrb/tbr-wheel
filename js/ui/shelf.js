@@ -9,6 +9,7 @@ import { renderBookList } from "./book-list.js";
 import { DECORATIONS } from "./covers.js";
 import { onViewChange } from "./nav.js";
 import { showToast } from "./toast.js";
+import { typePlaceholder } from "./typed-placeholder.js";
 
 const LONG_PRESS_MS = 480;
 
@@ -49,10 +50,22 @@ export function startShelf() {
     if (e.key === "Escape" && selecting && !document.querySelector("dialog[open]")) setSelecting(false);
   });
 
-  onViewChange(() => selecting && setSelecting(false));
+  onViewChange(() => {
+    if (selecting) setSelecting(false);
+    invite();
+  });
   onBooksChange(render);
-  onLanguageChange(render);
+  onLanguageChange(() => {
+    render();
+    invite();
+  });
   render();
+}
+
+/** Types the hint into the search box each time the shelf comes into view. */
+function invite() {
+  const isVisible = $("search").offsetParent !== null;
+  if (isVisible) typePlaceholder($("search"), t("shelf.search"));
 }
 
 export function setFilter(name) {

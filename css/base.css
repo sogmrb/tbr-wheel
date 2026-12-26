@@ -1,6 +1,7 @@
 /* Page defaults, buttons and inputs. */
 * {
   box-sizing: border-box;
+  touch-action: manipulation; /* no zoom on double tap; pinching still works */
   min-width: 0;
 }
 html,
