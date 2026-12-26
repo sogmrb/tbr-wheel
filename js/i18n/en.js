@@ -4,6 +4,8 @@ const books = (n) => `${n} ${n === 1 ? "book" : "books"}`;
 export default {
   "app.name": "TBR wheel",
   "app.failed": "The wheel couldn’t load. Check your connection and refresh the page.",
+  "app.loading": "Dusting off the shelves…",
+  "app.slow": "Your books are taking the scenic route…",
   "app.close": "Close",
   undo: "Undo",
 
@@ -17,7 +19,6 @@ export default {
   "wheel.pickBooks": "Pick books",
   "wheel.addBook": "Add a book",
   "wheel.loading": "Fetching your books…",
-  "wheel.slow": "Your books are taking the scenic route…",
   "wheel.spinning": "Round and round…",
   "wheel.noneOnWheel": "The wheel is empty",
   "wheel.shelfEmpty": "Your shelf is looking bare",
@@ -118,7 +119,6 @@ export default {
   "themes.auto": "Match my device",
 
   "signIn.title": "Come on in",
-  "signIn.checking": "Who’s there? Let me check…",
   "signIn.welcome": "Sign in to open your bookshelf. New here? This makes your account too.",
   "signIn.opening": "Opening the door…",
   "signIn.canceled": "Changed your mind? Come in whenever you’re ready.",

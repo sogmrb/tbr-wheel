@@ -1,0 +1,75 @@
+/* Shown until the app knows whether someone is signed in. */
+#loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 25;
+  height: var(--app-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--wall-pattern), var(--wall);
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+#loading.done {
+  opacity: 0;
+  visibility: hidden;
+}
+.loading-toy {
+  position: relative;
+  width: 148px;
+  aspect-ratio: 1;
+}
+.loading-wheel {
+  position: absolute;
+  inset: 11px;
+  border: 2.5px solid #6b4a42;
+  border-radius: 50%;
+  background:
+    radial-gradient(#fffaf0 31px, #6b4a42 31.5px 34px, #0000 34.5px),
+    conic-gradient(
+      var(--slice-0) 45deg,
+      var(--slice-1) 0 90deg,
+      var(--slice-2) 0 135deg,
+      var(--slice-3) 0 180deg,
+      var(--slice-4) 0 225deg,
+      var(--slice-5) 0 270deg,
+      var(--slice-6) 0 315deg,
+      var(--slice-1) 0
+    );
+  box-shadow:
+    0 0 0 8px var(--wheel-rim),
+    0 0 0 10.5px #6b4a42;
+  animation: loading-spin 1.8s cubic-bezier(0.5, 0.1, 0.4, 0.95) infinite;
+}
+.loading-cat {
+  position: absolute;
+  width: 54px;
+  left: calc(50% - 27px);
+  top: calc(50% - 24px);
+  animation: loading-nod 1.8s ease-in-out infinite;
+}
+#loading-text {
+  margin: 0;
+  min-height: 1.4em;
+  padding: 0 24px;
+  text-align: center;
+  font-weight: 700;
+}
+@keyframes loading-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes loading-nod {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}

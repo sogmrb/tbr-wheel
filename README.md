@@ -22,6 +22,7 @@ Google sign-in returns to the live site unless your local address is added to th
 | `css/` | One file per part of the page. Colors live in `themes.css`. |
 | `js/main.js` | Starts everything and connects the parts |
 | `js/ui/` | One module per view or dialog |
+| `css/loading.css`, `js/ui/loading.js` | The loading screen |
 | `js/data/` | Sign-in, syncing and the reading list |
 | `js/ui/updates.js` | The "New version ready" message for people who leave the app open |
 | `js/i18n/` | English and Turkish texts. To add a language, copy `en.js` and list it in `index.js`. |

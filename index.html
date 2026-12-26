@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="css/wheel.css" />
     <link rel="stylesheet" href="css/shelf.css" />
     <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/loading.css" />
     <link rel="stylesheet" href="css/sign-in.css" />
     <link rel="stylesheet" href="css/dialogs.css" />
     <link rel="stylesheet" href="css/covers.css" />
@@ -42,6 +43,15 @@
   </head>
   <body data-view="wheel">
     <div class="top-edge" aria-hidden="true"></div>
+    <!-- Here rather than in views/, so it shows before anything else has loaded -->
+    <div id="loading" role="status">
+      <div class="loading-toy" aria-hidden="true">
+        <div class="loading-wheel"></div>
+        <svg class="loading-cat" viewBox="14 4 100 84"><use href="#kitty" /></svg>
+      </div>
+      <p id="loading-text"></p>
+    </div>
+
     <!-- js/main.js fills each element from the file named in data-include -->
     <div data-include="assets/characters.svg"></div>
     <main id="app">

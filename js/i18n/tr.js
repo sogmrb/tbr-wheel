@@ -2,6 +2,8 @@
 export default {
   "app.name": "TBR çarkı",
   "app.failed": "Çark yüklenemedi. Bağlantını kontrol edip sayfayı yenile.",
+  "app.loading": "Rafların tozunu alıyorum…",
+  "app.slow": "Kitapların hâlâ yolda…",
   "app.close": "Kapat",
   undo: "Geri al",
 
@@ -15,7 +17,6 @@ export default {
   "wheel.pickBooks": "Kitap seç",
   "wheel.addBook": "Kitap ekle",
   "wheel.loading": "Kitapların geliyor…",
-  "wheel.slow": "Kitapların hâlâ yolda…",
   "wheel.spinning": "Dön baba dönelim…",
   "wheel.noneOnWheel": "Çarkta hiç kitap yok",
   "wheel.shelfEmpty": "Rafın bomboş",
@@ -117,7 +118,6 @@ export default {
   "themes.auto": "Cihazıma uysun",
 
   "signIn.title": "Buyur, içeri gel",
-  "signIn.checking": "Kim o? Bir bakayım…",
   "signIn.welcome": "Kitaplığını açmak için giriş yap. Yeniysen hesabın da böylece açılır.",
   "signIn.opening": "Kapıyı açıyorum…",
   "signIn.canceled": "Giriş yarıda kaldı. Hazır olunca tekrar dene.",

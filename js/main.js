@@ -1,9 +1,9 @@
 // Starts the app: load the HTML pieces, connect them, then sign in and fetch the books.
 import { t, translatePage } from "./i18n/index.js";
 import { loadIncludes, trackKeyboardUse } from "./lib/dom.js";
-import { forgetLocalCopy, onSaveError, openCloud } from "./data/cloud.js";
+import { forgetLocalCopy, onSaveError, openCloud, openSavedCopy } from "./data/cloud.js";
 import { shelfBooks } from "./data/books.js";
-import { onSignedOut, restoreSession, signOut } from "./data/session.js";
+import { lastUser, onSignedOut, restoreSession, signOut } from "./data/session.js";
 import { startAccepted } from "./ui/accepted.js";
 import { showBook, startBookCard } from "./ui/book-card.js";
 import { openBookForm, startBookForm } from "./ui/book-form.js";
@@ -11,6 +11,7 @@ import { startDialogs } from "./ui/dialogs.js";
 import { openImport, startImport } from "./ui/import.js";
 import { startKeyboard } from "./ui/keyboard.js";
 import { startLanguage } from "./ui/language.js";
+import { startLoading } from "./ui/loading.js";
 import { showView, startNav } from "./ui/nav.js";
 import { setFilter, showEverything, startShelf } from "./ui/shelf.js";
 import { askToSignIn, openTheDoor, startSignIn } from "./ui/sign-in.js";
@@ -20,6 +21,7 @@ import { startUpdates } from "./ui/updates.js";
 import { startWheel } from "./ui/wheel.js";
 
 function startUi() {
+  startLoading();
   trackKeyboardUse();
   startSignIn();
   startDialogs();
@@ -46,21 +48,31 @@ function startUi() {
   showView("wheel");
 }
 
+function openFor(user) {
+  showAccount(user);
+  openTheDoor();
+}
+
 async function enter() {
-  const { user, error } = await restoreSession();
+  // Someone who was here before sees their shelf at once. The server is asked right after.
+  const returning = lastUser();
+  const alreadyIn = Boolean(returning) && openSavedCopy(returning);
+  if (alreadyIn) openFor(returning);
+
+  const { user, error, unreachable } = await restoreSession();
+  if (unreachable && alreadyIn) return openCloud(returning);
   if (!user) {
     if (error) console.warn("Sign-in:", error);
-    const message = !error ? "welcome" : error === "access_denied" ? "canceled" : "failed";
-    return askToSignIn(message);
+    if (unreachable) return askToSignIn("offline");
+    return askToSignIn(!error ? "welcome" : error === "access_denied" ? "canceled" : "failed");
   }
   try {
     await openCloud(user);
   } catch {
     return askToSignIn("offline");
   }
-  showAccount(user);
+  openFor(user);
   onSignedOut(() => location.replace(location.pathname));
-  openTheDoor();
 }
 
 async function leave() {

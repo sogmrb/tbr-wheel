@@ -47,21 +47,25 @@ async function download() {
   changed();
 }
 
-/** Loads the person's rows. Falls back to this browser's copy when offline; throws if there is none. */
-export async function openCloud(signedInUser) {
+/** Shows the copy kept in this browser. Returns false if there is none. */
+export function openSavedCopy(signedInUser) {
   user = signedInUser;
-  let cached = null;
   try {
-    cached = JSON.parse(localStorage.getItem(cacheKey()));
-  } catch {}
-
-  try {
-    await download();
-  } catch (error) {
-    if (!cached?.books) throw error;
-    rows = cached;
-    changed();
+    const saved = JSON.parse(localStorage.getItem(cacheKey()));
+    if (!saved?.books) return false;
+    rows = saved;
+  } catch {
+    return false;
   }
+  changed();
+  return true;
+}
+
+/** Opens the saved copy and updates it in the background, or waits for the first download. */
+export async function openCloud(signedInUser) {
+  const alreadyOpen = user?.id === signedInUser.id && Boolean(rows.books);
+  if (alreadyOpen || openSavedCopy(signedInUser)) download().catch(() => {});
+  else await download();
   watchForChanges();
 }
 
@@ -104,7 +108,7 @@ async function send(key) {
   for (let attempt = 0; ; attempt++) {
     const { error, status } = await upload(key, data);
     if (!error) break;
-    const worthRetrying = !status || status === 429 || status >= 500;
+    const worthRetrying = !status || status === 401 || status === 429 || status >= 500;
     if (!worthRetrying || attempt === MAX_RETRIES) {
       unsaved.delete(key);
       errorListeners.forEach((listener) => listener(error));

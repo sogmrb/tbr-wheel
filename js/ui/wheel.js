@@ -39,9 +39,6 @@ export function startWheel({ onResult, onEmpty }) {
   onViewChange(() => draw());
   onBooksChange(update);
   onLanguageChange(update);
-  setTimeout(() => {
-    if (!isLoaded()) $("wheel-status").textContent = t("wheel.slow");
-  }, 10000);
   update();
 }
 
