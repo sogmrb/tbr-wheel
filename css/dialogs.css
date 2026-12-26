@@ -376,9 +376,13 @@ input::-webkit-inner-spin-button {
   bottom: auto;
   margin-block: 0;
   max-height: calc(var(--visible-height) - var(--gap-above) - 16px);
-  animation: none;
 }
-.typing .peek,
+.peek {
+  transition: opacity 0.2s;
+}
+.typing .peek {
+  opacity: 0;
+}
 .typing #open-import {
   display: none;
 }
