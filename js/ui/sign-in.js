@@ -41,7 +41,7 @@ export function startSignIn() {
   addEventListener("pageshow", (e) => e.persisted && !$("sign-in").hidden && askToSignIn("welcome"));
 }
 
-/** Message is "welcome", "canceled", "failed" or "offline". */
+/** Message is "welcome", "canceled", "failed", "offline" or "deleted". */
 export function askToSignIn(name) {
   finishLoading();
   setLocked(true);

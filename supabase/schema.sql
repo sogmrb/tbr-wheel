@@ -14,3 +14,16 @@ drop policy if exists "own rows" on public.docs;
 create policy "own rows" on public.docs for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 alter publication supabase_realtime add table public.docs;
+
+-- Lets a signed-in person delete their own account. Their rows go with it (on delete cascade).
+-- Runs as the table owner because the browser's key cannot remove sign-in accounts itself.
+create or replace function public.delete_my_account()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from auth.users where id = auth.uid();
+$$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;

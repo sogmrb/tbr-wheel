@@ -3,7 +3,7 @@ import { t, translatePage } from "./i18n/index.js";
 import { loadIncludes, trackKeyboardUse } from "./lib/dom.js";
 import { forgetLocalCopy, onSaveError, openCloud, openSavedCopy } from "./data/cloud.js";
 import { shelfBooks } from "./data/books.js";
-import { lastUser, onSignedOut, restoreSession, signOut } from "./data/session.js";
+import { deleteAccount, lastUser, onSignedOut, restoreSession, signOut } from "./data/session.js";
 import { startAccepted } from "./ui/accepted.js";
 import { showBook, startBookCard } from "./ui/book-card.js";
 import { openBookForm, startBookForm } from "./ui/book-form.js";
@@ -40,7 +40,7 @@ function startUi() {
   startBookCard();
   startBookForm({ onAdded: showEverything, onImport: openImport });
   startImport();
-  startSettings({ onSignOut: leave });
+  startSettings({ onSignOut: leave, onDeleteAccount: deleteEverything });
   onSaveError(() => showToast(t("save.failed")));
   startUpdates();
   startLanguage();
@@ -64,7 +64,8 @@ async function enter() {
   if (!user) {
     if (error) console.warn("Sign-in:", error);
     if (unreachable) return askToSignIn("offline");
-    return askToSignIn(!error ? "welcome" : error === "access_denied" ? "canceled" : "failed");
+    if (error) return askToSignIn(error === "access_denied" ? "canceled" : "failed");
+    return askToSignIn(justDeleted() ? "deleted" : "welcome");
   }
   try {
     await openCloud(user);
@@ -75,10 +76,36 @@ async function enter() {
   onSignedOut(() => location.replace(location.pathname));
 }
 
+// Remembered across the reload, so the sign-in page can say the account is gone.
+const DELETED_KEY = "tbr-deleted";
+
 async function leave() {
   await signOut();
+  startOver();
+}
+
+async function deleteEverything() {
+  await deleteAccount();
+  try {
+    sessionStorage.setItem(DELETED_KEY, "1");
+  } catch {}
+  startOver();
+}
+
+/** Removes this browser's copy and reloads at the sign-in page. */
+function startOver() {
   forgetLocalCopy();
   location.replace(location.pathname);
+}
+
+function justDeleted() {
+  try {
+    const deleted = sessionStorage.getItem(DELETED_KEY);
+    sessionStorage.removeItem(DELETED_KEY);
+    return Boolean(deleted);
+  } catch {
+    return false;
+  }
 }
 
 try {
