@@ -5,8 +5,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cross" /></svg>
   </button>
   <div class="dialog-body">
-    <label for="import-file" id="import-help" data-t="import.help"></label>
-    <input id="import-file" type="file" accept=".csv,text/csv" style="margin-top: 12px" />
+    <p id="import-help" data-t="import.help"></p>
+    <button id="import-choose" class="primary" data-t="import.choose"></button>
+    <input id="import-file" type="file" accept=".csv,text/csv" hidden />
     <ul id="import-list" hidden></ul>
     <div class="actions halves" id="import-actions" hidden>
       <button id="import-tick-all"></button>

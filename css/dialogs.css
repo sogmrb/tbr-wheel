@@ -226,6 +226,12 @@ input::-webkit-inner-spin-button {
   margin: 0 0 12px;
 }
 /* Goodreads import */
+#import-help {
+  margin: 0 0 16px;
+}
+#import-choose {
+  width: 100%;
+}
 #import-list {
   list-style: none;
   margin: 12px 0;
@@ -252,19 +258,6 @@ input::-webkit-inner-spin-button {
   height: 22px;
   flex: none;
   accent-color: #e57f96;
-}
-#import-file {
-  padding: 8px !important;
-}
-#import-file::file-selector-button {
-  font: inherit;
-  font-weight: 700;
-  color: var(--text-on-color);
-  background: var(--accent);
-  border: 0;
-  border-radius: 10px;
-  padding: 4px 12px;
-  margin-right: 10px;
 }
 /* Themes and account */
 .skins {

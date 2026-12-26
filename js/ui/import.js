@@ -9,7 +9,13 @@ let found = [];
 const ticks = () => [...$("import-list").querySelectorAll("input")];
 
 export function startImport() {
-  $("import-file").onchange = (e) => e.target.files[0] && readFile(e.target.files[0]);
+  // Our own button, because the browser's file button only speaks the device's language.
+  $("import-choose").onclick = () => $("import-file").click();
+  $("import-file").onchange = (e) => {
+    const [file] = e.target.files;
+    e.target.value = ""; // so the same file can be chosen again
+    if (file) readFile(file);
+  };
   $("import-list").onchange = updateButtons;
   $("import-tick-all").onclick = () => {
     const tickAll = !ticks().every((tick) => tick.checked);
@@ -20,7 +26,6 @@ export function startImport() {
 }
 
 export function openImport() {
-  $("import-file").value = "";
   showResults([]);
   $("import").showModal();
 }
@@ -34,7 +39,7 @@ async function readFile(file) {
 
 function showResults(books) {
   found = books;
-  $("import-help").hidden = books.length > 0;
+  $("import-help").hidden = $("import-choose").hidden = books.length > 0;
   $("import-list").hidden = $("import-actions").hidden = !books.length;
   $("import-list").innerHTML = books
     .map((book, i) => {

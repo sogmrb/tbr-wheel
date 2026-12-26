@@ -94,6 +94,7 @@ export default {
   "import.title": "Goodreads’ten aktar",
   "import.help":
     "Goodreads’te My Books’u aç, Import and export’a gir ve Export Library’ye bas. İnen .csv dosyasını burada seç.",
+  "import.choose": "Dosyayı seç",
   "import.tickAll": "Hepsini işaretle",
   "import.tickNone": "İşaretleri kaldır",
   "import.add": ({ count }) => (count ? `${count} kitap ekle` : "Ekle"),
