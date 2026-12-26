@@ -1,4 +1,4 @@
-/* Short messages at the bottom of the screen. */
+/* Short messages and the update notice, at the bottom of the screen. */
 #toast {
   position: fixed;
   inset: auto;
@@ -33,5 +33,69 @@
 @media (pointer: coarse) and (max-width: 979px) {
   body #toast {
     bottom: calc(76px + max(24px, env(safe-area-inset-bottom, 0px)));
+  }
+}
+
+/* Sits in the same place as short messages, which appear on top of it. */
+#update-notice {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: 5px 6px 5px 16px;
+  background: var(--card);
+  border: 2.5px solid var(--outline);
+  border-radius: 18px;
+  box-shadow: 0 3px 0 var(--outline);
+  font-weight: 700;
+}
+#update-notice span {
+  padding-right: 6px;
+}
+#update-notice button {
+  min-height: 44px;
+  border: 0;
+  box-shadow: none;
+}
+#update-later {
+  width: 44px;
+  padding: 0;
+  background: none;
+}
+.selecting #update-notice,
+.spinning #update-notice {
+  display: none;
+}
+/* Just fits between the Spin button and the tabs. */
+@media (pointer: coarse) and (max-width: 979px) {
+  #update-notice {
+    bottom: calc(70px + max(24px, env(safe-area-inset-bottom, 0px)));
+    padding: 1px 2px 1px 14px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  #update-notice button {
+    min-height: 38px;
+    padding-block: 2px;
+    border-radius: 13px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #update-notice,
+  body #toast {
+    bottom: calc(60px + max(8px, env(safe-area-inset-bottom, 0px)));
+  }
+}
+/* A Home Screen icon with the old status bar measures "bottom" from one status bar too high. */
+@media (display-mode: standalone) {
+  #update-notice,
+  #toast {
+    margin-bottom: calc(-1 * var(--safe-top));
   }
 }

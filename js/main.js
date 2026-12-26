@@ -14,6 +14,7 @@ import { setFilter, showEverything, startShelf } from "./ui/shelf.js";
 import { askToSignIn, MESSAGES, openTheDoor, startSignIn } from "./ui/sign-in.js";
 import { showAccount, startThemes } from "./ui/themes.js";
 import { showToast } from "./ui/toast.js";
+import { startUpdates } from "./ui/updates.js";
 import { startWheel } from "./ui/wheel.js";
 
 function startUi() {
@@ -37,6 +38,7 @@ function startUi() {
   startImport();
   startThemes({ onSignOut: leave });
   onSaveError(() => showToast("A change didn’t save. Check your list and try again."));
+  startUpdates();
   showView("wheel");
 }
 

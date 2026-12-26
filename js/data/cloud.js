@@ -131,6 +131,12 @@ async function upload(key, data) {
   }
 }
 
+/** Resolves once everything is saved, or after a few seconds if the connection is too slow. */
+export async function whenSaved(patienceMs = 5000) {
+  const deadline = Date.now() + patienceMs;
+  while (unsaved.size && Date.now() < deadline) await wait(100);
+}
+
 /** Removes this browser's copy, for signing out. */
 export function forgetLocalCopy() {
   try {
