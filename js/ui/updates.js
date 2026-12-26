@@ -1,40 +1,41 @@
-// Tells people who leave the app open that a newer version is online.
+// Shows a message when service-worker.js has a newer version ready.
 import { whenSaved } from "../data/cloud.js";
 import { $ } from "../lib/dom.js";
 
 const CHECK_EVERY_MS = 30 * 60 * 1000;
 
-let knownVersion = null;
-
-/** GitHub Pages gives every file a new date with each release, so index.html's date works as the version. */
-async function latestVersion() {
+/** The version this page was opened with. The service worker answers this from the page's own version. */
+async function runningVersion() {
   try {
-    const response = await fetch("index.html", { method: "HEAD", cache: "no-store" });
-    return response.ok ? response.headers.get("last-modified") : null;
+    const response = await fetch("version.json");
+    return response.ok ? (await response.json()).version : null;
   } catch {
-    return null; // offline: try again next time
+    return null;
   }
 }
 
-async function check() {
-  if (document.hidden) return;
-  const latest = await latestVersion();
-  if (!latest || latest === knownVersion) return;
-  const isUpdate = knownVersion !== null;
-  knownVersion = latest;
-  if (isUpdate) $("update-notice").hidden = false;
-}
+export async function startUpdates() {
+  const { serviceWorker } = navigator;
+  if (!serviceWorker) return;
 
-export function startUpdates() {
   $("update-refresh").onclick = async () => {
     $("update-refresh").disabled = true;
     await whenSaved();
     location.reload();
   };
-  // Stays away until there is another new version.
   $("update-later").onclick = () => ($("update-notice").hidden = true);
 
-  check();
+  const running = await runningVersion();
+  let lastAnnounced = running;
+  serviceWorker.addEventListener("message", ({ data }) => {
+    if (!running || !data.ready || data.ready === lastAnnounced) return;
+    lastAnnounced = data.ready; // each version is announced once
+    $("update-notice").hidden = false;
+  });
+  serviceWorker.startMessages();
+
+  const check = () => !document.hidden && serviceWorker.controller?.postMessage("check");
   document.addEventListener("visibilitychange", check);
   setInterval(check, CHECK_EVERY_MS);
+  serviceWorker.register("service-worker.js").then(check, () => {});
 }

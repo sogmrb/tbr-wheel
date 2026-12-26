@@ -81,9 +81,6 @@ async function leave() {
   location.replace(location.pathname);
 }
 
-// Keeps the app up to date, and lets it open offline.
-navigator.serviceWorker?.register("service-worker.js").catch(() => {});
-
 try {
   await loadIncludes();
   startUi();
