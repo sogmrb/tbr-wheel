@@ -1,0 +1,155 @@
+/* Bookcase, filters and selecting several books. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 7px;
+}
+#select-bar {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  gap: 8px;
+  justify-content: center;
+  padding: 9px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--wood);
+  border-top: 3px solid var(--outline);
+}
+#select-bar button {
+  padding: 4px 6px;
+  font-size: 15px;
+}
+.selecting #shelf-list .cover i {
+  display: none;
+}
+.selecting #shelf-list li > svg {
+  opacity: 0.35;
+}
+.selecting #shelf-list .cover::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  top: -9px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2.5px solid #6b4a42;
+}
+.selecting #shelf-list .cover.off {
+  filter: none;
+}
+.selecting #shelf-list .cover.off .front {
+  opacity: 0.6;
+}
+.selecting #shelf-list .sel .cover {
+  transform: translateY(-6px);
+}
+.selecting #shelf-list .sel .front {
+  box-shadow: 0 0 0 3px var(--spin-dark);
+}
+.selecting #shelf-list .sel .cover::after {
+  content: "✓";
+  background: var(--spin-dark);
+  color: #fff;
+  font: 700 16px/23px sans-serif;
+  text-align: center;
+}
+@media (max-width: 979px) {
+  .selecting nav {
+    display: none;
+  }
+}
+.filters button {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 4px 14px;
+  border-radius: 22px;
+  box-shadow: none;
+  border-width: 2px;
+}
+.filters [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--text-on-color);
+}
+.shelf-friends {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 78px;
+  padding: 0 20px;
+  margin: 12px 0 -3px;
+  pointer-events: none;
+}
+.shelf-friends svg {
+  display: block;
+}
+.books {
+  --row-height: 184px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 8px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+  grid-auto-rows: var(--row-height);
+  grid-auto-flow: dense;
+  border: 3px solid var(--outline);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  position: relative;
+  background:
+    linear-gradient(
+        #0000001c 0 7px,
+        #0000 7px 160px,
+        var(--outline) 160px 163px,
+        var(--wood) 163px 176px,
+        var(--wood-dark) 176px 181px,
+        var(--outline) 181px 184px
+      )
+      0 10px/100% var(--row-height),
+    repeating-linear-gradient(90deg, #0000 0 54px, #0000000d 54px 56px),
+    var(--shelf-back);
+}
+.books::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: var(--wood);
+  border-bottom: 3px solid var(--outline);
+  border-radius: 10px 10px 0 0;
+}
+.books:empty {
+  display: none;
+}
+.feet {
+  height: 20px;
+  margin: 0 22px;
+  border: 3px solid var(--outline);
+  border-width: 0 30px;
+  border-color: var(--wood-dark);
+  border-radius: 0 0 8px 8px;
+  position: relative;
+}
+.books:empty + .feet {
+  display: none;
+}
+.books li {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+}
+.books li > svg {
+  display: block;
+  max-width: 92%;
+}
+.empty {
+  text-align: center;
+  color: var(--text-soft);
+  padding: 24px 16px;
+}
+.empty svg {
+  width: 120px;
+  display: block;
+  margin: 0 auto 8px;
+}

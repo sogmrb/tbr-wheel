@@ -1,0 +1,159 @@
+/* Book covers: small ones on the shelf, a large one on the book card. */
+.book {
+  position: relative;
+  width: 152px;
+  height: 206px;
+  margin: 2px auto 0;
+  transform: rotate(-3deg);
+  color: var(--text-on-color);
+  text-align: center;
+}
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 7px -7px -7px 5px;
+  border: 2.5px solid #6b4a42;
+  border-radius: 6px 12px 12px 6px;
+  background: repeating-linear-gradient(#fffaf0 0 3px, #ead9c6 3px 4px);
+}
+.front {
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid #6b4a42;
+  border-radius: 7px 14px 14px 7px;
+  overflow: hidden;
+  background: var(--cover-pattern, none), var(--cover);
+  padding: 13px 11px 11px 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.front::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 17px;
+  background: color-mix(in srgb, var(--cover) 74%, #8a5a50);
+  border-right: 2.5px solid #6b4a42;
+}
+.front::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 23px;
+  border-left: 2px dashed #fffc;
+}
+.plate {
+  width: 100%;
+  background: #fffaf0;
+  border: 2px solid #6b4a42;
+  border-radius: 12px;
+  padding: 9px 6px;
+  font-weight: 700;
+  line-height: 1.18;
+}
+.plate b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.front svg {
+  width: 50px;
+  height: 50px;
+  flex: none;
+}
+.ribbon {
+  position: absolute;
+  right: 19px;
+  bottom: -17px;
+  width: 15px;
+  height: 26px;
+  background: var(--spin);
+  border: 2.5px solid #6b4a42;
+  border-top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+.cover {
+  position: relative;
+  width: min(98px, 92%);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-on-color);
+  border-radius: 6px 12px 12px 6px;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s;
+}
+.cover:active {
+  transform: translateY(-6px);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .cover:hover {
+    transform: translateY(-6px);
+  }
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 6px -5px 0 5px;
+  border: 2px solid #6b4a42;
+  border-radius: 5px 9px 5px 4px;
+  background: repeating-linear-gradient(90deg, #fffaf0 0 2px, #ead9c6 2px 3px);
+}
+.cover .front {
+  border-width: 2.5px;
+  border-radius: 5px 11px 9px 5px;
+  padding: 9px 6px 7px 20px;
+}
+.cover .front::before {
+  width: 12px;
+  border-right-width: 2px;
+}
+.cover .front::after {
+  left: 15px;
+  border-left-width: 1.5px;
+}
+.cover .plate {
+  padding: 5px 3px;
+  border-radius: 8px;
+  border-width: 1.5px;
+  line-height: 1.16;
+  text-align: center;
+}
+.cover .art {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cover small {
+  font-size: 13px;
+  font-weight: 700;
+}
+.cover.off {
+  filter: grayscale(0.7) opacity(0.55);
+}
+.cover i {
+  position: absolute;
+  right: -9px;
+  top: -9px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #a9d8b5;
+  border: 2.5px solid #6b4a42;
+  display: grid;
+  place-items: center;
+}
+.cover i::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid #5b3f39;
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg) translate(1px, -1px);
+}

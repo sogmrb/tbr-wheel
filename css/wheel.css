@@ -1,0 +1,166 @@
+/* The room, the wheel and the spin button. */
+#wheel-view {
+  overflow: hidden;
+  background: var(--wall-pattern), var(--wall);
+}
+#sign {
+  align-self: center;
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  padding: 9px 24px 11px;
+  background: var(--wood);
+  color: light-dark(#5b3f39, #fff3ea);
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--outline);
+  font-size: clamp(25px, 7vw, 34px);
+}
+#sign::before,
+#sign::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 3px;
+  height: 40px;
+  background: var(--outline);
+  left: 26px;
+}
+#sign::after {
+  left: auto;
+  right: 26px;
+}
+.deco {
+  position: absolute;
+  pointer-events: none;
+}
+#window {
+  left: max(-34px, calc(50% - 430px));
+  top: 70px;
+  width: 132px;
+}
+#lamp {
+  right: max(-4px, calc(50% - 400px));
+  top: 0;
+  width: 96px;
+}
+#open-themes {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  z-index: 3;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+#open-themes svg {
+  width: 28px;
+}
+#wheel-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  margin-top: 20px;
+}
+#wheel {
+  position: absolute;
+  will-change: transform;
+}
+#wheel svg {
+  display: block;
+  overflow: visible;
+}
+#wheel foreignObject div {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font:
+    700 14px/1.12 "Zen Maru Gothic",
+    Nunito,
+    sans-serif;
+  color: #5b3f39;
+  overflow: hidden;
+}
+#wheel foreignObject span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+#wheel-pin,
+#wheel-cat {
+  position: absolute;
+  pointer-events: none;
+}
+#wheel-pin {
+  transform-origin: 50% 20%;
+}
+#table {
+  position: relative;
+  height: 138px;
+  margin-top: -22px;
+  flex: none;
+}
+#table::before {
+  content: "";
+  position: absolute;
+  inset: 44px 0 0;
+  background: repeating-linear-gradient(90deg, #0000 0 118px, var(--wood-dark) 118px 121px), var(--wood);
+  border-top: 3px solid var(--outline);
+  box-shadow: inset 0 12px 0 var(--wood-dark);
+}
+#spin {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  margin-left: -84px;
+  width: 168px;
+  height: 66px;
+  border-radius: 84px/40px;
+  background: var(--spin);
+  color: var(--spin-text);
+  font:
+    400 28px/1 "Cherry Bomb One",
+    "Arial Rounded MT Bold",
+    sans-serif;
+  border-width: 3px;
+  box-shadow:
+    inset 0 7px 0 var(--spin-light),
+    0 8px 0 -1px var(--spin-dark),
+    0 11px 0 1px var(--outline);
+}
+#spin:active {
+  transform: translateY(6px);
+  box-shadow:
+    inset 0 7px 0 var(--spin-light),
+    0 2px 0 -1px var(--spin-dark),
+    0 5px 0 1px var(--outline);
+}
+#spin:disabled {
+  cursor: default;
+  filter: saturate(0.6);
+}
+.friend {
+  position: absolute;
+  bottom: 88px;
+  pointer-events: none;
+}
+#wheel-status {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: light-dark(#5b3f39, #fff3ea);
+}

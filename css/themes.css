@@ -1,0 +1,200 @@
+/* Color themes. Each one only sets variables; the rest of the CSS uses those. */
+:root,
+[data-skin="strawberry"] {
+  color-scheme: light;
+  --text: #5b3f39;
+  --text-soft: #866860;
+  --outline: #6b4a42;
+  --wall: #fdeed3;
+  --card: #fffaf0;
+  --panel: #fbeadb;
+  --accent: #ffb9c4;
+  --gingham-check: #ffffff70;
+  --gingham: #ffcbd2;
+  --wood: #e8bd92;
+  --wood-dark: #d9a577;
+  --spin: #ff93a8;
+  --spin-light: #ffb8c5;
+  --spin-dark: #dc6d85;
+  --spin-text: #5b2433;
+  --wheel-rim: #ffd9a8;
+  --sky: #bfe3f3;
+  --curtain: #ffc6ce;
+  --lamp: #c9ddb8;
+  --shelf-back: #f6dcc3;
+  --slice-0: #f9b8c3;
+  --slice-1: #ffe19c;
+  --slice-2: #bfe3cf;
+  --slice-3: #b8d8f1;
+  --slice-4: #d5c8f0;
+  --slice-5: #ffcbad;
+  --slice-6: #fff0d9;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='%23f8dcb8'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='25' cy='25' r='3'/%3E%3C/g%3E%3C/svg%3E")
+    0 0/34px 34px;
+  --text-on-color: #5b3f39;
+}
+[data-skin="starry"] {
+  color-scheme: dark;
+  --text: #fbeae6;
+  --text-soft: #cbb7c8;
+  --outline: #1f1830;
+  --wall: #4a4169;
+  --card: #3b3353;
+  --panel: #332c49;
+  --accent: #f29fb0;
+  --gingham-check: #ffffff14;
+  --gingham: #5a4468;
+  --wood: #8a6358;
+  --wood-dark: #74504a;
+  --spin: #ff93a8;
+  --spin-light: #ffb8c5;
+  --spin-dark: #dc6d85;
+  --spin-text: #5b2433;
+  --wheel-rim: #ffd9a8;
+  --sky: #2f3a68;
+  --curtain: #ffc6ce;
+  --lamp: #c9ddb8;
+  --shelf-back: #4d3f5e;
+  --slice-0: #f9b8c3;
+  --slice-1: #ffe19c;
+  --slice-2: #bfe3cf;
+  --slice-3: #b8d8f1;
+  --slice-4: #d5c8f0;
+  --slice-5: #ffcbad;
+  --slice-6: #fff0d9;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23ffe9a0'%3E%3Cpath d='M16 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' opacity='.5'/%3E%3Ccircle cx='52' cy='20' r='1.6' opacity='.7'/%3E%3Ccircle cx='34' cy='44' r='1.4' opacity='.6'/%3E%3Cpath d='M56 50l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500z' opacity='.4'/%3E%3Ccircle cx='10' cy='60' r='1.6' opacity='.6'/%3E%3C/g%3E%3C/svg%3E")
+    0 0/72px 72px;
+  --text-on-color: #5b3f39;
+}
+[data-skin="matcha"] {
+  color-scheme: light;
+  --text: #47503a;
+  --text-soft: #696e54;
+  --outline: #5a5238;
+  --wall: #eef3dc;
+  --card: #fffdf2;
+  --panel: #f3f1de;
+  --accent: #c4dba0;
+  --gingham-check: #ffffff70;
+  --gingham: #cfe0ad;
+  --wood: #d9bd8e;
+  --wood-dark: #c5a572;
+  --spin: #a9cc7c;
+  --spin-light: #c8e2a2;
+  --spin-dark: #82a656;
+  --spin-text: #35431f;
+  --wheel-rim: #f2e2b3;
+  --sky: #cfeaf0;
+  --curtain: #fff3cf;
+  --lamp: #f6c9a8;
+  --shelf-back: #eadfbe;
+  --slice-0: #cfe3ad;
+  --slice-1: #f6e6a9;
+  --slice-2: #f7cdb4;
+  --slice-3: #fff6dc;
+  --slice-4: #b5d4b0;
+  --slice-5: #e4d5b0;
+  --slice-6: #f3c3c3;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23d5e3b2'%3E%3Cpath d='M8 20C8 10 16 6 24 6 24 16 18 22 8 20z'/%3E%3Cpath d='M50 46c-10 2-16-4-16-14 8 0 16 4 16 14z'/%3E%3C/g%3E%3C/svg%3E")
+    0 0/56px 56px;
+  --text-on-color: #5b3f39;
+}
+[data-skin="blueberry"] {
+  color-scheme: light;
+  --text: #3f4a68;
+  --text-soft: #5f6a88;
+  --outline: #4c5577;
+  --wall: #dfedfb;
+  --card: #fcfeff;
+  --panel: #edf3fb;
+  --accent: #b3d3f6;
+  --gingham-check: #ffffff70;
+  --gingham: #c4dcf7;
+  --wood: #d8c3ae;
+  --wood-dark: #c4ab93;
+  --spin: #8fbcf2;
+  --spin-light: #b9d8fa;
+  --spin-dark: #6796d0;
+  --spin-text: #23365c;
+  --wheel-rim: #fff0c4;
+  --sky: #a9d8f5;
+  --curtain: #ffffff;
+  --lamp: #ffe3a0;
+  --shelf-back: #dfe6f0;
+  --slice-0: #b9d8f7;
+  --slice-1: #fff0b8;
+  --slice-2: #cdd0f5;
+  --slice-3: #c5eae6;
+  --slice-4: #f9cfdd;
+  --slice-5: #e3f1fd;
+  --slice-6: #ffdcb8;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='72'%3E%3Cg fill='%23fff' opacity='.85'%3E%3Cpath d='M10 28q0-8 8-8 3-7 10-5 7 0 7 7 8 0 7 7z'/%3E%3Cpath d='M54 62q0-7 7-7 3-6 9-4 6 0 6 6 7 0 6 5z'/%3E%3C/g%3E%3C/svg%3E")
+    0 0/92px 72px;
+  --text-on-color: #5b3f39;
+}
+[data-skin="lavender"] {
+  color-scheme: light;
+  --text: #55446e;
+  --text-soft: #746389;
+  --outline: #66527f;
+  --wall: #f1e8fb;
+  --card: #fffcff;
+  --panel: #f5eefb;
+  --accent: #d9c3f5;
+  --gingham-check: #ffffff70;
+  --gingham: #e0cff7;
+  --wood: #dcbfae;
+  --wood-dark: #c7a594;
+  --spin: #c3a1ee;
+  --spin-light: #dcc6fa;
+  --spin-dark: #9b78c9;
+  --spin-text: #3f2765;
+  --wheel-rim: #ffe0ea;
+  --sky: #d3dcff;
+  --curtain: #f9cbe0;
+  --lamp: #c5e3d6;
+  --shelf-back: #e9dcea;
+  --slice-0: #dac9f7;
+  --slice-1: #f9cfe2;
+  --slice-2: #c9d8fb;
+  --slice-3: #fdeebf;
+  --slice-4: #cdebdd;
+  --slice-5: #f0e3fb;
+  --slice-6: #fbd3c0;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23e0cdf6'%3E%3Cpath transform='translate(12 13)' d='M0 5C-7 0-5-5-2-5-1-5 0-4 0-3 0-4 1-5 2-5 5-5 7 0 0 5z'/%3E%3Cpath transform='translate(36 37)' d='M0 5C-7 0-5-5-2-5-1-5 0-4 0-3 0-4 1-5 2-5 5-5 7 0 0 5z'/%3E%3C/g%3E%3C/svg%3E")
+    0 0/48px 48px;
+  --text-on-color: #5b3f39;
+}
+[data-skin="cocoa"] {
+  color-scheme: dark;
+  --text: #fbeedd;
+  --text-soft: #d8bfa9;
+  --outline: #24150f;
+  --wall: #5a3f33;
+  --card: #4a332a;
+  --panel: #3f2b23;
+  --accent: #f0bd8e;
+  --gingham-check: #ffffff12;
+  --gingham: #6d4b3a;
+  --wood: #9a6b4a;
+  --wood-dark: #82573b;
+  --spin: #f3a97b;
+  --spin-light: #ffcaa3;
+  --spin-dark: #c47a4d;
+  --spin-text: #4a2413;
+  --wheel-rim: #f0d3a5;
+  --sky: #f3b184;
+  --curtain: #e9a48f;
+  --lamp: #f2d48c;
+  --shelf-back: #543a2e;
+  --slice-0: #f3c9a5;
+  --slice-1: #f9e3b4;
+  --slice-2: #d9b99b;
+  --slice-3: #f2b8a2;
+  --slice-4: #fff0d8;
+  --slice-5: #cfd0a8;
+  --slice-6: #e7c6b8;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%23684b3d'%3E%3Crect width='20' height='40'/%3E%3C/g%3E%3C/svg%3E")
+    0 0/40px 40px;
+  --text-on-color: #5b3f39;
+}

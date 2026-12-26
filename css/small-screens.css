@@ -1,0 +1,59 @@
+/* Narrow phones, and phones held sideways. */
+@media (max-width: 350px) {
+  .page-head .row {
+    gap: 7px;
+  }
+  .page-head h2 {
+    font-size: 21px;
+  }
+  .page-head button {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+}
+
+/* Sideways: the wheel fills the left side and the table with the button moves to the right. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #wheel-view {
+    flex-direction: row;
+  }
+  #sign,
+  #lamp {
+    display: none;
+  }
+  #wheel-stage {
+    margin-top: 6px;
+  }
+  #table {
+    width: 46%;
+    height: auto;
+    margin: 0;
+  }
+  #table::before {
+    inset: 58% 0 0;
+  }
+  #spin {
+    top: calc(58% - 38px);
+  }
+  .friend {
+    bottom: calc(42% - 4px);
+  }
+  nav,
+  #select-bar {
+    padding: 6px 24px max(8px, env(safe-area-inset-bottom, 0px));
+  }
+  nav button,
+  #select-bar button {
+    flex-direction: row;
+    gap: 7px;
+    min-height: 44px;
+  }
+  #sign-in h1,
+  #sign-in-floor {
+    display: none;
+  }
+  .page-head,
+  .page-body {
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+}

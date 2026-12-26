@@ -1,0 +1,34 @@
+body {
+  margin: 0;
+  padding: 32px 20px 60px;
+  background: #fdeed3 radial-gradient(#f6d3a8 2.5px, #0000 3px) 0 0/28px 28px;
+  color: #5b3f39;
+  font:
+    500 17px/1.65 "Zen Maru Gothic",
+    sans-serif;
+}
+main {
+  max-width: 620px;
+  margin: auto;
+  background: #fdeadf;
+  border: 3px solid #6b4a42;
+  border-radius: 26px;
+  box-shadow: 0 7px 0 #6b4a42;
+  padding: 26px 24px;
+}
+h1 {
+  font:
+    400 32px/1.2 "Cherry Bomb One",
+    sans-serif;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 19px;
+  margin: 24px 0 4px;
+}
+p {
+  margin: 0 0 10px;
+}
+a {
+  color: inherit;
+}

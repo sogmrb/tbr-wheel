@@ -1,0 +1,44 @@
+<dialog id="book-form" aria-labelledby="book-form-title">
+  <svg class="peek" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty" /></svg>
+  <div class="dialog-head"><h2 id="book-form-title"></h2></div>
+  <button class="close" data-close aria-label="Close">✕</button>
+  <form id="book-fields" class="dialog-body" autocomplete="off">
+    <p id="book-form-hint"></p>
+    <label for="field-title">
+      Title
+      <input id="field-title" required maxlength="200" />
+    </label>
+    <label for="field-author">
+      Author
+      <input id="field-author" maxlength="120" />
+    </label>
+    <label for="field-series">
+      Series
+      <input id="field-series" maxlength="80" placeholder="If it has one" />
+    </label>
+    <div class="halves">
+      <label for="field-number">
+        Number in series
+        <input id="field-number" type="number" inputmode="decimal" min="0" step="any" />
+      </label>
+      <label for="field-pages">
+        Pages
+        <input
+          id="field-pages"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="99999"
+          step="1"
+          placeholder="Optional"
+        />
+      </label>
+    </div>
+    <p id="book-form-error" class="danger" role="alert"></p>
+    <div class="actions halves">
+      <button type="button" id="book-form-cancel"></button>
+      <button class="primary" id="book-form-save"></button>
+    </div>
+    <button type="button" class="link-button" id="open-import">Import from Goodreads instead</button>
+  </form>
+</dialog>

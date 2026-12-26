@@ -1,0 +1,17 @@
+<dialog id="import" aria-labelledby="import-title">
+  <svg class="peek" viewBox="0 0 68 58" aria-hidden="true"><use href="#mochi" /></svg>
+  <div class="dialog-head"><h2 tabindex="-1" autofocus id="import-title">Goodreads import</h2></div>
+  <button class="close" data-close aria-label="Close">✕</button>
+  <div class="dialog-body">
+    <label for="import-file" id="import-help">
+      On Goodreads, open My Books, then Import and export, and choose Export Library. Pick that .csv file
+      here.
+    </label>
+    <input id="import-file" type="file" accept=".csv,text/csv" style="margin-top: 12px" />
+    <ul id="import-list" hidden></ul>
+    <div class="actions halves" id="import-actions" hidden>
+      <button id="import-tick-all">Tick all</button>
+      <button id="import-add" class="primary">Add</button>
+    </div>
+  </div>
+</dialog>

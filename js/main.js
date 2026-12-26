@@ -1,0 +1,71 @@
+// Starts the app: load the HTML pieces, connect them, then sign in and fetch the books.
+import { loadIncludes, trackKeyboardUse } from "./lib/dom.js";
+import { forgetLocalCopy, onSaveError, openCloud } from "./data/cloud.js";
+import { shelfBooks } from "./data/books.js";
+import { onSignedOut, restoreSession, signOut } from "./data/session.js";
+import { startAccepted } from "./ui/accepted.js";
+import { showBook, startBookCard } from "./ui/book-card.js";
+import { openBookForm, startBookForm } from "./ui/book-form.js";
+import { startDialogs } from "./ui/dialogs.js";
+import { openImport, startImport } from "./ui/import.js";
+import { showView, startNav } from "./ui/nav.js";
+import { setFilter, showEverything, startShelf } from "./ui/shelf.js";
+import { askToSignIn, MESSAGES, openTheDoor, startSignIn } from "./ui/sign-in.js";
+import { showAccount, startThemes } from "./ui/themes.js";
+import { showToast } from "./ui/toast.js";
+import { startWheel } from "./ui/wheel.js";
+
+function startUi() {
+  trackKeyboardUse();
+  startSignIn();
+  startDialogs();
+  startNav();
+  startWheel({
+    onResult: (book) => showBook(book, "picked"),
+    onEmpty() {
+      if (!shelfBooks().length) return openBookForm();
+      setFilter("off");
+      showView("shelf");
+    },
+  });
+  startShelf();
+  startAccepted();
+  startBookCard();
+  startBookForm({ onAdded: showEverything, onImport: openImport });
+  startImport();
+  startThemes({ onSignOut: leave });
+  onSaveError(() => showToast("A change didn’t save. Check your list and try again."));
+  showView("wheel");
+}
+
+async function enter() {
+  const { user, error } = await restoreSession();
+  if (!user) {
+    if (error) console.warn("Sign-in:", error);
+    const message = !error ? "welcome" : error === "access_denied" ? "canceled" : "failed";
+    return askToSignIn(MESSAGES[message]);
+  }
+  try {
+    await openCloud(user);
+  } catch {
+    return askToSignIn(MESSAGES.offline);
+  }
+  showAccount(user);
+  onSignedOut(() => location.replace(location.pathname));
+  openTheDoor();
+}
+
+async function leave() {
+  await signOut();
+  forgetLocalCopy();
+  location.replace(location.pathname);
+}
+
+try {
+  await loadIncludes();
+  startUi();
+  await enter();
+} catch (error) {
+  console.error(error);
+  document.body.textContent = "The wheel couldn’t load. Check your connection and refresh the page.";
+}

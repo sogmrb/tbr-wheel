@@ -1,449 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>TBR wheel</title>
-<meta name="claude:search" content="A cozy spin-the-wheel book picker, also called a TBR wheel or random book chooser, that looks like a cute pastel mobile game. In a little reading room, a round wheel shows twelve books drawn from the shelf; spin it, then accept the book or retry. Accepting a numbered series book offers to add the next one. A second tab is a bookshelf of covers to add, edit, search and import from a Goodreads export, and a third shows accepted books. Six color themes to choose from.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TBR wheel">
-<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-512.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<style>
-:root,[data-skin=strawberry]{color-scheme:light;--ink:#5b3f39;--soft:#866860;--o:#6b4a42;--wall:#fdeed3;--card:#fffaf0;--panel:#fbeadb;--pink:#ffb9c4;--check:#ffffff70;--ging:#ffcbd2;--wood:#e8bd92;--wood2:#d9a577;--btn:#ff93a8;--btn2:#ffb8c5;--btn3:#dc6d85;--btnink:#5b2433;--rim:#ffd9a8;--sky:#bfe3f3;--cur:#ffc6ce;--lamp:#c9ddb8;--back:#f6dcc3;--s0:#f9b8c3;--s1:#ffe19c;--s2:#bfe3cf;--s3:#b8d8f1;--s4:#d5c8f0;--s5:#ffcbad;--s6:#fff0d9;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='%23f8dcb8'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='25' cy='25' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/34px 34px;--T:#5b3f39}
-[data-skin=starry]{color-scheme:dark;--ink:#fbeae6;--soft:#cbb7c8;--o:#1f1830;--wall:#4a4169;--card:#3b3353;--panel:#332c49;--pink:#f29fb0;--check:#ffffff14;--ging:#5a4468;--wood:#8a6358;--wood2:#74504a;--btn:#ff93a8;--btn2:#ffb8c5;--btn3:#dc6d85;--btnink:#5b2433;--rim:#ffd9a8;--sky:#2f3a68;--cur:#ffc6ce;--lamp:#c9ddb8;--back:#4d3f5e;--s0:#f9b8c3;--s1:#ffe19c;--s2:#bfe3cf;--s3:#b8d8f1;--s4:#d5c8f0;--s5:#ffcbad;--s6:#fff0d9;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23ffe9a0'%3E%3Cpath d='M16 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' opacity='.5'/%3E%3Ccircle cx='52' cy='20' r='1.6' opacity='.7'/%3E%3Ccircle cx='34' cy='44' r='1.4' opacity='.6'/%3E%3Cpath d='M56 50l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500z' opacity='.4'/%3E%3Ccircle cx='10' cy='60' r='1.6' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px;--T:#5b3f39}
-[data-skin=matcha]{color-scheme:light;--ink:#47503a;--soft:#696e54;--o:#5a5238;--wall:#eef3dc;--card:#fffdf2;--panel:#f3f1de;--pink:#c4dba0;--check:#ffffff70;--ging:#cfe0ad;--wood:#d9bd8e;--wood2:#c5a572;--btn:#a9cc7c;--btn2:#c8e2a2;--btn3:#82a656;--btnink:#35431f;--rim:#f2e2b3;--sky:#cfeaf0;--cur:#fff3cf;--lamp:#f6c9a8;--back:#eadfbe;--s0:#cfe3ad;--s1:#f6e6a9;--s2:#f7cdb4;--s3:#fff6dc;--s4:#b5d4b0;--s5:#e4d5b0;--s6:#f3c3c3;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23d5e3b2'%3E%3Cpath d='M8 20C8 10 16 6 24 6 24 16 18 22 8 20z'/%3E%3Cpath d='M50 46c-10 2-16-4-16-14 8 0 16 4 16 14z'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 56px;--T:#5b3f39}
-[data-skin=blueberry]{color-scheme:light;--ink:#3f4a68;--soft:#5f6a88;--o:#4c5577;--wall:#dfedfb;--card:#fcfeff;--panel:#edf3fb;--pink:#b3d3f6;--check:#ffffff70;--ging:#c4dcf7;--wood:#d8c3ae;--wood2:#c4ab93;--btn:#8fbcf2;--btn2:#b9d8fa;--btn3:#6796d0;--btnink:#23365c;--rim:#fff0c4;--sky:#a9d8f5;--cur:#ffffff;--lamp:#ffe3a0;--back:#dfe6f0;--s0:#b9d8f7;--s1:#fff0b8;--s2:#cdd0f5;--s3:#c5eae6;--s4:#f9cfdd;--s5:#e3f1fd;--s6:#ffdcb8;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='72'%3E%3Cg fill='%23fff' opacity='.85'%3E%3Cpath d='M10 28q0-8 8-8 3-7 10-5 7 0 7 7 8 0 7 7z'/%3E%3Cpath d='M54 62q0-7 7-7 3-6 9-4 6 0 6 6 7 0 6 5z'/%3E%3C/g%3E%3C/svg%3E") 0 0/92px 72px;--T:#5b3f39}
-[data-skin=lavender]{color-scheme:light;--ink:#55446e;--soft:#746389;--o:#66527f;--wall:#f1e8fb;--card:#fffcff;--panel:#f5eefb;--pink:#d9c3f5;--check:#ffffff70;--ging:#e0cff7;--wood:#dcbfae;--wood2:#c7a594;--btn:#c3a1ee;--btn2:#dcc6fa;--btn3:#9b78c9;--btnink:#3f2765;--rim:#ffe0ea;--sky:#d3dcff;--cur:#f9cbe0;--lamp:#c5e3d6;--back:#e9dcea;--s0:#dac9f7;--s1:#f9cfe2;--s2:#c9d8fb;--s3:#fdeebf;--s4:#cdebdd;--s5:#f0e3fb;--s6:#fbd3c0;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23e0cdf6'%3E%3Cpath transform='translate(12 13)' d='M0 5C-7 0-5-5-2-5-1-5 0-4 0-3 0-4 1-5 2-5 5-5 7 0 0 5z'/%3E%3Cpath transform='translate(36 37)' d='M0 5C-7 0-5-5-2-5-1-5 0-4 0-3 0-4 1-5 2-5 5-5 7 0 0 5z'/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 48px;--T:#5b3f39}
-[data-skin=cocoa]{color-scheme:dark;--ink:#fbeedd;--soft:#d8bfa9;--o:#24150f;--wall:#5a3f33;--card:#4a332a;--panel:#3f2b23;--pink:#f0bd8e;--check:#ffffff12;--ging:#6d4b3a;--wood:#9a6b4a;--wood2:#82573b;--btn:#f3a97b;--btn2:#ffcaa3;--btn3:#c47a4d;--btnink:#4a2413;--rim:#f0d3a5;--sky:#f3b184;--cur:#e9a48f;--lamp:#f2d48c;--back:#543a2e;--s0:#f3c9a5;--s1:#f9e3b4;--s2:#d9b99b;--s3:#f2b8a2;--s4:#fff0d8;--s5:#cfd0a8;--s6:#e7c6b8;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%23684b3d'%3E%3Crect width='20' height='40'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 40px;--T:#5b3f39}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:500 16px/1.4 "Zen Maru Gothic","Hiragino Maru Gothic ProN",Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
-h1,h2{font:400 26px/1.1 "Cherry Bomb One","Arial Rounded MT Bold",sans-serif;margin:0}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:2.5px solid var(--o);border-radius:16px;min-height:46px;padding:6px 16px;font-weight:700;background:var(--card);box-shadow:0 3px 0 var(--o)}
-button:active{transform:translateY(3px);box-shadow:none}
-.go{background:var(--pink);color:var(--T)}
-:focus-visible{outline:none}.kb :focus-visible,input:not([type=checkbox]):focus-visible{outline:3px solid var(--btn3);outline-offset:2px}.kb h2:focus-visible{outline:none}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<script>
-{const R=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)');let pick='auto';try{pick=localStorage.getItem('tbr-skin')||'auto'}catch{}
-const go=()=>{const v=R.dataset.theme,d=v?v==='dark':m.matches,k=pick==='auto'?(d?'starry':'strawberry'):pick;if(R.dataset.skin!==k)R.dataset.skin=k};
-window.skin={get:()=>pick,set:k=>{pick=k;try{localStorage.setItem('tbr-skin',k)}catch{}go()}};
-addEventListener('keydown',e=>{if(/^(Tab|Arrow|Enter| |Escape)/.test(e.key))R.classList.add('kb')},true);addEventListener('pointerdown',()=>R.classList.remove('kb'),true);
-m.addEventListener('change',go);new MutationObserver(go).observe(R,{attributes:true,attributeFilter:['data-theme']});go()}
-</script>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="kitty" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 54C19 34 19 11 28 9c7-1 15 9 21 14q15-3 30 0C85 18 93 8 100 9c9 2 9 25 6 45-3 22-20 30-42 30S25 76 22 54z" fill="#b4bccb"/><path d="M29 29c-1-7 0-11 1-11 2 0 6 4 8 7zM99 29c1-7 0-11-1-11-2 0-6 4-8 7z" fill="#ffc2cc" stroke="none"/><path d="M64 22v10M54 24l1 7M74 24l-1 7" fill="none" stroke="#8b94a8" stroke-width="5"/><ellipse cx="64" cy="64" rx="17" ry="12" fill="#f4f3f3" stroke="none"/><ellipse cx="36" cy="61" rx="8" ry="5" fill="#ffb3c0" stroke="none"/><ellipse cx="92" cy="61" rx="8" ry="5" fill="#ffb3c0" stroke="none"/>
-<g class="open"><g class="lid" fill="#5a3b42" stroke="none"><circle cx="46" cy="50" r="4.600"/><circle cx="82" cy="50" r="4.600"/></g></g><g class="yay" fill="none"><path d="M40 47l8 4-8 4M88 47l-8 4 8 4"/></g>
-<path d="M61 57.500h6l-3 3z" fill="#e57f96" stroke="#e57f96"/><path d="M57 65q3.500 4 7 0 3.500 4 7 0" fill="none" stroke-width="2.600"/></g>
-<g id="mochi" stroke="#6b4a42" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"><path d="M8 50C4 26 18 14 34 14s30 12 26 36c-1 8-51 8-52 0z" fill="#ffd0d7"/><path d="M34 15C22 14 20 6 21 2c8-1 13 4 13 12 1-7 6-10 12-9 0 6-4 10-12 10z" fill="#a9d8b5"/><g fill="#5a3b42" stroke="none"><circle cx="24" cy="36" r="2.800"/><circle cx="44" cy="36" r="2.800"/></g><path d="M31 39q3 3.500 6 0" fill="none"/><g fill="#ff9fb2" stroke="none"><ellipse cx="17" cy="42" rx="4" ry="2.500"/><ellipse cx="51" cy="42" rx="4" ry="2.500"/></g></g>
-<g id="bunny" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M34 44C22 24 24 4 32 4s13 16 12 36z" fill="#fffaf5"/><path d="M34 30c-4-9-3-17-1-17s5 8 5 16z" fill="#ffd0d6" stroke="none"/><path d="M58 40C58 20 66 10 76 14s8 16 0 14c-4-1-6 8-7 16z" fill="#fffaf5"/><ellipse cx="50" cy="62" rx="34" ry="28" fill="#fffaf5"/><g fill="#5a3b42" stroke="none"><circle cx="37" cy="58" r="3.600"/><circle cx="63" cy="58" r="3.600"/></g><path d="M45 63q2.500 3.500 5 0 2.500 3.500 5 0" fill="none" stroke-width="2.600"/><g fill="#ffc2cc" stroke="none"><ellipse cx="28" cy="66" rx="6" ry="3.800"/><ellipse cx="72" cy="66" rx="6" ry="3.800"/></g></g>
-</defs></svg>
+  <head>
+    <meta charset="utf-8" />
+    <title>TBR wheel</title>
+    <meta
+      name="description"
+      content="Keep your to-read list on a cozy shelf and spin a wheel to pick the next book."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 
-<style>
-#app{flex:1;display:flex;min-height:0}
-.view{flex:1;display:none;flex-direction:column;min-height:0;position:relative}
-body[data-v=wheel] #room,body[data-v=shelf] #shelf,body[data-v=read] #done{display:flex}
-#room{overflow:hidden;background:var(--pat),var(--wall)}
-#sign{align-self:center;position:relative;z-index:2;margin-top:24px;padding:9px 24px 11px;background:var(--wood);color:light-dark(#5b3f39,#fff3ea);border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);font-size:clamp(25px,7vw,34px)}
-#sign::before,#sign::after{content:"";position:absolute;bottom:100%;width:3px;height:40px;background:var(--o);left:26px}#sign::after{left:auto;right:26px}
-.deco{position:absolute;pointer-events:none}
-#win{left:max(-34px,calc(50% - 430px));top:70px;width:132px}#lamp{right:max(-4px,calc(50% - 400px));top:0;width:96px}
-#look{position:absolute;left:12px;top:14px;z-index:3;width:48px;min-height:48px;padding:0;display:grid;place-items:center}
-#look svg{width:28px}
-#hole{flex:1;min-height:0;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;margin-top:20px}
-#spinner{position:absolute;will-change:transform}
-#spinner svg{display:block;overflow:visible}
-#spinner foreignObject div{height:100%;display:flex;align-items:center;font:700 14px/1.12 "Zen Maru Gothic",Nunito,sans-serif;color:#5b3f39;overflow:hidden}
-#spinner foreignObject span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:break-word;text-align:left}
-#pin,#cat{position:absolute;pointer-events:none}
-#pin{transform-origin:50% 20%}
-.yay,.zoom #cat .open{display:none}.zoom #cat .yay{display:inline}
-.lid{animation:blink 4.600s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
-#table{position:relative;height:138px;margin-top:-22px;flex:none}
-#table::before{content:"";position:absolute;inset:44px 0 0;background:repeating-linear-gradient(90deg,#0000 0 118px,var(--wood2) 118px 121px),var(--wood);border-top:3px solid var(--o);box-shadow:inset 0 12px 0 var(--wood2)}
-#spin{position:absolute;left:50%;top:6px;margin-left:-84px;width:168px;height:66px;border-radius:84px/40px;background:var(--btn);color:var(--btnink);font:400 28px/1 "Cherry Bomb One","Arial Rounded MT Bold",sans-serif;border-width:3px;box-shadow:inset 0 7px 0 var(--btn2),0 8px 0 -1px var(--btn3),0 11px 0 1px var(--o)}
-#spin:active{transform:translateY(6px);box-shadow:inset 0 7px 0 var(--btn2),0 2px 0 -1px var(--btn3),0 5px 0 1px var(--o)}
-#spin:disabled{cursor:default;filter:saturate(.6)}
-.pal{position:absolute;bottom:88px;pointer-events:none}
-#msg{position:absolute;left:12px;right:12px;bottom:12px;margin:0;text-align:center;font-weight:700;font-size:14px;color:light-dark(#5b3f39,#fff3ea)}
-</style>
-<div id="app">
-<section id="room" class="view" aria-label="Wheel">
-  <svg id="win" class="deco" viewBox="0 0 132 150" aria-hidden="true" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round"><rect x="16" y="12" width="100" height="112" rx="48" style="fill:var(--sky)"/><path d="M34 80q4-14 17-10 8-13 20-3 14-2 13 13z" style="fill:light-dark(#fff,#fce9a8)" stroke="none"/><path d="M66 12v112M16 74h100" fill="none"/><path d="M8 122h116v14H8z" style="fill:var(--wood)"/><path d="M16 30C16 10 40 4 60 6 48 24 36 40 18 66zM116 30C116 10 92 4 72 6c12 18 24 34 42 60z" style="fill:var(--cur)"/><path d="M84 122v-13h22v13z" fill="#ffcbad"/><path d="M95 109c-12-2-13-12-10-16 7 1 10 7 10 16 0-10 4-15 11-16 2 8-3 15-11 16z" fill="#a9d8b5"/></svg>
-  <svg id="lamp" class="deco" viewBox="0 0 96 130" aria-hidden="true" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round"><path d="M50 0v52" fill="none"/><path d="M34 92L4 130h92L66 92z" style="fill:light-dark(#fff4c0,#ffe9a0)" opacity=".35" stroke="none"/><circle cx="50" cy="90" r="11" fill="#ffe9a0"/><path d="M22 88c0-24 12-37 28-37s28 13 28 37z" style="fill:var(--lamp)"/><path d="M22 88q9 8 18.700 0 9 8 18.600 0 9 8 18.700 0" style="fill:var(--lamp)"/></svg>
-  <button id="look" aria-label="Choose a theme"><svg viewBox="0 0 30 30" stroke="#6b4a42" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M15 3C8 3 3 8 3 15s5 12 12 12c3 0 3-2 2-4s0-4 3-4h3c3 0 4-2 4-4C27 8 22 3 15 3z" fill="#fff6e6"/><circle cx="9.500" cy="15" r="2.300" style="fill:var(--s0)"/><circle cx="13" cy="9" r="2.300" style="fill:var(--s1)"/><circle cx="20" cy="9.500" r="2.300" style="fill:var(--s3)"/></svg></button>
-  <h1 id="sign">TBR wheel</h1>
-  <div id="hole"><div id="spinner"></div>
-    <svg id="cat" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty"/></svg>
-    <svg id="pin" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 49C10 36 4 28 4 18a16 16 0 0 1 32 0c0 10-6 18-16 31z" style="fill:var(--btn)" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round"/><path d="M20 26c-9-6-6-12-3-12 2 0 3 1.500 3 2.500 0-1 1-2.500 3-2.500 3 0 6 6-3 12z" fill="#fff"/></svg>
-  </div>
-  <div id="table">
-    <svg class="pal" style="left:max(10px,calc(50% - 240px));width:76px" viewBox="0 0 68 58" aria-hidden="true"><use href="#mochi"/></svg>
-    <svg class="pal" style="right:max(8px,calc(50% - 240px));width:88px" viewBox="0 0 100 104" aria-hidden="true"><g stroke="#6b4a42" stroke-width="3" stroke-linejoin="round"><use href="#bunny"/><rect x="6" y="76" width="88" height="15" rx="4" fill="#d5c8f0"/><rect x="12" y="89" width="80" height="14" rx="4" fill="#ffe19c"/></g></svg>
-    <button id="spin" disabled>Spin</button>
-    <p id="msg" role="status">Fetching your books…</p>
-  </div>
-</section>
+    <!-- iPhone Home Screen app -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TBR wheel" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+    <link rel="icon" href="assets/icons/icon-512.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-<style>
-.head{flex:none;padding:16px 16px 14px;border-bottom:3px solid var(--o);background:linear-gradient(var(--check) 50%,#0000 0) 0 0/40px 40px,linear-gradient(90deg,var(--check) 50%,#0000 0) 0 0/40px 40px,var(--ging)}
-.row{display:flex;gap:10px;align-items:center;max-width:900px;margin:auto}
-.row h2{flex:1}
-input:not([type=checkbox]){width:100%;min-height:46px;padding:8px 14px;border:2.500px solid var(--o);border-radius:16px;background:var(--card);font-size:16px}
-::placeholder{color:var(--soft);opacity:1}
-.body{flex:1;overflow-y:auto;background:var(--panel)}
-.in{max-width:900px;margin:auto;padding:14px 12px 34px}
-.mini{display:flex;flex-wrap:wrap;gap:8px 7px}
-#bar{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:8px;justify-content:center;padding:9px 10px calc(12px + env(safe-area-inset-bottom,0px));background:var(--wood);border-top:3px solid var(--o)}
-#bar button{padding:4px 6px;font-size:15px}
-.warn{color:light-dark(#b03750,#ffb3bf)}
-button:disabled{opacity:.5;cursor:default;transform:none}
-.del #list .bk i{display:none}.del #list li>svg{opacity:.35}
-.del #list .bk::after{content:"";position:absolute;right:-9px;top:-9px;width:28px;height:28px;border-radius:50%;background:var(--card);border:2.500px solid #6b4a42}
-.del #list .bk.off{filter:none}.del #list .bk.off .front{opacity:.6}
-.del #list .sel .bk{transform:translateY(-6px)}.del #list .sel .front{box-shadow:0 0 0 3px var(--btn3)}
-.del #list .sel .bk::after{content:"✓";background:var(--btn3);color:#fff;font:700 16px/23px sans-serif;text-align:center}
-@media(max-width:979px){.del nav{display:none}}
-.mini button{min-height:44px;font-size:14px;padding:4px 14px;border-radius:22px;box-shadow:none;border-width:2px}
-.mini [aria-pressed=true]{background:var(--pink);color:var(--T)}
-.text{border:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px;width:100%;font-size:15px;margin-top:8px}.text:active{transform:none}
-.top{display:flex;justify-content:space-between;align-items:flex-end;height:78px;padding:0 20px;margin:12px 0 -3px;pointer-events:none}
-.top svg{display:block}
-.books{--rh:184px;list-style:none;margin:0;padding:10px 8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));grid-auto-rows:var(--rh);grid-auto-flow:dense;border:3px solid var(--o);border-bottom:0;border-radius:14px 14px 0 0;position:relative;background:linear-gradient(#0000001c 0 7px,#0000 7px 160px,var(--o) 160px 163px,var(--wood) 163px 176px,var(--wood2) 176px 181px,var(--o) 181px 184px) 0 10px/100% var(--rh),repeating-linear-gradient(90deg,#0000 0 54px,#0000000d 54px 56px),var(--back)}
-.books::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:var(--wood);border-bottom:3px solid var(--o);border-radius:10px 10px 0 0}
-.books:empty{display:none}
-.feet{height:20px;margin:0 22px;border:3px solid var(--o);border-width:0 30px;border-color:var(--wood2);border-radius:0 0 8px 8px;position:relative}
-.books:empty+.feet{display:none}
-.books li{display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px}
-.books li>svg{display:block;max-width:92%}
-.bk{position:relative;width:min(98px,92%);min-height:0;padding:0;border:0;background:none;box-shadow:none;color:var(--T);border-radius:6px 12px 12px 6px;transform-origin:50% 100%;transition:transform .15s}
-.bk:active{transform:translateY(-6px);box-shadow:none}
-@media(hover:hover){.bk:hover{transform:translateY(-6px)}}
-.bk::before{content:"";position:absolute;inset:6px -5px 0 5px;border:2px solid #6b4a42;border-radius:5px 9px 5px 4px;background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#ead9c6 2px 3px)}
-.bk .front{border-width:2.500px;border-radius:5px 11px 9px 5px;padding:9px 6px 7px 20px}
-.bk .front::before{width:12px;border-right-width:2px}.bk .front::after{left:15px;border-left-width:1.500px}
-.bk .plate{padding:5px 3px;border-radius:8px;border-width:1.500px;line-height:1.160;text-align:center}
-.bk .art{display:flex;align-items:center;gap:4px}.bk svg{width:29px;height:29px}
-.bk small{font-size:13px;font-weight:700}
-.bk.off{filter:grayscale(.7) opacity(.55)}
-.bk i{position:absolute;right:-9px;top:-9px;width:25px;height:25px;border-radius:50%;background:#a9d8b5;border:2.500px solid #6b4a42;display:grid;place-items:center}
-.bk i::after{content:"";width:9px;height:5px;border:solid #5b3f39;border-width:0 0 2.500px 2.500px;transform:rotate(-45deg) translate(1px,-1px)}
-.empty{text-align:center;color:var(--soft);padding:24px 16px}.empty svg{width:120px;display:block;margin:0 auto 8px}
-nav{flex:none;display:flex;justify-content:center;background:var(--wood);border-top:3px solid var(--o);padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));gap:8px;position:relative;z-index:3}
-nav button{flex:1;max-width:190px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:none;font-size:15px;padding:4px;background:var(--panel)}
-nav button[aria-current=page]{background:var(--pink);color:var(--T)}
-nav svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:980px){body[data-v=shelf] #room,body[data-v=read] #room,body[data-v=wheel] #shelf{display:flex}#shelf,#done{border-left:3px solid var(--o);flex:0 0 46%}#room{order:-1}nav .w{display:none}}
-/* phones: rounded screen corners clip anything near the bottom edge, so keep buttons clear of them */
-@media(pointer:coarse) and (max-width:979px){
-nav,#bar{padding:8px 24px max(24px,env(safe-area-inset-bottom,0px))}
-nav button{flex-direction:column;gap:1px;min-height:54px;font-size:13px;line-height:1.200;padding:4px 2px}
-#bar button{font-size:14px;min-height:54px;line-height:1.150}
-body #toast{bottom:calc(76px + max(24px,env(safe-area-inset-bottom,0px)))}
-}
-</style>
-<section id="shelf" class="view" aria-label="Bookshelf">
-  <div class="head"><div class="row"><h2 id="stitle" aria-live="polite">Bookshelf</h2><button id="pickall" hidden>Select all</button><button id="sel">Select</button><button id="add" class="go">Add a book</button></div><div class="row" style="margin-top:12px"><input id="find" type="search" enterkeyhint="search" placeholder="Search title or author" aria-label="Search your books"></div></div>
-  <div class="body"><div class="in"><div class="mini" id="show" role="group" aria-label="Show"><button data-f="all"></button><button data-f="on"></button><button data-f="off"></button></div>
-  <div class="top" aria-hidden="true"><svg width="66" viewBox="0 0 66 72" stroke="#6b4a42" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"><path d="M33 46C10 44 6 26 12 16c14 2 21 14 21 30zM33 46c0-20 8-32 22-32 6 14-2 30-22 32zM33 46C26 30 26 14 34 4c9 10 8 28-1 42z" fill="#a9d8b5"/><path d="M15 46h36l-5 24H20z" fill="#ffcbad"/><path d="M12 43h42v9H12z" fill="#ffcbad"/></svg><svg width="96" viewBox="0 0 100 91"><use href="#bunny"/></svg></div>
-  <ul id="list" class="books"></ul><div class="feet"></div><div id="none" class="empty" hidden></div></div></div>
-  <div id="bar" hidden><button data-b="on">Put on wheel</button><button data-b="off">Take off</button><button data-b="del" class="warn">Delete</button></div>
-</section>
-<section id="done" class="view" aria-label="Accepted books">
-  <div class="head"><div class="row"><h2>Books I accepted</h2></div></div>
-  <div class="body"><div class="in"><ul id="reads" class="books"></ul><div class="feet"></div><div id="noreads" class="empty"><svg viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty"/></svg>Spin the wheel and accept a book. It will sit here.</div></div></div>
-</section>
-</div>
-<style>
-#acct{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:2px dashed var(--soft)}#who{flex:1;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--soft)}
-#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;background:var(--pat),var(--wall);overflow:hidden}
-#gate h1{margin-top:calc(clamp(20px,6vh,60px) + env(safe-area-inset-top,0px));position:relative;padding:11px 28px 13px;background:var(--wood);color:light-dark(#5b3f39,#fff3ea);border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);font-size:clamp(28px,8vw,38px)}
-#gate h1::before,#gate h1::after{content:"";position:absolute;bottom:100%;left:28px;width:3px;height:160px;background:var(--o)}#gate h1::after{left:auto;right:28px}
-#gcard{margin:auto 20px;width:min(360px,100% - 40px);position:relative;background:var(--panel);border:3px solid var(--o);border-radius:26px;box-shadow:0 7px 0 var(--o);padding:26px 22px 24px;text-align:center}
-#gcard .cat{position:absolute;width:128px;left:50%;margin-left:-64px;bottom:calc(100% - 25px);z-index:-1}
-#gcard h2{font-size:28px}#gmsg{margin:10px 0 18px;min-height:2.800em}
-#gbtns{display:grid;gap:12px}#gbtns button{min-height:54px;font-size:17px}
-#gpriv{margin:14px 0 -8px;font-size:14px}#gpriv a{color:var(--soft);display:inline-block;padding:8px}
-#gfloor{align-self:stretch;height:calc(76px + env(safe-area-inset-bottom,0px));background:repeating-linear-gradient(90deg,#0000 0 118px,var(--wood2) 118px 121px),var(--wood);border-top:3px solid var(--o);box-shadow:inset 0 12px 0 var(--wood2);position:relative;flex:none}
-#gfloor svg{position:absolute;bottom:calc(100% - 3px)}
-</style>
-<div id="gate"><h1>TBR wheel</h1>
-  <div id="gcard"><svg class="cat" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty"/></svg><h2>Come on in</h2><p id="gmsg" role="status">Checking who’s there…</p><div id="gbtns" hidden></div><p id="gpriv"><a href="privacy.html">Privacy</a></p></div>
-  <div id="gfloor"><svg style="left:max(28px,calc(50% - 210px));width:78px" viewBox="0 0 68 58" aria-hidden="true"><use href="#mochi"/></svg><svg style="right:max(24px,calc(50% - 210px));width:92px" viewBox="0 0 100 104" aria-hidden="true"><g stroke="#6b4a42" stroke-width="3" stroke-linejoin="round"><use href="#bunny"/><rect x="6" y="76" width="88" height="15" rx="4" fill="#d5c8f0"/><rect x="12" y="89" width="80" height="14" rx="4" fill="#ffe19c"/></g></svg></div>
-</div>
-<nav aria-label="Pages">
-  <button data-v="wheel" class="w"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400"/></svg>Wheel</button>
-  <button data-v="shelf"><svg viewBox="0 0 24 24"><path d="M4 4h4v15H4zM8 7h4v12H8zM13.500 8l3.800-1 3 11.500-3.800 1zM2.500 21.500h19"/></svg><span id="n1">Shelf</span></button>
-  <button data-v="read"><svg viewBox="0 0 24 24"><path d="M12 7c-3-2.500-6-2.500-9-1.500V19c3-1 6-1 9 1.500 3-2.500 6-2.500 9-1.500V5.500c-3-1-6-1-9 1.500zM12 7v13"/></svg>Accepted</button>
-</nav>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/characters.css" />
+    <link rel="stylesheet" href="css/wheel.css" />
+    <link rel="stylesheet" href="css/shelf.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/sign-in.css" />
+    <link rel="stylesheet" href="css/dialogs.css" />
+    <link rel="stylesheet" href="css/covers.css" />
+    <link rel="stylesheet" href="css/safe-area.css" />
+    <link rel="stylesheet" href="css/toast.css" />
+    <link rel="stylesheet" href="css/small-screens.css" />
 
-<style>
-#toast{position:fixed;inset:auto;margin:0;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:2.500px solid var(--o);border-radius:18px;padding:5px 6px 5px 16px;min-height:52px;font-weight:700;box-shadow:0 3px 0 var(--o)}#toast span{padding-right:4px}
-#toast button{border:0;box-shadow:none;background:var(--pink);color:var(--T);min-height:44px}
-dialog{padding:0;margin:auto;width:min(410px,100% - 24px);max-height:94%;border:3px solid var(--o);border-radius:26px;background:var(--panel);color:var(--ink);box-shadow:0 7px 0 var(--o);overflow:visible}
-dialog::backdrop{background:#4a332ea8}
-dialog[open]{animation:up .4s cubic-bezier(.2,1.300,.4,1)}
-@keyframes up{from{transform:translateY(50px) scale(.94);opacity:0}}
-.peek{position:absolute;left:50%;bottom:calc(100% - 26px);width:112px;margin-left:-56px;z-index:-1}
-.tab{background:linear-gradient(var(--check) 50%,#0000 0) 0 0/32px 32px,linear-gradient(90deg,var(--check) 50%,#0000 0) 0 0/32px 32px,var(--ging);border-bottom:3px solid var(--o);border-radius:22px 22px 0 0;padding:13px 54px;text-align:center}
-.tab h2{font-size:24px}
-.x{position:absolute;right:7px;top:6px;width:44px;min-height:44px;padding:0;border-radius:12px;box-shadow:none}
-.pad{padding:18px 18px 22px}
-#id{text-align:center;margin-bottom:18px}
-#id h3{font-size:20px;line-height:1.200;margin:18px 0 2px;overflow-wrap:break-word}
-#id p{margin:0;color:var(--soft);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin-top:10px}
-.chips span{background:var(--card);border:2px solid var(--o);border-radius:12px;padding:2px 11px;font-size:14px;font-weight:700}
-.book{position:relative;width:152px;height:206px;margin:2px auto 0;transform:rotate(-3deg);color:var(--T);text-align:center}
-.book::before{content:"";position:absolute;inset:7px -7px -7px 5px;border:2.500px solid #6b4a42;border-radius:6px 12px 12px 6px;background:repeating-linear-gradient(#fffaf0 0 3px,#ead9c6 3px 4px)}
-.front{position:absolute;inset:0;border:2.500px solid #6b4a42;border-radius:7px 14px 14px 7px;overflow:hidden;background:var(--pt,none),var(--c);padding:13px 11px 11px 27px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.front::before{content:"";position:absolute;inset:0 auto 0 0;width:17px;background:color-mix(in srgb,var(--c) 74%,#8a5a50);border-right:2.500px solid #6b4a42}
-.front::after{content:"";position:absolute;inset:0 auto 0 23px;border-left:2px dashed #fffc}
-.plate{width:100%;background:#fffaf0;border:2px solid #6b4a42;border-radius:12px;padding:9px 6px;font-weight:700;line-height:1.180}
-.plate b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;overflow-wrap:break-word}
-.front svg{width:50px;height:50px;flex:none}
-@media(max-height:660px){.book{zoom:.72}#pick .pad{padding-block:12px 16px}#id{margin-bottom:12px}#id h3{margin-top:12px}}
-.rib{position:absolute;right:19px;bottom:-17px;width:15px;height:26px;background:var(--btn);border:2.500px solid #6b4a42;border-top:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
-.sw{display:flex;align-items:center;justify-content:space-between;box-shadow:none;grid-column:1/-1;min-height:52px}
-.sw i{width:52px;height:30px;border-radius:16px;border:2.500px solid var(--o);background:var(--panel);position:relative;transition:background .15s;pointer-events:none}
-.sw i::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:var(--ink);transition:transform .15s}
-.sw[aria-checked=true] i{background:#a9d8b5}.sw[aria-checked=true] i::after{transform:translateX(22px);background:#5b3f39}
-.sw:active{transform:none}
-#err{margin:0 0 12px;font-weight:700}#err:empty{display:none}
-.acts{display:grid;gap:12px}.acts.two{grid-template-columns:1fr 1fr}
-#box label{display:block;font-weight:700;margin-bottom:12px}#box input{margin-top:3px}
-input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#why{margin:0 0 12px}
-#got{list-style:none;margin:12px 0;padding:0 12px;max-height:38vh;overflow:auto;background:var(--card);border:2.500px solid var(--o);border-radius:16px}
-#got label{display:flex;gap:12px;align-items:center;padding:9px 0;min-height:44px}#got small{display:block;color:var(--soft)}
-#got input{width:22px;height:22px;flex:none;accent-color:#e57f96}
-#file{padding:8px!important}#file::file-selector-button{font:inherit;font-weight:700;color:var(--T);background:var(--pink);border:0;border-radius:10px;padding:4px 12px;margin-right:10px}
-.skins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.skins button{padding:0;overflow:hidden;background:var(--card);color:var(--ink);font-size:14px;line-height:1.200;border-radius:18px;position:relative}
-.skins button>span{display:block;padding:8px 4px 9px}
-.scene{height:84px;position:relative;background:var(--pat),var(--wall);border-bottom:2.500px solid var(--o);display:block;padding:0!important;overflow:hidden}
-.scene::before{content:"";position:absolute;width:62px;height:62px;left:50%;top:9px;margin-left:-31px;border-radius:50%;border:2px solid #6b4a42;box-shadow:0 0 0 4px var(--rim),0 0 0 6px #6b4a42;background:radial-gradient(#fffaf0 9px,#6b4a42 9.500px 11px,#0000 11.500px),conic-gradient(var(--s0) 45deg,var(--s1) 0 90deg,var(--s2) 0 135deg,var(--s3) 0 180deg,var(--s4) 0 225deg,var(--s5) 0 270deg,var(--s6) 0 315deg,var(--s1) 0)}
-.scene::after{content:"";position:absolute;inset:66px 0 0;background:var(--wood);border-top:2.500px solid var(--o)}
-.scene b{position:absolute;left:50%;top:60px;width:44px;height:16px;margin-left:-22px;border-radius:50%;background:var(--btn);border:2px solid var(--o);z-index:1}
-.skins [aria-pressed=true]{outline:4px solid var(--btn3);outline-offset:2px}
-#auto{width:100%;margin-top:14px}#auto[aria-pressed=true]{background:var(--pink);color:var(--T)}
-.petal{position:absolute;top:-10px;width:13px;height:11px;border-radius:80% 10% 80% 30%;background:var(--pink);animation:fall 3s linear both;pointer-events:none}
-@keyframes fall{to{transform:translate(40px,460px) rotate(420deg);opacity:0}}
-</style>
-<dialog id="pick" aria-labelledby="ask"><svg class="peek" viewBox="0 0 100 92" aria-hidden="true"><use href="#bunny"/></svg>
-  <div class="tab"><h2 tabindex="-1" autofocus id="ask"></h2></div><button class="x" data-close aria-label="Close">✕</button>
-  <div class="pad"><div id="id"></div><div class="acts two" id="acts"></div></div></dialog>
-<dialog id="ed" aria-labelledby="eh"><svg class="peek" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty"/></svg>
-  <div class="tab"><h2 id="eh"></h2></div><button class="x" data-close aria-label="Close">✕</button>
-  <form id="box" class="pad" autocomplete="off"><p id="why"></p>
-    <label for="ft">Title<input id="ft" required maxlength="200"></label><label for="fa">Author<input id="fa" maxlength="120"></label>
-    <label for="fs">Series<input id="fs" maxlength="80" placeholder="If it has one"></label>
-    <div class="duo"><label for="fn">Number in series<input id="fn" type="number" inputmode="decimal" min="0" step="any"></label><label for="fp">Pages<input id="fp" type="number" inputmode="numeric" min="1" max="99999" step="1" placeholder="Optional"></label></div>
-    <p id="err" class="warn" role="alert"></p>
-    <div class="acts two"><button type="button" id="no"></button><button class="go" id="ok"></button></div>
-<button type="button" class="text" id="imp">Import from Goodreads instead</button></form></dialog>
-<dialog id="im" aria-labelledby="ih"><svg class="peek" viewBox="0 0 68 58" aria-hidden="true"><use href="#mochi"/></svg>
-  <div class="tab"><h2 tabindex="-1" autofocus id="ih">Goodreads import</h2></div><button class="x" data-close aria-label="Close">✕</button>
-  <div class="pad"><label for="file" id="how">On Goodreads, open My Books, then Import and export, and choose Export Library. Pick that .csv file here.</label><input id="file" type="file" accept=".csv,text/csv" style="margin-top:12px"><ul id="got" hidden></ul><div class="acts two" id="iact" hidden><button id="iall">Tick all</button><button id="iok" class="go">Add</button></div></div></dialog>
-<dialog id="themes" aria-labelledby="th"><svg class="peek" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty"/></svg>
-  <div class="tab"><h2 tabindex="-1" autofocus id="th">Pick a theme</h2></div><button class="x" data-close aria-label="Close">✕</button>
-  <div class="pad"><div class="skins" id="skins"></div><button id="auto" data-k="auto">Match my device</button><div id="acct" hidden><span id="who"></span><button id="out">Sign out</button></div></div></dialog>
-<style>
-/* iPhone home screen app: the page runs under the status bar, so keep controls clear of it */
-:root{--top:env(safe-area-inset-top,0px)}
-html,body{height:100dvh;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-.head{padding-top:calc(16px + var(--top))}
-#sign{margin-top:calc(24px + var(--top))}#sign::before,#sign::after{height:calc(40px + var(--top))}
-#look{top:calc(14px + var(--top))}#win{top:calc(70px + var(--top))}#lamp{top:var(--top)}
-dialog{max-height:calc(94% - var(--top))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--top)*1.25);background:linear-gradient(#4a332e80,#4a332e00);z-index:4;pointer-events:none}
-</style>
-<div id="toast" role="status" popover="manual" hidden><span></span><button></button></div>
+    <!-- Runs before the first paint so the page never flashes the wrong theme -->
+    <script src="js/theme.js"></script>
+    <script src="vendor/supabase.js" defer></script>
+    <script src="js/main.js" type="module"></script>
+  </head>
+  <body data-view="wheel">
+    <div class="top-edge" aria-hidden="true"></div>
+    <!-- js/main.js fills each element from the file named in data-include -->
+    <div data-include="assets/characters.svg"></div>
+    <main id="app">
+      <div data-include="views/wheel.html"></div>
+      <div data-include="views/shelf.html"></div>
+      <div data-include="views/accepted.html"></div>
+    </main>
+    <div data-include="views/sign-in.html"></div>
+    <div data-include="views/nav.html"></div>
 
-<script src="config.js"></script><script src="supabase.js"></script><script src="store.js"></script>
-<script>
-{
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const COL=[0,1,2,3,4,5,6].map(i=>`var(--s${i})`);
-const PT=['none','radial-gradient(#fff8 3px,#0000 3.5px) 4px 4px/18px 18px','repeating-linear-gradient(45deg,#fff5 0 7px,#0000 7px 16px)','linear-gradient(#fff5 50%,#0000 0) 0 0/20px 20px,linear-gradient(90deg,#fff5 50%,#0000 0) 0 0/20px 20px'];
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),big=matchMedia('(min-width:980px)');
-let books=[],slots=[],rot=0,busy=false,store=null,cur=null,ready=false,sig='',timer,editing=null,found=[];
-const hash=b=>[...b.id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7),col=b=>COL[hash(b)%7],pat=b=>PT[(hash(b)>>>4)%4];
-const ser=b=>b.s?b.s+(b.n!=null?' #'+b.n:''):'',on=()=>books.filter(b=>b.st==='on'),live=b=>b.st==='on'||b.st==='off';
-const mod=(a,n)=>((a%n)+n)%n,byId=i=>books.find(b=>b.id===i),reads=()=>books.filter(b=>b.st==='read').sort((a,b)=>b.at-a.at);
-function rand(n){const u=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n}
-function shuffle(L){L=[...L];for(let i=L.length-1;i>0;i--){const j=rand(i+1);[L[i],L[j]]=[L[j],L[i]]}return L}
-const ART=['<path d="M25 6l6 12 13 2-9.500 9 2.500 13-12-6.500L13 42l2.500-13L6 20l13-2z" fill="#fff"/>','<path d="M31 7a18 18 0 1 0 12 28A16 16 0 0 1 31 7z" fill="#fff6da"/><path d="M39 12l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500z" fill="#fff"/>','<path d="M25 42C3 27 8 10 17 10c5 0 8 4 8 7 0-3 3-7 8-7 9 0 14 17-8 32z" fill="#ff93a8"/>','<g fill="#fff"><circle cx="25" cy="13" r="7.500"/><circle cx="37" cy="22" r="7.500"/><circle cx="32.500" cy="36" r="7.500"/><circle cx="17.500" cy="36" r="7.500"/><circle cx="13" cy="22" r="7.500"/></g><circle cx="25" cy="26" r="6.500" fill="#ffe19c"/>','<path d="M36 22h4a5.500 5.500 0 0 1 0 12h-4" fill="none"/><path d="M9 18h28v14c0 6-5 10-10 10h-8c-5 0-10-4-10-10z" fill="#fff"/><path d="M18 12q-3-3 0-7M27 12q-3-3 0-7" fill="none"/>','<path d="M25 26c8 0 13 7 11 12-2 4-7 2-11 2s-9 2-11-2c-2-5 3-12 11-12z" fill="#ffc6ce"/><g fill="#ffc6ce"><circle cx="10" cy="23" r="4.500"/><circle cx="19" cy="14" r="4.500"/><circle cx="31" cy="14" r="4.500"/><circle cx="40" cy="23" r="4.500"/></g>'];
-const art=b=>`<svg viewBox="0 0 50 50" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ART[(hash(b)>>>7)%ART.length]}</svg>`;
-const cover=b=>{const w=Math.max(...b.t.split(/\s+/).map(x=>x.length)),f=Math.min(b.t.length>26?11.5:13,64/(w*.6));
-  return`<button class="bk${b.st==='off'?' off':''}" style="--c:${col(b)};--pt:${pat(b)};height:${128+hash(b)%4*4}px" aria-label="${esc(b.t)}${b.st==='on'?', on the wheel':b.st==='off'?', off the wheel':''}"><span class="front"><span class="plate" style="font-size:${f.toFixed(1)}px"><b>${esc(b.t)}</b></span><span class="art">${art(b)}${b.s&&b.n!=null?`<small>#${esc(b.n)}</small>`:''}</span></span>${b.st==='on'?'<i></i>':''}</button>`};
-const Q='stroke="#6b4a42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',DECO=[
-  `<svg width="92" viewBox="0 0 104 76" ${Q}><path d="M80 66c18 4 24-10 14-17" fill="none" stroke-width="13"/><path d="M80 66c18 4 24-10 14-17" fill="none" stroke="#b4bccb" stroke-width="7"/><path d="M34 74C30 44 46 28 62 28c20 0 30 24 25 46z" fill="#b4bccb"/><path d="M8 48C6 30 9 20 13 20c4 0 9 7 13 9q8-2 15 0c4-2 9-9 13-9 4 0 7 10 5 28 3 18-9 26-25 26S5 66 8 48z" fill="#c3cad8"/><path d="M19 50q4 4 8 0M40 50q4 4 8 0M30 57q3.500 3 7 0" fill="none"/><g fill="#ffb3c0" stroke="none"><ellipse cx="17" cy="58" rx="5" ry="3"/><ellipse cx="50" cy="58" rx="5" ry="3"/></g></svg>`,
-  `<svg width="60" viewBox="0 0 66 84" ${Q}><path d="M33 56C14 52 8 36 13 26c13 3 20 14 20 30zM33 56c0-18 8-28 21-28 4 13-4 26-21 28zM33 56C27 40 27 24 33 14c8 12 7 28 0 42z" fill="#a9d8b5"/><path d="M14 58h38l-5 24H19z" fill="#d5c8f0"/><path d="M11 53h44v9H11z" fill="#d5c8f0"/></svg>`,
-  `<svg width="80" viewBox="2 0 64 58"><use href="#mochi"/></svg>`,
-  `<svg width="70" viewBox="0 0 76 84" ${Q}><path d="M56 40h6a8 8 0 0 1 0 17h-6" fill="none"/><path d="M12 34h44v18c0 9-7 14-14 14H26c-7 0-14-5-14-14z" fill="#fffaf5"/><path d="M27 22q-4-5 0-10M41 22q-4-5 0-10" fill="none"/><path d="M34 57c-9-6-6-12-3-12 2 0 3 1.500 3 2.500 0-1 1-2.500 3-2.500 3 0 6 6-3 12z" fill="#ff93a8" stroke-width="2"/><rect x="5" y="67" width="60" height="15" rx="4" fill="#ffe19c"/></svg>`];
-const bigCover=b=>{const w=Math.max(...b.t.split(/\s+/).map(x=>x.length)),f=Math.min(b.t.length>34?13:b.t.length>20?15:17.5,92/(w*.64));
-  return`<div class="book" style="--c:${col(b)};--pt:${pat(b)}" aria-hidden="true"><div class="rib"></div><div class="front"><div class="plate" style="font-size:${f.toFixed(1)}px"><b>${esc(b.t)}</b></div><svg viewBox="0 0 50 50" stroke="#6b4a42" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${ART[(hash(b)>>>7)%ART.length]}</svg></div></div>`};
+    <div data-include="dialogs/book-card.html"></div>
+    <div data-include="dialogs/book-form.html"></div>
+    <div data-include="dialogs/import.html"></div>
+    <div data-include="dialogs/themes.html"></div>
 
-
-/* wheel: up to 12 books drawn from the shelf; a small shelf is repeated evenly */
-function deal(){const L=on(),n=L.length;slots=n>=12?shuffle(L).slice(0,12):Array.from({length:n?Math.ceil(8/n)*n:0},(_,i)=>L[i%n])}
-function draw(force){
-  const L=on();if(slots.some(b=>!L.some(x=>x.id===b.id))||(L.length<12&&new Set(slots.map(b=>b.id)).size!==L.length)||(L.length>=12&&slots.length!==12))deal();
-  slots=slots.map(b=>byId(b.id));
-  const W=$('hole').clientWidth,H=$('hole').clientHeight;if(!W||!H)return;
-  const k=[W,H,...slots.map(b=>b.id+b.t)].join();if(k===sig&&!force)return;sig=k;
-  const D=Math.max(180,Math.min(W-28,(H-4)/1.1,520)),R=100,m=slots.length||12,a=360/m,x=(W-D)/2,y=Math.max(D*.1,(H-D)/2+4);
-  $('spinner').style.cssText=`width:${D}px;height:${D}px;left:${x}px;top:${y}px`;
-  const cw=D*.25;$('cat').style.cssText=`width:${cw}px;left:${W/2-cw/2}px;top:${y+D/2-cw*.44}px`;$('pin').style.cssText=`width:${D*.12}px;left:${W/2-D*.06}px;top:${y-D*.098}px`;
-  const pt=(r,d)=>{const q=d*Math.PI/180;return(r*Math.sin(q)).toFixed(2)+' '+(-r*Math.cos(q)).toFixed(2)},u=200/D;
-  const g=Array.from({length:m},(_,i)=>{const b=slots[i],r=89,h=Math.min(2*46*Math.tan(a*Math.PI/360),34),px=Math.max(11,Math.min(15,D*.036));
-    return`<g transform="rotate(${i*a})"><path d="M0 0L${pt(r,-a/2)}A${r} ${r} 0 0 1 ${pt(r,a/2)}Z" fill="${COL[m%7===1&&i===m-1?3:i%7]}" stroke="#6b4a42" stroke-width="1"/>${b?`<g transform="translate(0 -84) rotate(90) scale(${u})"><foreignObject x="0" y="${-h/u/2}" width="${53/u}" height="${h/u}"><div style="font-size:${px}px"><span>${esc(b.t)}</span></div></foreignObject></g>`:''}</g>`}).join('');
-  const dots=Array.from({length:24},(_,i)=>`<circle cx="${pt(94,i*15).replace(' ','" cy="')}" r="2.1" fill="${i%2?'#fff6da':'var(--btn)'}" stroke="#6b4a42" stroke-width=".7"/>`).join('');
-  $('spinner').innerHTML=`<svg width="${D}" height="${D}" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="var(--rim)" stroke="#6b4a42" stroke-width="1.500"/>${g}<circle r="89" fill="none" stroke="#6b4a42" stroke-width="1.500"/>${dots}<circle r="29" fill="#fffaf0" stroke="#6b4a42" stroke-width="1.500"/></svg>`;turn();
-}
-const turn=()=>$('spinner').style.transform=`rotate(${rot}deg)`;
-let skip=false;const lock=v=>[$('shelf'),$('done'),$('look'),document.querySelector('nav')].forEach(e=>e.inert=v);
-const empty=()=>{if(!ready)return;if(books.some(live)){flt='off';go('shelf');render()}else edit(null,{})};
-function spin(dir=1){
-  if(busy)return;if(!on().length)return empty();busy=true;skip=false;lock(true);$('spin').textContent='Skip';$('msg').textContent='Round and round…';document.body.classList.add('zoom');deal();draw(true);
-  const i=rand(slots.length),b=slots[i],a=360/slots.length,from=rot,goal=-i*a+(Math.random()-.5)*a*.64;
-  const by=dir>0?mod(goal-from,360)+1440:-(mod(from-goal,360)+1440),ms=calm.matches?0:4600,t0=performance.now();let last=null,kick=0;
-  const step=now=>{const p=ms&&!skip?Math.min(1,(now-t0)/ms):1;rot=from+by*(1-(1-p)**4);turn();
-    const c=Math.floor(rot/a+.5);if(last!==null&&c!==last)kick=1;last=c;kick*=.86;$('pin').style.transform=`rotate(${-dir*kick*18}deg)`;
-    if(p<1)return requestAnimationFrame(step);
-    $('pin').style.transform='';rot=mod(rot,360);turn();setTimeout(()=>{busy=false;lock(false);document.body.classList.remove('zoom');render();show(byId(b.id)||b,'pick')},ms&&!skip?350:120)};
-  requestAnimationFrame(step);
-}
-{let x=0,y=0,t=0;const s=$('hole');s.onpointerdown=e=>{x=e.clientX;y=e.clientY;t=e.timeStamp};
-s.onpointerup=e=>{const dx=e.clientX-x,dy=e.clientY-y;if(t&&Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)&&e.timeStamp-t<700){const r=$('spinner').getBoundingClientRect();spin((y<r.top+r.height/2?1:-1)*Math.sign(dx))}t=0}}
-
-/* book card */
-function show(b,mode){
-  cur=b;const f=[ser(b),b.p&&b.p+' pages'].filter(Boolean);
-  $('ask').textContent=mode==='pick'?'How about this?':mode==='read'?'You accepted this':'Book card';
-  $('id').innerHTML=bigCover(b)+`<h3>${esc(b.t)}</h3>${b.a?`<p>${esc(b.a)}</p>`:''}${f.length?`<div class="chips">${f.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}`;
-  cur={id:b.id,mode};acts();
-  $('pick').querySelectorAll('.petal').forEach(e=>e.remove());
-  if(mode==='pick'&&!calm.matches)for(let i=0;i<10;i++){const e=document.createElement('i');e.className='petal';e.style.cssText=`left:${i*10}%;animation-delay:${(i*.37)%1.3}s`;$('pick').append(e)}
-  if(!$('pick').open)$('pick').showModal();
-}
-const acts=()=>{const b=byId(cur.id),m=cur.mode;if(b)$('acts').innerHTML=m==='pick'?'<button data-a="again">Retry</button><button class="go" data-a="yes">Accept</button>':m==='read'?'<button class="warn" data-a="del">Delete</button><button class="go" data-a="on">Put back</button>':`<button class="sw" role="switch" aria-checked="${b.st==='on'}" data-a="flip">On the wheel<i></i></button><button data-a="edit">Edit</button><button class="warn" data-a="del">Delete</button>`};
-$('acts').onclick=e=>{const t=e.target.closest('[data-a]'),b=byId(cur.id);if(!t)return;const a=t.dataset.a;if(a==='flip'){if(b){put(b,b.st==='on'?'off':'on');t.setAttribute('aria-checked',b.st==='on')}return}$('pick').close();if(a==='again')return spin(1);if(!b)return;if(a==='yes')accept(b);else if(a==='edit')edit(b,b);else if(a==='del')drop(b);else{put(b,'on');note('Back on your shelf and the wheel')}};
-function accept(b){put(b,'read');const undo=()=>{const x=byId(b.id);if(x)put(x,'on')};
-  if(b.s&&b.n!=null){const n=Math.floor(b.n)+1,x=books.find(o=>o.s&&o.s.toLowerCase()===b.s.toLowerCase()&&o.n===n);
-    if(!x)return edit(null,{a:b.a,s:b.s,n},b);if(x.st==='off'){put(x,'on');return note('Next up: “'+x.t+'”','Undo',()=>{undo();const y=byId(x.id);if(y)put(y,'off')})}}
-  happy(b)}
-const SK={strawberry:'Strawberry milk',matcha:'Matcha latte',blueberry:'Blueberry sky',lavender:'Lavender dream',cocoa:'Cocoa evening',starry:'Starry night'};let look=null;
-$('skins').innerHTML=Object.entries(SK).map(([k,n])=>`<button data-skin="${k}" data-k="${k}"><span class="scene"><b></b></span><span>${n}</span></button>`).join('');
-const marks=()=>$('themes').querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===skin.get()));
-$('look').onclick=()=>{marks();$('themes').showModal()};
-$('themes').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.dataset.k===skin.get())return;skin.set(b.dataset.k);marks();chain._=(chain._||Promise.resolve()).then(()=>look?.set({skin:b.dataset.k})).catch(()=>note('Your theme is only saved on this device'))};
-for(const i of['pick','themes'])$(i).addEventListener('click',e=>{if(e.target!==$(i)||(i==='pick'&&cur.mode==='pick'))return;const r=$(i).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(i).close()});
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-
-/* lists */
-const kids=(ul,L)=>{const have=new Map([...ul.children].map(e=>[e.dataset.id,e]));L.forEach((b,i)=>{let e=have.get(b.id);have.delete(b.id);const h=b.deco!=null?DECO[b.deco]:cover(b);if(!e){e=document.createElement('li');e.dataset.id=b.id}if(e._h!==h){e._h=h;e.innerHTML=h}if(ul.children[i]!==e)ul.insertBefore(e,ul.children[i]||null)});have.forEach(e=>e.remove())};
-let flt='all';
-function rows(){const q=$('find').value.trim().toLowerCase(),L=books.filter(b=>live(b)&&(flt==='all'||b.st===flt)&&(b.t+' '+(b.a||'')+' '+ser(b)).toLowerCase().includes(q));let D=L;if(!q&&flt==='all'){D=[];L.forEach((b,i)=>{D.push(b);if(i%7===4)D.push({id:'_'+i,deco:(i-4)/7%4})})}kids($('list'),D);marked();
-  $('none').hidden=!ready||L.length>0;const none=!books.some(live);
-  $('none').innerHTML=`<svg viewBox="0 0 68 58" aria-hidden="true"><use href="#mochi"/></svg><p>${none?'Your shelf is empty.':q?'No books match that search.':flt==='on'?'No books on the wheel yet.':'Every book is on the wheel.'}</p>${none||q?`<button class="go" data-new>${none?'Add a book':'Add it as a new book'}</button>`:''}`;
-  const c=k=>books.filter(b=>live(b)&&(k==='all'||b.st===k)).length,N={all:'All',on:'On wheel',off:'Off wheel'};$('show').querySelectorAll('button').forEach(b=>{const k=b.dataset.f;b.textContent=`${N[k]} ${c(k)}`;b.setAttribute('aria-pressed',k===flt)});$('sel').hidden=none&&!picking}
-$('show').onclick=e=>{const k=e.target.dataset.f;if(k){flt=k;rows()}};
-$('none').onclick=e=>{if('new'in e.target.dataset)edit(null,{t:$('find').value.trim()})};
-function render(){
-  const n=on().length,all=books.filter(live).length;if(!busy){draw();$('spin').disabled=!ready;$('spin').textContent=n||!ready?'Spin':all?'Pick books':'Add a book';$('spin').style.fontSize=n||!ready?'':'21px';if(ready)$('msg').textContent=!n?(all?'None of your books are on the wheel':'Your shelf is empty'):n>12?`Each spin draws 12 of your ${n} books`:n===1?'One book on the wheel':`${n} books on the wheel`}
-  $('n1').textContent=all?`Shelf (${all})`:'Shelf';rows();kids($('reads'),reads());$('noreads').hidden=reads().length>0}
-{let t,x,y,held=false;const L=$('list');
-L.addEventListener('pointerdown',e=>{held=false;clearTimeout(t);const li=e.target.closest('li');if(picking||!li||!byId(li.dataset.id))return;x=e.clientX;y=e.clientY;t=setTimeout(()=>{held=true;mode(true);sel.add(li.dataset.id);marked();navigator.vibrate?.(12)},480)});
-for(const k of['pointerup','pointercancel'])L.addEventListener(k,()=>clearTimeout(t));L.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)clearTimeout(t)});
-L.addEventListener('contextmenu',e=>{if(held||e.pointerType==='touch')e.preventDefault()});L.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation()}},true)}
-$('list').onclick=$('reads').onclick=e=>{const li=e.target.closest('li'),b=li&&byId(li.dataset.id);if(!b)return;if(picking&&b.st!=='read'){sel.has(b.id)?sel.delete(b.id):sel.add(b.id);return marked()}show(b,b.st==='read'?'read':'view')};
-const go=v=>{if(picking)mode(false);document.body.dataset.v=v;const c=v==='wheel'&&big.matches?'shelf':v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===c?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));draw()};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};big.onchange=()=>go(document.body.dataset.v);
-
-/* saving: one document per book */
-const clean=({id,...d})=>d,chain={};
-/* a few writes at a time, retried; pend holds what is not stored yet and is laid over incoming data */
-const pend=new Map(),todo=[],wait=ms=>new Promise(r=>setTimeout(r,ms));let act=0;
-function save(b,gone){if(!store)return note('Not saved: this view can’t reach your saved list');
-  const had=pend.has(b.id);pend.set(b.id,gone?null:clean(b));if(!had)todo.push(b.id);pump()}
-function pump(){while(act<4&&todo.length){act++;write(todo.shift()).finally(()=>{act--;pump()})}}
-async function write(id){const v=pend.get(id);
-  for(let k=0;;k++)try{if(!store)throw 0;await(v?store.doc(id).set(v):store.doc(id).delete());break}
-  catch(e){if(store&&k<5&&/unavailable|resource_exhausted/.test(e?.code)){await wait(500*2**k+Math.random()*300);continue}pend.delete(id);note('A change didn’t save. Check your list and try again.');return}
-  if(pend.get(id)===v)pend.delete(id);else todo.push(id)}
-function put(b,st){b.st=st;if(st==='read')b.at=Date.now();save(b);render()}
-function note(m,act,fn,ms=5000){const t=$('toast'),[s,b]=t.children;s.textContent=m;b.hidden=!act;b.textContent=act||'';b.onclick=()=>{t.hidden=true;fn?.()};t.onclick=e=>{if(e.target!==b)t.hidden=true};t.hidden=false;try{t.hidePopover?.();t.showPopover?.()}catch{}clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,ms)}
-function drop(...L){books=books.filter(x=>!L.includes(x));L.forEach(b=>save(b,true));render();const t=L[0].t;
-  note(L.length>1?`Deleted ${L.length} books`:'Deleted “'+(t.length>24?t.slice(0,23)+'…':t)+'”','Undo',()=>{L.forEach(b=>{if(!byId(b.id))books.push(b);save(b)});books.sort((x,y)=>x.o-y.o);render()},L.length>5?20000:5000)}
-const sel=new Set();let picking=false;
-function marked(){for(const i of sel)if(!byId(i))sel.delete(i);[...$('list').children].forEach(e=>{e.classList.toggle('sel',picking&&sel.has(e.dataset.id));const b=e.querySelector('.bk');if(b)picking?b.setAttribute('aria-pressed',sel.has(e.dataset.id)):b.removeAttribute('aria-pressed')});
-  $('stitle').textContent=picking?`${sel.size} selected`:'Bookshelf';$('bar').querySelectorAll('button').forEach(b=>b.disabled=!sel.size);$('pickall').textContent=shown().length&&shown().every(i=>sel.has(i))?'Select none':'Select all'}
-const shown=()=>[...$('list').children].map(e=>e.dataset.id).filter(byId);
-function mode(v){picking=v;sel.clear();document.body.classList.toggle('del',v);$('bar').hidden=$('pickall').hidden=!v;$('add').hidden=v;$('sel').textContent=v?'Done':'Select';$('sel').classList.toggle('go',v);marked()}
-$('sel').onclick=()=>mode(!picking);
-$('pickall').onclick=()=>{const L=shown(),all=L.every(i=>sel.has(i));L.forEach(i=>all?sel.delete(i):sel.add(i));marked()};
-$('bar').onclick=e=>{const a=e.target.dataset.b;if(!a||!sel.size)return;const L=[...sel].map(byId).filter(Boolean);mode(false);if(a==='del')return drop(...L);
-  const old=L.filter(b=>b.st!==a).map(b=>[b.id,b.st]);L.forEach(b=>{if(b.st!==a){b.st=a;save(b)}});render();const n=old.length;if(!n)return note(a==='on'?'Already on the wheel':'Already off the wheel');
-  note(`${n} ${n===1?'book':'books'} ${a==='on'?'on':'off'} the wheel`,'Undo',()=>{old.forEach(([i,s])=>{const b=byId(i);if(b){b.st=s;save(b)}});render()},n>5?20000:5000)};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&picking&&!document.querySelector('dialog[open]'))mode(false)});
-
-let spunAt=0;$('spin').onclick=()=>{if(busy){if(performance.now()-spunAt>500)skip=true;return}spunAt=performance.now();spin(1)};
-$('find').oninput=rows;$('find').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-
-/* add, edit, next in series */
-let nextOf=null;const happy=b=>note('Happy reading! It’s off your list.','Undo',()=>{const x=byId(b.id);if(x)put(x,'on')});
-$('ed').addEventListener('close',()=>{const b=nextOf;nextOf=null;if(b)happy(b)});
-function edit(b,d,prev){editing=b;nextOf=prev||null;$('eh').textContent=b?'Edit book':prev?'Add the next one?':'New book';$('why').hidden=!prev;
-  if(prev)$('why').textContent=`“${prev.t}” is off your list. If there is a ${ser(d)}, type its title.`;
-  $('ft').value=d.t||'';$('fa').value=d.a||'';$('fs').value=d.s||'';$('fn').value=d.n??'';$('fp').value=d.p||'';$('ok').textContent=b?'Save':'Add book';$('no').textContent=prev?'Skip':'Cancel';$('err').textContent='';$('imp').hidden=!!(b||prev);$('ed').showModal();$('ft').focus()}
-const bad=(i,m)=>{$('err').textContent=m;$(i).focus()};$('box').oninput=()=>$('err').textContent='';
-$('add').onclick=()=>ready?edit(null,{}):note('Your list is still loading');$('no').onclick=()=>$('ed').close();
-$('box').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),t=v('ft'),s=v('fs'),n=v('fn')===''?null:+v('fn');if(!t)return $('ft').focus();
-  if(n!=null&&!s)return bad('fs','Add the series name, or clear the number.');
-  const was=editing&&byId(editing.id),dup=books.find(b=>b!==was&&live(b)&&b.t.toLowerCase()===t.toLowerCase());if(dup)return bad('ft','“'+dup.t+'” is already on your shelf.');
-  const b=was||{id:'b'+crypto.randomUUID().slice(0,12),st:'on',o:Date.now()};Object.assign(b,{t,a:v('fa'),s,n,p:v('fp')?+v('fp'):null});if(!was)books.push(b);nextOf=null;$('ed').close();if(!was){flt='all';$('find').value=''}save(b);render();note(was?'Saved':'Added “'+t+'”')};
-
-/* Goodreads export */
-function csv(x){const R=[];let r=[],f='',q=false;for(let i=0;i<x.length;i++){const c=x[i];if(q){if(c==='"'){if(x[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f.replace(/\r$/,''));R.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);R.push(r)}return R}
-$('imp').onclick=()=>{$('ed').close();$('file').value='';$('got').hidden=$('iact').hidden=true;$('how').hidden=false;$('im').showModal()};
-$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;const R=csv((await file.text()).replace(/^\uFEFF/,'')),H=R.shift()||[],ix=n=>H.indexOf(n);
-  if(ix('Exclusive Shelf')<0||ix('Title')<0)return note('That isn’t a Goodreads library export');
-  const have=new Set(books.map(b=>b.id)),names=new Set(books.map(b=>b.t.toLowerCase())),sers=new Set(books.filter(b=>b.s).map(b=>b.s.toLowerCase())),best=new Map();found=[];
-  for(const r of R){if(r[ix('Exclusive Shelf')]!=='to-read')continue;const raw=r[ix('Title')],m=raw.match(/^(.*?)\s*\((.*?),?\s*#([\d.]+)[^)]*\)\s*$/),
-    b={id:'g'+r[ix('Book Id')],t:(m?m[1]:raw).trim().slice(0,200),a:r[ix('Author')].replace(/\s+/g,' ').trim(),s:m?m[2].trim():'',n:m?+m[3]:null,p:+r[ix('Number of Pages')]||null,st:'on'};
-    const base=s=>s.toLowerCase().replace(/^the | (trilogy|saga|series|chronicles?|diaries|mysteries|cycle|duology)$/g,'').trim();
-    if(have.has(b.id)||names.has(b.t.toLowerCase())||(b.s&&[...sers].some(s=>base(s)===base(b.s))))continue;
-    if(b.s){const k=base(b.s),o=best.get(k);if(o&&o.n<=b.n)continue;if(o)found.splice(found.indexOf(o),1);best.set(k,b)}found.push(b)}
-  $('got').hidden=$('iact').hidden=!found.length;$('how').hidden=found.length>0;if(!found.length)return note('Nothing new in that export');
-  $('got').innerHTML=found.map((b,i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${esc(b.t)}<small>${esc([b.a,ser(b)].filter(Boolean).join(', '))}</small></span></label></li>`).join('');ticks()};
-const ticks=()=>{const a=[...$('got').querySelectorAll('input')],n=a.filter(c=>c.checked).length;$('iok').disabled=!n;$('iok').textContent=n?`Add ${n} ${n===1?'book':'books'}`:'Add';$('iall').textContent=n===a.length?'Tick none':'Tick all'};
-$('got').onchange=ticks;$('iall').onclick=()=>{const a=[...$('got').querySelectorAll('input')],v=!a.every(c=>c.checked);a.forEach(c=>c.checked=v);ticks()};
-$('iok').onclick=()=>{const L=[...$('got').querySelectorAll('input:checked')].map(c=>found[c.dataset.i]);if(!L.length)return;let o=Date.now();L.forEach(b=>{b.o=o++;books.push(b);save(b)});$('im').close();render();note(`Added ${L.length} ${L.length===1?'book':'books'}`)};
-
-const ro=new ResizeObserver(()=>{if(!busy)draw()});ro.observe($('hole'));document.fonts?.ready.then(()=>{if(!busy)draw(true)});
-go('wheel');render();
-(async()=>{
-  const slow=setTimeout(()=>{if(!ready)$('msg').textContent='Still trying to reach your books…'},10000);
-  const db=await window.claude?.use?.('db').catch(()=>null);
-  if(!db){clearTimeout(slow);ready=true;render();$('msg').textContent='Open this while signed in to Claude to see your books.';return}
-  store=db.collection('books');look=db.doc('prefs/look');
-  look.onSnapshot(s=>{const k=s.exists&&s.data().skin;if(k&&(k==='auto'||SK[k])&&k!==skin.get()&&!s.metadata.fromCache){skin.set(k);marks()}},()=>{});
-  store.onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(slow);ready=true;books=s.docs.filter(d=>!pend.has(d.id)).map(d=>({...d.data(),id:d.id})).concat([...pend].filter(([,v])=>v).map(([id,v])=>({...v,id}))).filter(b=>b.t).sort((x,y)=>(x.o||0)-(y.o||0));render()},()=>{clearTimeout(slow);store=null;ready=true;render();note('Lost the connection to your list. Reopen the page.')});
-})();
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-</body>
+    <div id="toast" role="status" popover="manual" hidden><span></span><button></button></div>
+    <noscript>TBR wheel needs JavaScript to spin.</noscript>
+  </body>
 </html>

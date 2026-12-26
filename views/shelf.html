@@ -1,0 +1,53 @@
+<section id="shelf-view" class="view" aria-label="Bookshelf">
+  <div class="page-head">
+    <div class="row">
+      <h2 id="shelf-title" aria-live="polite">Bookshelf</h2>
+      <button id="select-all" hidden>Select all</button>
+      <button id="select-toggle">Select</button>
+      <button id="add-book" class="primary">Add a book</button>
+    </div>
+    <div class="row" style="margin-top: 12px">
+      <input
+        id="search"
+        type="search"
+        enterkeyhint="search"
+        placeholder="Search title or author"
+        aria-label="Search your books"
+      />
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="page-inner">
+      <div class="filters" id="filters" role="group" aria-label="Show">
+        <button data-filter="all"></button>
+        <button data-filter="on"></button>
+        <button data-filter="off"></button>
+      </div>
+      <div class="shelf-friends" aria-hidden="true">
+        <svg
+          width="66"
+          viewBox="0 0 66 72"
+          stroke="#6b4a42"
+          stroke-width="2.600"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <path
+            d="M33 46C10 44 6 26 12 16c14 2 21 14 21 30zM33 46c0-20 8-32 22-32 6 14-2 30-22 32zM33 46C26 30 26 14 34 4c9 10 8 28-1 42z"
+            fill="#a9d8b5"
+          />
+          <path d="M15 46h36l-5 24H20z" fill="#ffcbad" />
+          <path d="M12 43h42v9H12z" fill="#ffcbad" /></svg
+        ><svg width="96" viewBox="0 0 100 91"><use href="#bunny" /></svg>
+      </div>
+      <ul id="shelf-list" class="books"></ul>
+      <div class="feet"></div>
+      <div id="shelf-empty" class="empty" hidden></div>
+    </div>
+  </div>
+  <div id="select-bar" hidden>
+    <button data-action="on">Put on wheel</button>
+    <button data-action="off">Take off</button>
+    <button data-action="delete" class="danger">Delete</button>
+  </div>
+</section>

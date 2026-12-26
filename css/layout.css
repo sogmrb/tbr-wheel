@@ -1,0 +1,81 @@
+/* The three views, page headings and the scrolling area. */
+#app {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.view {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+body[data-view="wheel"] #wheel-view,
+body[data-view="shelf"] #shelf-view,
+body[data-view="accepted"] #accepted-view {
+  display: flex;
+}
+.page-head {
+  flex: none;
+  padding: 16px 16px 14px;
+  border-bottom: 3px solid var(--outline);
+  background:
+    linear-gradient(var(--gingham-check) 50%, #0000 0) 0 0/40px 40px,
+    linear-gradient(90deg, var(--gingham-check) 50%, #0000 0) 0 0/40px 40px,
+    var(--gingham);
+}
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 900px;
+  margin: auto;
+}
+.row h2 {
+  flex: 1;
+}
+input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 2.5px solid var(--outline);
+  border-radius: 16px;
+  background: var(--card);
+  font-size: 16px;
+}
+::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
+}
+.page-body {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--panel);
+}
+.page-inner {
+  max-width: 900px;
+  margin: auto;
+  padding: 14px 12px 34px;
+}
+.danger {
+  color: light-dark(#b03750, #ffb3bf);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+.link-button {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  width: 100%;
+  font-size: 15px;
+  margin-top: 8px;
+}
+.link-button:active {
+  transform: none;
+}

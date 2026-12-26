@@ -1,3 +1,28 @@
 # TBR wheel
 
-A cozy spin-the-wheel for picking your next book. Static site; accounts and syncing by Supabase (see `supabase/schema.sql`).
+A cozy spin-the-wheel for picking your next book: https://sogmrb.github.io/tbr-wheel/
+
+Plain HTML, CSS and JavaScript modules with no build step. Supabase handles sign-in and syncing.
+
+## Run it locally
+
+```sh
+npx serve .
+```
+
+Google sign-in returns to the live site unless your local address is added to the redirect URLs in Supabase.
+
+## Structure
+
+| Path | What's there |
+| --- | --- |
+| `index.html` | The page shell. `data-include` marks where each HTML file goes. |
+| `views/` | Wheel, shelf, accepted books, sign-in and the bottom tabs |
+| `dialogs/` | Book card, add/edit form, Goodreads import, themes |
+| `css/` | One file per part of the page. Colors live in `themes.css`. |
+| `js/main.js` | Starts everything and connects the parts |
+| `js/ui/` | One module per view or dialog |
+| `js/data/` | Sign-in, syncing and the reading list |
+| `js/lib/` | Small helpers with no knowledge of the app |
+| `supabase/schema.sql` | The database table and its access rules |
+| `vendor/` | Supabase's JavaScript library |

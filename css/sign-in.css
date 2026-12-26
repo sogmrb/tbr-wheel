@@ -1,0 +1,92 @@
+/* Sign-in page. */
+#sign-in {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--wall-pattern), var(--wall);
+  overflow: hidden;
+}
+#sign-in h1 {
+  margin-top: calc(clamp(20px, 6vh, 60px) + var(--top-space));
+  position: relative;
+  padding: 11px 28px 13px;
+  background: var(--wood);
+  color: light-dark(#5b3f39, #fff3ea);
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--outline);
+  font-size: clamp(28px, 8vw, 38px);
+}
+#sign-in h1::before,
+#sign-in h1::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 28px;
+  width: 3px;
+  height: 160px;
+  background: var(--outline);
+}
+#sign-in h1::after {
+  left: auto;
+  right: 28px;
+}
+#sign-in-card {
+  margin: auto 20px;
+  width: min(360px, 100% - 40px);
+  position: relative;
+  background: var(--panel);
+  border: 3px solid var(--outline);
+  border-radius: 26px;
+  box-shadow: 0 7px 0 var(--outline);
+  padding: 26px 22px 24px;
+  text-align: center;
+}
+#sign-in-card .cat {
+  position: absolute;
+  width: 128px;
+  left: 50%;
+  margin-left: -64px;
+  bottom: calc(100% - 25px);
+  z-index: -1;
+}
+#sign-in-card h2 {
+  font-size: 28px;
+}
+#sign-in-message {
+  margin: 10px 0 18px;
+  min-height: 2.8em;
+}
+#sign-in-buttons {
+  display: grid;
+  gap: 12px;
+}
+#sign-in-buttons button {
+  min-height: 54px;
+  font-size: 17px;
+}
+#sign-in-privacy {
+  margin: 14px 0 -8px;
+  font-size: 14px;
+}
+#sign-in-privacy a {
+  color: var(--text-soft);
+  display: inline-block;
+  padding: 8px;
+}
+#sign-in-floor {
+  align-self: stretch;
+  height: calc(76px + env(safe-area-inset-bottom, 0px));
+  background: repeating-linear-gradient(90deg, #0000 0 118px, var(--wood-dark) 118px 121px), var(--wood);
+  border-top: 3px solid var(--outline);
+  box-shadow: inset 0 12px 0 var(--wood-dark);
+  position: relative;
+  flex: none;
+}
+#sign-in-floor svg {
+  position: absolute;
+  bottom: calc(100% - 3px);
+}

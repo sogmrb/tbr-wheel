@@ -1,0 +1,76 @@
+/* Page defaults, buttons and inputs. */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--text);
+  font:
+    500 16px/1.4 "Zen Maru Gothic",
+    "Hiragino Maru Gothic ProN",
+    Nunito,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+h1,
+h2 {
+  font:
+    400 26px/1.1 "Cherry Bomb One",
+    "Arial Rounded MT Bold",
+    sans-serif;
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 2.5px solid var(--outline);
+  border-radius: 16px;
+  min-height: 46px;
+  padding: 6px 16px;
+  font-weight: 700;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--outline);
+}
+button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.primary {
+  background: var(--accent);
+  color: var(--text-on-color);
+}
+:focus-visible {
+  outline: none;
+}
+.keyboard :focus-visible,
+input:not([type="checkbox"]):focus-visible {
+  outline: 3px solid var(--spin-dark);
+  outline-offset: 2px;
+}
+.keyboard h2:focus-visible {
+  outline: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

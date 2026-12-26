@@ -1,0 +1,64 @@
+/* Keeps controls clear of the iPhone status bar when opened from the Home Screen. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  /* Icons added before the status bar change still draw under the clock, where iOS blurs a little
+     more than the status bar itself. Starting content lower keeps it out of the blur. */
+  --top-space: calc(var(--safe-top) + min(var(--safe-top), 22px));
+  /* iOS 26 can report a Home Screen app one status bar too short, which leaves a gap at the bottom.
+     This adds the missing part back and changes nothing anywhere else. */
+  --app-height: min(100lvh, calc(100dvh + var(--safe-top)));
+}
+html,
+body {
+  height: var(--app-height);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* These are placed against the short viewport too. */
+#sign-in {
+  bottom: auto;
+  height: var(--app-height);
+}
+dialog::backdrop {
+  bottom: auto;
+  height: var(--app-height);
+}
+.page-head {
+  padding-top: calc(16px + var(--top-space));
+}
+#sign {
+  margin-top: calc(24px + var(--top-space));
+}
+#sign::before,
+#sign::after {
+  height: calc(40px + var(--top-space));
+}
+#open-themes {
+  top: calc(14px + var(--top-space));
+  left: max(12px, env(safe-area-inset-left, 0px));
+}
+#window {
+  top: calc(70px + var(--top-space));
+}
+#lamp {
+  top: var(--top-space);
+}
+dialog {
+  max-height: calc(94% - var(--top-space));
+}
+/* iOS 26 blurs the top of a Home Screen app unless a solid, fixed, full-width box touches the top edge.
+   It then colors the status bar to match. This box gives it that color but paints nothing itself. */
+.top-edge {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 12px;
+  background: var(--wall);
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+body[data-view="shelf"] .top-edge,
+body[data-view="accepted"] .top-edge {
+  background-color: var(--gingham);
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <g id="kitty" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path
+        d="M22 54C19 34 19 11 28 9c7-1 15 9 21 14q15-3 30 0C85 18 93 8 100 9c9 2 9 25 6 45-3 22-20 30-42 30S25 76 22 54z"
+        fill="#b4bccb"
+      />
+      <path
+        d="M29 29c-1-7 0-11 1-11 2 0 6 4 8 7zM99 29c1-7 0-11-1-11-2 0-6 4-8 7z"
+        fill="#ffc2cc"
+        stroke="none"
+      />
+      <path d="M64 22v10M54 24l1 7M74 24l-1 7" fill="none" stroke="#8b94a8" stroke-width="5" />
+      <ellipse cx="64" cy="64" rx="17" ry="12" fill="#f4f3f3" stroke="none" />
+      <ellipse cx="36" cy="61" rx="8" ry="5" fill="#ffb3c0" stroke="none" />
+      <ellipse cx="92" cy="61" rx="8" ry="5" fill="#ffb3c0" stroke="none" />
+      <g class="eyes-open">
+        <g class="eyelids" fill="#5a3b42" stroke="none">
+          <circle cx="46" cy="50" r="4.600" />
+          <circle cx="82" cy="50" r="4.600" />
+        </g>
+      </g>
+      <g class="eyes-happy" fill="none"><path d="M40 47l8 4-8 4M88 47l-8 4 8 4" /></g>
+      <path d="M61 57.500h6l-3 3z" fill="#e57f96" stroke="#e57f96" />
+      <path d="M57 65q3.500 4 7 0 3.500 4 7 0" fill="none" stroke-width="2.600" />
+    </g>
+    <g id="mochi" stroke="#6b4a42" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 50C4 26 18 14 34 14s30 12 26 36c-1 8-51 8-52 0z" fill="#ffd0d7" />
+      <path d="M34 15C22 14 20 6 21 2c8-1 13 4 13 12 1-7 6-10 12-9 0 6-4 10-12 10z" fill="#a9d8b5" />
+      <g fill="#5a3b42" stroke="none">
+        <circle cx="24" cy="36" r="2.800" />
+        <circle cx="44" cy="36" r="2.800" />
+      </g>
+      <path d="M31 39q3 3.500 6 0" fill="none" />
+      <g fill="#ff9fb2" stroke="none">
+        <ellipse cx="17" cy="42" rx="4" ry="2.500" />
+        <ellipse cx="51" cy="42" rx="4" ry="2.500" />
+      </g>
+    </g>
+    <g id="bunny" stroke="#6b4a42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M34 44C22 24 24 4 32 4s13 16 12 36z" fill="#fffaf5" />
+      <path d="M34 30c-4-9-3-17-1-17s5 8 5 16z" fill="#ffd0d6" stroke="none" />
+      <path d="M58 40C58 20 66 10 76 14s8 16 0 14c-4-1-6 8-7 16z" fill="#fffaf5" />
+      <ellipse cx="50" cy="62" rx="34" ry="28" fill="#fffaf5" />
+      <g fill="#5a3b42" stroke="none">
+        <circle cx="37" cy="58" r="3.600" />
+        <circle cx="63" cy="58" r="3.600" />
+      </g>
+      <path d="M45 63q2.500 3.500 5 0 2.500 3.500 5 0" fill="none" stroke-width="2.600" />
+      <g fill="#ffc2cc" stroke="none">
+        <ellipse cx="28" cy="66" rx="6" ry="3.800" />
+        <ellipse cx="72" cy="66" rx="6" ry="3.800" />
+      </g>
+    </g>
+  </defs>
+</svg>

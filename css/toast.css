@@ -1,0 +1,37 @@
+/* Short messages at the bottom of the screen. */
+#toast {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 28px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  color: var(--text);
+  border: 2.5px solid var(--outline);
+  border-radius: 18px;
+  padding: 5px 6px 5px 16px;
+  min-height: 52px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--outline);
+}
+#toast span {
+  padding-right: 4px;
+}
+#toast button {
+  border: 0;
+  box-shadow: none;
+  background: var(--accent);
+  color: var(--text-on-color);
+  min-height: 44px;
+}
+@media (pointer: coarse) and (max-width: 979px) {
+  body #toast {
+    bottom: calc(76px + max(24px, env(safe-area-inset-bottom, 0px)));
+  }
+}

@@ -1,0 +1,23 @@
+/* The cat’s blinking and happy eyes. */
+.eyes-happy,
+.spinning #wheel-cat .eyes-open {
+  display: none;
+}
+.spinning #wheel-cat .eyes-happy {
+  display: inline;
+}
+.eyelids {
+  animation: blink 4.6s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}

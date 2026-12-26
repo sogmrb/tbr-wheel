@@ -1,0 +1,87 @@
+<section id="wheel-view" class="view" aria-label="Wheel">
+  <svg
+    id="window"
+    class="deco"
+    viewBox="0 0 132 150"
+    aria-hidden="true"
+    stroke="#6b4a42"
+    stroke-width="3"
+    stroke-linejoin="round"
+  >
+    <rect x="16" y="12" width="100" height="112" rx="48" style="fill: var(--sky)" />
+    <path d="M34 80q4-14 17-10 8-13 20-3 14-2 13 13z" style="fill: light-dark(#fff, #fce9a8)" stroke="none" />
+    <path d="M66 12v112M16 74h100" fill="none" />
+    <path d="M8 122h116v14H8z" style="fill: var(--wood)" />
+    <path
+      d="M16 30C16 10 40 4 60 6 48 24 36 40 18 66zM116 30C116 10 92 4 72 6c12 18 24 34 42 60z"
+      style="fill: var(--curtain)"
+    />
+    <path d="M84 122v-13h22v13z" fill="#ffcbad" />
+    <path d="M95 109c-12-2-13-12-10-16 7 1 10 7 10 16 0-10 4-15 11-16 2 8-3 15-11 16z" fill="#a9d8b5" />
+  </svg>
+  <svg
+    id="lamp"
+    class="deco"
+    viewBox="0 0 96 130"
+    aria-hidden="true"
+    stroke="#6b4a42"
+    stroke-width="3"
+    stroke-linejoin="round"
+  >
+    <path d="M50 0v52" fill="none" />
+    <path d="M34 92L4 130h92L66 92z" style="fill: light-dark(#fff4c0, #ffe9a0)" opacity=".35" stroke="none" />
+    <circle cx="50" cy="90" r="11" fill="#ffe9a0" />
+    <path d="M22 88c0-24 12-37 28-37s28 13 28 37z" style="fill: var(--lamp)" />
+    <path d="M22 88q9 8 18.700 0 9 8 18.600 0 9 8 18.700 0" style="fill: var(--lamp)" />
+  </svg>
+  <button id="open-themes" aria-label="Choose a theme">
+    <svg viewBox="0 0 30 30" stroke="#6b4a42" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+      <path
+        d="M15 3C8 3 3 8 3 15s5 12 12 12c3 0 3-2 2-4s0-4 3-4h3c3 0 4-2 4-4C27 8 22 3 15 3z"
+        fill="#fff6e6"
+      />
+      <circle cx="9.500" cy="15" r="2.300" style="fill: var(--slice-0)" />
+      <circle cx="13" cy="9" r="2.300" style="fill: var(--slice-1)" />
+      <circle cx="20" cy="9.500" r="2.300" style="fill: var(--slice-3)" />
+    </svg>
+  </button>
+  <h1 id="sign">TBR wheel</h1>
+  <div id="wheel-stage">
+    <div id="wheel"></div>
+    <svg id="wheel-cat" viewBox="14 4 100 84" aria-hidden="true"><use href="#kitty" /></svg>
+    <svg id="wheel-pin" viewBox="0 0 40 52" aria-hidden="true">
+      <path
+        d="M20 49C10 36 4 28 4 18a16 16 0 0 1 32 0c0 10-6 18-16 31z"
+        style="fill: var(--spin)"
+        stroke="#6b4a42"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <path d="M20 26c-9-6-6-12-3-12 2 0 3 1.500 3 2.500 0-1 1-2.500 3-2.500 3 0 6 6-3 12z" fill="#fff" />
+    </svg>
+  </div>
+  <div id="table">
+    <svg
+      class="friend"
+      style="left: max(10px, calc(50% - 240px)); width: 76px"
+      viewBox="0 0 68 58"
+      aria-hidden="true"
+    >
+      <use href="#mochi" />
+    </svg>
+    <svg
+      class="friend"
+      style="right: max(8px, calc(50% - 240px)); width: 88px"
+      viewBox="0 0 100 104"
+      aria-hidden="true"
+    >
+      <g stroke="#6b4a42" stroke-width="3" stroke-linejoin="round">
+        <use href="#bunny" />
+        <rect x="6" y="76" width="88" height="15" rx="4" fill="#d5c8f0" />
+        <rect x="12" y="89" width="80" height="14" rx="4" fill="#ffe19c" />
+      </g>
+    </svg>
+    <button id="spin" disabled>Spin</button>
+    <p id="wheel-status" role="status">Fetching your books…</p>
+  </div>
+</section>
