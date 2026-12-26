@@ -19,9 +19,10 @@ body {
   bottom: auto;
   height: var(--app-height);
 }
+/* Tall enough to still cover the page when the keyboard slides it up. */
 dialog::backdrop {
   bottom: auto;
-  height: var(--app-height);
+  height: 200lvh;
 }
 .page-head {
   padding-top: calc(16px + var(--top-space));

@@ -4,6 +4,8 @@ import { showToast } from "./toast.js";
 
 const FIELDS = ["title", "author", "series", "number", "pages"];
 
+const touchScreen = matchMedia("(pointer: coarse)");
+
 let editingId = null;
 let onSkip = null;
 let handleAdded = () => {};
@@ -46,7 +48,9 @@ export function openBookForm({ book = null, values = book ?? {}, after = null, o
   $("book-form-error").textContent = "";
   $("open-import").hidden = Boolean(book || after);
   $("book-form").showModal();
-  field("title").focus();
+  // On a phone, focusing opens the keyboard over the form, so do it only when just the title is missing.
+  if (after || !touchScreen.matches) field("title").focus();
+  else $("book-form-title").focus();
 }
 
 function showError(name, message) {

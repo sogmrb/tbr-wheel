@@ -8,6 +8,7 @@ import { showBook, startBookCard } from "./ui/book-card.js";
 import { openBookForm, startBookForm } from "./ui/book-form.js";
 import { startDialogs } from "./ui/dialogs.js";
 import { openImport, startImport } from "./ui/import.js";
+import { startKeyboard } from "./ui/keyboard.js";
 import { showView, startNav } from "./ui/nav.js";
 import { setFilter, showEverything, startShelf } from "./ui/shelf.js";
 import { askToSignIn, MESSAGES, openTheDoor, startSignIn } from "./ui/sign-in.js";
@@ -19,6 +20,7 @@ function startUi() {
   trackKeyboardUse();
   startSignIn();
   startDialogs();
+  startKeyboard();
   startNav();
   startWheel({
     onResult: (book) => showBook(book, "picked"),

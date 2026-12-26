@@ -347,3 +347,38 @@ input::-webkit-inner-spin-button {
   font-size: 14px;
   color: var(--text-soft);
 }
+
+/* While the keyboard is open (see js/ui/keyboard.js): fill the space between the clock and the keyboard,
+   scroll the fields and keep the buttons in view. */
+.typing dialog[open] {
+  --gap-above: calc(var(--top-space) + 8px);
+  top: calc(var(--visible-top) + var(--gap-above));
+  bottom: auto;
+  margin-block: 0;
+  max-height: calc(var(--visible-height) - var(--gap-above) - 16px);
+  animation: none;
+}
+.typing .peek,
+.typing #open-import {
+  display: none;
+}
+.typing .dialog-head {
+  padding-block: 9px;
+}
+.typing .dialog-head h2 {
+  font-size: 21px;
+}
+.typing .close {
+  top: 0;
+}
+.typing #book-fields {
+  padding: 12px 18px 0;
+  scroll-padding: 34px 0 84px;
+}
+.typing #book-fields .actions {
+  position: sticky;
+  bottom: 0;
+  margin-inline: -18px;
+  padding: 8px 18px 14px;
+  background: var(--panel);
+}
