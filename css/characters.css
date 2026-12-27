@@ -21,3 +21,102 @@
     transform: scaleY(0.1);
   }
 }
+
+/* Small idle movements. base.css turns them off for people who ask for less motion.
+   The shelf has several of each, so they start at different moments. */
+.breathes,
+.leaves,
+.tail,
+.ear,
+.sprout,
+.steam,
+.cloud {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.breathes {
+  animation: breathe 3.8s ease-in-out infinite;
+}
+#mochi .eyelids {
+  animation-delay: 1.7s;
+}
+#bunny .eyelids {
+  animation-delay: 2.9s;
+}
+.ear {
+  animation: twitch 6s ease-in-out infinite;
+}
+.ear.right {
+  animation-delay: 2.5s;
+}
+.sprout,
+.leaves {
+  animation: sway 5s ease-in-out infinite alternate;
+}
+.tail {
+  transform-origin: 0 100%;
+  animation: sway 2.4s ease-in-out infinite alternate;
+}
+.steam {
+  animation: steam 2.8s ease-in-out infinite;
+}
+.cloud {
+  animation: drift 9s ease-in-out infinite alternate;
+}
+#lamp {
+  transform-origin: 50% 0;
+  animation: swing 4.5s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.015, 1.03);
+  }
+}
+@keyframes twitch {
+  0%,
+  86%,
+  94%,
+  100% {
+    transform: none;
+  }
+  90% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes steam {
+  0% {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-7px);
+  }
+  to {
+    transform: translateX(9px);
+  }
+}
+@keyframes swing {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
