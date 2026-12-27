@@ -44,6 +44,7 @@
   border-left: 2px dashed #fffc;
 }
 .plate {
+  container-type: inline-size;
   width: 100%;
   background: #fffaf0;
   border: 2px solid #6b4a42;
@@ -53,6 +54,8 @@
   line-height: 1.18;
 }
 .plate b {
+  /* 98% of the label's width, so rounding never pushes the last letter to a new line. */
+  font-size: min(var(--size), 98cqi / var(--widest-word));
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 6;

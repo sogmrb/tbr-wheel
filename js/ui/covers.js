@@ -1,6 +1,6 @@
 import { t } from "../i18n/index.js";
 import { escapeHtml } from "../lib/dom.js";
-import { longestWord } from "../lib/text.js";
+import { widestWord } from "../lib/text.js";
 
 const COLORS = [0, 1, 2, 3, 4, 5, 6].map((i) => `var(--slice-${i})`);
 const PATTERNS = [
@@ -38,17 +38,28 @@ const look = (book) => {
   };
 };
 
+// The title shrinks when its widest word would not fit across the label (see covers.css).
+const title = (book, size) =>
+  `<b style="--size:${size}px;--widest-word:${widestWord(book.title).toFixed(2)}">${escapeHtml(book.title)}</b>`;
+
+// Widths measured before the font arrived are off, so measure again.
+document.fonts?.addEventListener("loadingdone", () => {
+  document.querySelectorAll(".plate b").forEach((element) => {
+    element.style.setProperty("--widest-word", widestWord(element.textContent).toFixed(2));
+  });
+});
+
 /** The small cover on the shelf. */
 export function smallCover(book) {
   const { style, art, height } = look(book);
-  const size = Math.min(book.title.length > 26 ? 11.5 : 13, 64 / (longestWord(book.title) * 0.6));
+  const size = book.title.length > 26 ? 11.5 : 13;
   const label = book.status === "read" ? book.title : t(`cover.${book.status}`, { title: book.title });
   const number = book.series && book.number != null ? `<small>#${escapeHtml(book.number)}</small>` : "";
   return `
     <button class="cover${book.status === "off" ? " off" : ""}" style="${style};height:${height}px"
       aria-label="${escapeHtml(label)}">
       <span class="front">
-        <span class="plate" style="font-size:${size.toFixed(1)}px"><b>${escapeHtml(book.title)}</b></span>
+        <span class="plate">${title(book, size)}</span>
         <span class="art"><svg viewBox="0 0 50 50" ${INK}>${art}</svg>${number}</span>
       </span>
       ${book.status === "on" ? "<i></i>" : ""}
@@ -59,12 +70,12 @@ export function smallCover(book) {
 export function largeCover(book) {
   const { style, art } = look(book);
   const { length } = book.title;
-  const size = Math.min(length > 34 ? 13 : length > 20 ? 15 : 17.5, 92 / (longestWord(book.title) * 0.64));
+  const size = length > 34 ? 13 : length > 20 ? 15 : 17.5;
   return `
     <div class="book" style="${style}" aria-hidden="true">
       <div class="ribbon"></div>
       <div class="front">
-        <div class="plate" style="font-size:${size.toFixed(1)}px"><b>${escapeHtml(book.title)}</b></div>
+        <div class="plate">${title(book, size)}</div>
         <svg viewBox="0 0 50 50" stroke="#6b4a42" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${art}</svg>
       </div>
     </div>`;
