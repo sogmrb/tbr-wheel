@@ -253,6 +253,32 @@ input::-webkit-inner-spin-button {
 #lookup-status:empty {
   display: none;
 }
+#lookup-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+#lookup-results:empty {
+  display: none;
+}
+#lookup-results button {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-width: 2px;
+  box-shadow: none;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.25;
+}
+#lookup-results small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
 
 /* Goodreads import */
 #import-help {

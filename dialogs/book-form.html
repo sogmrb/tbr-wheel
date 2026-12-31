@@ -9,10 +9,17 @@
     <div id="lookup">
       <label for="lookup-text"><span data-t="lookup.label"></span></label>
       <div class="lookup-row">
-        <input id="lookup-text" maxlength="1000" autocapitalize="none" spellcheck="false" />
+        <input
+          id="lookup-text"
+          maxlength="1000"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
         <button type="button" id="lookup-go" data-t="lookup.go"></button>
       </div>
       <p id="lookup-status" role="status"></p>
+      <ul id="lookup-results"></ul>
     </div>
     <label for="field-title">
       <span data-t="form.title"></span>

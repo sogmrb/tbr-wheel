@@ -29,13 +29,40 @@ function hasTitle(result, words) {
   );
 }
 
-async function searchByTitle(words) {
+async function searchByLinkWords(words) {
   const longWords = words.split(" ").filter((word) => word.length > 2);
   const results = await search({ title: (longWords.length ? longWords : [words]).join(" ") });
   const [best] = results
     .filter((result) => hasTitle(result, words))
     .sort((a, b) => (b.edition_count ?? 0) - (a.edition_count ?? 0));
   return best;
+}
+
+const wordsIn = (text) => simplify(text).match(/[\p{Letter}\p{Number}]+/gu) ?? [];
+
+/**
+ * Searches for a title, with or without the author. Returns up to five different books, best match
+ * first. The catalog lists some books several times, so those are joined into one.
+ */
+export async function searchBooks(text) {
+  const wanted = wordsIn(text);
+  if (!wanted.length) return [];
+  const books = new Map();
+  for (const result of await search({ q: wanted.join(" ") })) {
+    const book = toBook(result);
+    const words = wordsIn(`${result.title} ${(result.author_name ?? []).join(" ")}`);
+    // The catalog also finds books that only mention these words somewhere.
+    if (!wanted.every((word) => words.some((other) => other.startsWith(word)))) continue;
+
+    const key = wordsIn(`${book.title} ${book.author}`).join(" ");
+    const known = books.get(key);
+    if (!known) books.set(key, book);
+    else {
+      known.pages ??= book.pages;
+      if (!known.series) Object.assign(known, { series: book.series, number: book.number });
+    }
+  }
+  return [...books.values()].slice(0, 5);
 }
 
 /** Some editions name their series: "Scythe (Arc of a Scythe)" or "Jade War (Green Bone, #2)". */
@@ -61,7 +88,7 @@ function toBook(result) {
 const capitalize = (words) => words.replace(/(^| )\p{Letter}/gu, (letter) => letter.toUpperCase());
 
 /**
- * Takes what readReference() returned. Returns { book, match }, where match says how sure it is:
+ * Takes a link or ISBN from readReference(). Returns { book, match }, where match says how sure it is:
  * "exact" (by number), "title" (another book could share it), "link" (only the title in the link)
  * or "none", with no book. Throws if Open Library can't be reached.
  */
@@ -71,7 +98,7 @@ export async function lookUp({ isbn, goodreadsId, words }) {
   if (!words) return { book: null, match: "none" };
 
   await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
-  const similar = await searchByTitle(words);
+  const similar = await searchByLinkWords(words);
   if (similar) return { book: toBook(similar), match: "title" };
   return { book: { title: capitalize(words) }, match: "link" };
 }
