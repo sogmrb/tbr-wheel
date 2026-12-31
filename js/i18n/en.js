@@ -93,6 +93,17 @@ export default {
   "form.saved": "Saved",
   "form.added": ({ title }) => `Added “${title}”`,
 
+  "lookup.label": "Goodreads link or ISBN",
+  "lookup.go": "Fill in",
+  "lookup.searching": "Flipping through the catalog…",
+  "lookup.exact": "Found it! Give it a quick check before adding.",
+  "lookup.noSeries": "If it’s part of a series, add that too.",
+  "lookup.title": "Found one with that title. Check that it’s the right author.",
+  "lookup.link": "Only the title is in the link. Fill in the rest if you like.",
+  "lookup.none": "Couldn’t find that one. Type the title below.",
+  "lookup.unclear": "That doesn’t look like a Goodreads book link or an ISBN.",
+  "lookup.failed": "Couldn’t reach the catalog. Try again, or type it below.",
+
   "import.title": "Goodreads import",
   "import.help":
     "On Goodreads, open My Books, then Import and export, and choose Export Library. Pick that .csv file here.",

@@ -227,6 +227,33 @@ input::-webkit-inner-spin-button {
 #book-form-hint {
   margin: 0 0 12px;
 }
+/* Filling in the form from a link or ISBN */
+#lookup {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed color-mix(in srgb, var(--text-soft) 45%, transparent);
+}
+#lookup label {
+  margin-bottom: 3px;
+}
+.lookup-row {
+  display: flex;
+  gap: 8px;
+}
+#lookup .lookup-row input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#lookup-status {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+#lookup-status:empty {
+  display: none;
+}
+
 /* Goodreads import */
 #import-help {
   margin: 0 0 16px;

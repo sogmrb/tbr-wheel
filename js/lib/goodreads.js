@@ -36,7 +36,7 @@ const seriesKey = (name) =>
     .trim();
 
 /** "Jade War (The Green Bone Saga, #2)" becomes a title, a series and a number. */
-function splitTitle(raw) {
+export function splitTitle(raw) {
   const match = raw.match(/^(.*?)\s*\((.*?),?\s*#([\d.]+)[^)]*\)\s*$/);
   if (!match) return { title: raw.trim(), series: "", number: null };
   return { title: match[1].trim(), series: match[2].trim(), number: Number(match[3]) };

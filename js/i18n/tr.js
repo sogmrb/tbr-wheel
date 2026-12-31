@@ -92,6 +92,17 @@ export default {
   "form.saved": "Kaydedildi",
   "form.added": ({ title }) => `“${title}” eklendi`,
 
+  "lookup.label": "Goodreads linki ya da ISBN",
+  "lookup.go": "Doldur",
+  "lookup.searching": "Kataloğu karıştırıyorum…",
+  "lookup.exact": "Buldum! Eklemeden önce bir göz at.",
+  "lookup.noSeries": "Bir serinin parçasıysa onu da ekle.",
+  "lookup.title": "Bu isimde bir kitap buldum. Yazarı doğru mu, bir bak.",
+  "lookup.link": "Linkte sadece kitabın adı var. İstersen gerisini sen doldur.",
+  "lookup.none": "Bunu bulamadım. Kitabın adını aşağıya yaz.",
+  "lookup.unclear": "Bu, Goodreads kitap linkine ya da ISBN’e benzemiyor.",
+  "lookup.failed": "Kataloğa ulaşamadım. Tekrar dene ya da aşağıya kendin yaz.",
+
   "import.title": "Goodreads’ten aktar",
   "import.help":
     "Goodreads’te My Books’u aç, Import and export’a gir ve Export Library’ye bas. İnen .csv dosyasını burada seç.",
