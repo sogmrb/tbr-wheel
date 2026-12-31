@@ -22,7 +22,7 @@ Google sign-in returns to the live site unless your local address is added to th
 | `css/` | One file per part of the page. Colors live in `themes.css`, room for the iPhone status bar in `safe-area.css`. |
 | `js/main.js` | Starts everything and connects the parts |
 | `js/ui/` | One module per view or dialog, plus the loading screen and the "New version ready" message |
-| `js/data/` | Sign-in, syncing, the reading list and book lookups in Open Library |
+| `js/data/` | Sign-in, syncing, the reading list and book lookups in Open Library and Wikidata |
 | `js/i18n/` | English and Turkish texts. To add a language, copy `en.js` and list it in `index.js`. |
 | `js/lib/` | Small helpers with no knowledge of the app |
 | `service-worker.js` | Keeps complete versions on the device and updates them safely |

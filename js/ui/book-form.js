@@ -9,7 +9,6 @@ const FIELDS = ["title", "author", "series", "number", "pages"];
 const touchScreen = matchMedia("(pointer: coarse)");
 
 let editingId = null;
-let goodreadsId = null; // known when the details came from a Goodreads link
 let onSkip = null;
 let handleAdded = () => {};
 
@@ -20,7 +19,7 @@ export function startBookForm({ onAdded, onImport }) {
   $("book-fields").onsubmit = submit;
   $("book-fields").oninput = () => ($("book-form-error").textContent = "");
   $("book-form-cancel").onclick = () => $("book-form").close();
-  startLookup({ onFound: fillIn });
+  startLookup({ onFound: fillIn, onSeries: fillInSeries });
   $("open-import").onclick = () => {
     $("book-form").close();
     onImport();
@@ -39,7 +38,6 @@ export function startBookForm({ onAdded, onImport }) {
  */
 export function openBookForm({ book = null, values = book ?? {}, after = null, onSkip: skip = null } = {}) {
   editingId = book?.id ?? null;
-  goodreadsId = null;
   onSkip = skip;
 
   $("book-form-title").textContent = t(book ? "form.edit" : after ? "form.next" : "form.new");
@@ -60,16 +58,16 @@ export function openBookForm({ book = null, values = book ?? {}, after = null, o
 }
 
 /** Fills in what a lookup found, ready to be checked. */
-function fillIn(found, id) {
-  goodreadsId = id ?? null;
+function fillIn(found) {
   for (const name of FIELDS) field(name).value = found[name] ?? "";
   $("book-form-error").textContent = "";
 }
 
-/** Goodreads books keep their Goodreads number, so importing a library later won't add them twice. */
-function idForNewBook() {
-  const id = goodreadsId && `g${goodreadsId}`;
-  return id && !findBook(id) ? id : newBookId();
+/** The series can arrive while someone is already typing it, and then theirs stays. */
+function fillInSeries({ series, number }) {
+  if (field("number").value || document.activeElement === field("series")) return;
+  field("series").value = series;
+  field("number").value = number ?? "";
 }
 
 function showError(name, message) {
@@ -101,6 +99,6 @@ function submit(e) {
   onSkip = null;
   $("book-form").close();
   if (!editing) handleAdded();
-  saveBooks([{ ...(editing || { id: idForNewBook(), status: "on", order: Date.now() }), ...values }]);
+  saveBooks([{ ...(editing || { id: newBookId(), status: "on", order: Date.now() }), ...values }]);
   showToast(editing ? t("form.saved") : t("form.added", { title: values.title }));
 }
