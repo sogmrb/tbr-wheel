@@ -1,19 +1,22 @@
-// The box in the "New book" form that fills in the rest from a title, an ISBN or a Goodreads link.
+// The box in the "New book" form that fills in the rest from an ISBN or a title.
 import { t } from "../i18n/index.js";
-import { lookUp, searchBooks } from "../data/open-library.js";
+import { findByIsbn, searchBooks } from "../data/open-library.js";
+import { findSeries } from "../data/series.js";
 import { readReference } from "../lib/book-reference.js";
 import { $, escapeHtml } from "../lib/dom.js";
 
 let current = 0; // tells an answer that comes after the form was closed or reused to be ignored
-let goodreadsId = null; // from a link the catalog didn't know, kept for the title typed after it
 let choices = [];
 let handleFound = () => {};
+let handleSeries = () => {};
 
-const showStatus = (key) => ($("lookup-status").textContent = key ? t(`lookup.${key}`) : "");
+const showStatus = (...keys) =>
+  ($("lookup-status").textContent = keys.map((key) => t(`lookup.${key}`)).join(" "));
 
-/** onFound gets the book's details and its Goodreads number, if known. */
-export function startLookup({ onFound }) {
+/** onFound gets the book's details. onSeries may follow with { series, number }, which take longer. */
+export function startLookup({ onFound, onSeries }) {
   handleFound = onFound;
+  handleSeries = onSeries;
   const box = $("lookup-text");
   $("lookup-go").onclick = run;
   box.onkeydown = (e) => {
@@ -21,11 +24,10 @@ export function startLookup({ onFound }) {
     e.preventDefault(); // Enter would add the book
     run();
   };
-  // A pasted link or ISBN is looked up at once. The box holds the text only after this event.
+  // A pasted ISBN is looked up at once. The box holds the text only after this event.
   box.onpaste = () => {
     setTimeout(() => {
-      const { isbn, goodreadsId: id } = readReference(box.value);
-      if (isbn || id) run();
+      if (readReference(box.value).isbn) run();
     });
   };
   $("lookup-results").onclick = (e) => {
@@ -38,55 +40,38 @@ export function startLookup({ onFound }) {
 
 export function resetLookup({ visible }) {
   current++;
-  goodreadsId = null;
   $("lookup").hidden = !visible;
   $("lookup-text").value = "";
   $("lookup-go").disabled = false;
-  showStatus("");
+  showStatus();
   showChoices([]);
 }
 
 async function run() {
   if ($("lookup-go").disabled) return;
   showChoices([]);
-  const reference = readReference($("lookup-text").value);
-  if (reference.problem) return showStatus(`problem.${reference.problem}`);
-
   const mine = ++current;
+  const { isbn, title, problem } = readReference($("lookup-text").value);
+  if (problem) return showStatus(`problem.${problem}`);
+
   $("lookup-go").disabled = true;
   showStatus("searching");
-  let show;
+  let books = null;
   try {
-    show = reference.title ? await findByTitle(reference.title) : await findExact(reference);
+    books = isbn ? await findByIsbn(isbn) : await searchBooks(title);
   } catch {
-    show = () => showStatus("failed");
+    // Reported below, unless the form was closed in the meantime.
   }
   if (mine !== current) return;
   $("lookup-go").disabled = false;
-  show();
-}
 
-/* Both of these search, then return what to do with the answer. */
-
-async function findByTitle(title) {
-  const books = await searchBooks(title);
-  if (books.length < 2) return () => (books[0] ? use(books[0], "title") : showStatus("noTitle"));
-  return () => {
+  if (!books) showStatus("failed");
+  else if (!books.length) showStatus(isbn ? "noIsbn" : "noTitle");
+  else if (books.length === 1) use(books[0], isbn ? "exact" : "title");
+  else {
     showStatus("pick");
     showChoices(books);
-  };
-}
-
-async function findExact(reference) {
-  const { book, match } = await lookUp(reference);
-  return () => {
-    goodreadsId = reference.goodreadsId ?? null;
-    if (book) return use(book, match);
-    if (!goodreadsId) return showStatus("none");
-    showStatus("numberOnly");
-    $("lookup-text").value = "";
-    $("lookup-text").focus();
-  };
+  }
 }
 
 function showChoices(books) {
@@ -101,9 +86,16 @@ function showChoices(books) {
     .join("");
 }
 
-function use(book, message) {
-  showStatus(message);
-  // The catalog often leaves this out, and the app needs it to offer the next book.
-  if (book.author && !book.series) $("lookup-status").append(` ${t("lookup.noSeries")}`);
-  handleFound(book, goodreadsId);
+/** Fills in the book right away, then its series if one turns up. */
+async function use(book, message) {
+  const mine = ++current;
+  handleFound(book);
+  if (book.series && book.number != null) return showStatus(message);
+
+  showStatus(message, "seriesSearching");
+  const found = await findSeries(book);
+  if (mine !== current) return;
+  if (found && (found.number != null || !book.series)) handleSeries(found);
+  const { series, number } = found ?? book;
+  showStatus(message, ...(!series ? ["noSeries"] : number == null ? ["noNumber"] : []));
 }
