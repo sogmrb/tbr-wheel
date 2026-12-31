@@ -10,10 +10,10 @@ const PAUSE_MS = 1000; // Open Library asks for at most one request a second
 
 // Words in parentheses after a title that aren't the name of a series.
 const NOT_A_SERIES =
-  /edition|volume|vol\.|novel|hardcover|paperback|illustrat|comic|classic|movie|box|set\b|\d{4}/i;
+  /edition|volume|vol\.|novel|hardcover|paperback|illustrat|comic|classic|movie|box|set\b|\/|\d{4}/i;
 
-async function search(params) {
-  const query = new URLSearchParams({ ...params, fields: FIELDS, limit: 10 });
+async function search(params, limit = 10) {
+  const query = new URLSearchParams({ ...params, fields: FIELDS, limit });
   const response = await fetch(`${SEARCH_URL}?${query}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!response.ok) throw new Error(`Open Library: ${response.status}`);
   return (await response.json()).docs ?? [];
@@ -48,7 +48,7 @@ export async function searchBooks(text) {
   const wanted = wordsIn(text);
   if (!wanted.length) return [];
   const books = new Map();
-  for (const result of await search({ q: wanted.join(" ") })) {
+  for (const result of await search({ q: wanted.join(" ") }, 30)) {
     const book = toBook(result);
     const words = wordsIn(`${result.title} ${(result.author_name ?? []).join(" ")}`);
     // The catalog also finds books that only mention these words somewhere.
@@ -62,7 +62,9 @@ export async function searchBooks(text) {
       if (!known.series) Object.assign(known, { series: book.series, number: book.number });
     }
   }
-  return [...books.values()].slice(0, 5);
+  // Exact titles first; the rest stay in the catalog's order.
+  const isExact = (book) => wordsIn(book.title).join(" ") === wanted.join(" ");
+  return [...books.values()].sort((a, b) => isExact(b) - isExact(a)).slice(0, 5);
 }
 
 /** Some editions name their series: "Scythe (Arc of a Scythe)" or "Jade War (Green Bone, #2)". */
@@ -71,6 +73,8 @@ function findSeries(result) {
     const numbered = splitTitle(title);
     if (numbered.series) return { series: numbered.series, number: numbered.number };
     const name = title.match(/\(([^()]+)\)\s*$/)?.[1];
+    const book = name?.match(/^(.+?)(?: series)?,? book ([\d.]+)$/i);
+    if (book) return { series: book[1], number: Number(book[2]) };
     if (name && !NOT_A_SERIES.test(name)) return { series: name.trim(), number: null };
   }
   return { series: "", number: null };
